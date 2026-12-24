@@ -352,3 +352,13 @@ its own entry, or goes into that folder. Flatpak shares the folder at its host
 path, and the sandbox always looks under /run/user/UID: on a system whose
 `XDG_RUNTIME_DIR` is somewhere else, a bar widget does not see the file of a
 Canto installed as a Flatpak.
+
+**There is no Spotify app inside a Flatpak.** The fallback of an account that
+cannot play inside Canto starts the program `spotify`, and a sandbox has none
+and cannot run the host's. A notice on that path must not promise or ask for
+the Spotify app: `use_player_here` in `src/connect/player.rs` asks
+`is_installed` in `src/connect/official.rs` first and, with nothing to start,
+says what Soloist is missing (`no_player_reason`). Soloist is the path meant
+for the sandbox: Canto downloads it into its own data folder, and the tools
+for that are checked from inside the installer. Its sound from inside a
+Flatpak was not heard yet.

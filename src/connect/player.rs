@@ -28,6 +28,48 @@ const SOLOIST_STARTUP_TIMEOUT: Duration = Duration::from_secs(25);
 /// Soloist's volume when Canto starts it.
 const SOLOIST_INITIAL_VOLUME: u8 = 50;
 
+/// Why an account that cannot play inside Canto has nowhere to play: Soloist
+/// did not take over and there is no Spotify app to start.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum NoPlayerReason {
+    /// Soloist is off or has no key: the setup guide is the way out.
+    SoloistNotSetUp,
+    /// Soloist runs with its key and waits to be picked once in Spotify on
+    /// the phone, which is how it logs in the first time.
+    SoloistNotLinked,
+    /// Soloist has its key and still did not come up as a device.
+    SoloistDidNotStart,
+}
+
+fn no_player_reason(
+    soloist_enabled: bool,
+    key_saved: bool,
+    waits_for_link: bool,
+) -> NoPlayerReason {
+    if !soloist_enabled || !key_saved {
+        NoPlayerReason::SoloistNotSetUp
+    } else if waits_for_link {
+        NoPlayerReason::SoloistNotLinked
+    } else {
+        NoPlayerReason::SoloistDidNotStart
+    }
+}
+
+/// One line for a toast: short enough not to be cut in a narrow window.
+fn no_player_notice(reason: NoPlayerReason) -> String {
+    match reason {
+        NoPlayerReason::SoloistNotSetUp => gettext(
+            "This account can’t play inside Canto. Set up Spotify Soloist in Preferences → Audio.",
+        ),
+        NoPlayerReason::SoloistNotLinked => gettext(
+            "Link Soloist once: in Spotify on your phone, pick “Canto” in the device list, then press play.",
+        ),
+        NoPlayerReason::SoloistDidNotStart => gettext(
+            "Spotify Soloist did not start. Preferences → Audio shows what is missing.",
+        ),
+    }
+}
+
 #[derive(Debug, Clone)]
 pub enum ConnectCommand {
     SetDevice(String),
@@ -801,6 +843,20 @@ impl ConnectPlayer {
         if let Some(device) = self.wait_for_official_device(false, false).await {
             return self.switch_to(device).await;
         }
+        if !official::is_installed() {
+            // No Spotify app to fall back on (always so inside a Flatpak):
+            // say what is missing, not that an absent app is starting
+            let key_saved = canto_auth::soloist_key::load().await.is_some();
+            let waits_for_link =
+                soloist::is_running() && soloist::status().is_some_and(|s| !s.logged_in);
+            let reason = no_player_reason(soloist::is_enabled(), key_saved, waits_for_link);
+            warn!("nothing here to play through: {reason:?}");
+            self.send_actions([
+                AppAction::OfficialClientFailed,
+                AppAction::ShowNotification(no_player_notice(reason)),
+            ]);
+            return;
+        }
         self.send_actions([AppAction::ShowNotification(gettext(
             "Starting Spotify in the background…",
         ))]);
@@ -1407,6 +1463,22 @@ fn compensate_connect_progress(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn no_player_reason_names_what_is_missing() {
+        use NoPlayerReason::*;
+        // Off, or no key yet: the guide comes first, whatever else is true
+        assert_eq!(no_player_reason(false, true, false), SoloistNotSetUp);
+        assert_eq!(no_player_reason(true, false, false), SoloistNotSetUp);
+        assert_eq!(no_player_reason(true, false, true), SoloistNotSetUp);
+        // With a key, a Soloist that runs and is not logged in waits for the phone
+        assert_eq!(no_player_reason(true, true, true), SoloistNotLinked);
+        assert_eq!(no_player_reason(true, true, false), SoloistDidNotStart);
+        // Three different notices, and none sends the user to a Spotify app
+        let notices = [SoloistNotSetUp, SoloistNotLinked, SoloistDidNotStart].map(no_player_notice);
+        assert!(notices[0] != notices[1] && notices[1] != notices[2] && notices[0] != notices[2]);
+        assert!(notices.iter().all(|n| !n.contains("Spotify app")));
+    }
 
     #[test]
     fn compensate_connect_progress_uses_timestamp_and_half_rtt_safely() {

@@ -2183,6 +2183,28 @@ msgid "Connection to device lost!"
 msgstr "Conexão com o dispositivo perdida!"
 
 #: src/connect/player.rs
+msgid ""
+"This account can’t play inside Canto. Set up Spotify Soloist in Preferences "
+"→ Audio."
+msgstr ""
+"Esta conta não toca dentro do Canto. Configure o Spotify Soloist em "
+"Preferências → Áudio."
+
+#: src/connect/player.rs
+msgid ""
+"Link Soloist once: in Spotify on your phone, pick “Canto” in the device "
+"list, then press play."
+msgstr ""
+"Vincule o Soloist uma vez: no Spotify do celular, escolha “Canto” na lista "
+"de dispositivos e aperte play."
+
+#: src/connect/player.rs
+msgid ""
+"Spotify Soloist did not start. Preferences → Audio shows what is missing."
+msgstr ""
+"O Spotify Soloist não iniciou. Preferências → Áudio mostra o que falta."
+
+#: src/connect/player.rs
 msgid "Starting Spotify in the background…"
 msgstr "Iniciando o Spotify em segundo plano…"
 

@@ -75,6 +75,12 @@ fn spotify_command() -> String {
     std::env::var("CANTO_SPOTIFY_CMD").unwrap_or_else(|_| "spotify".to_string())
 }
 
+/// Whether there is a Spotify app for Canto to start. Never inside a Flatpak:
+/// the sandbox holds no Spotify app and cannot run the one of the system.
+pub fn is_installed() -> bool {
+    is_binary_available(&spotify_command())
+}
+
 fn is_binary_available(program: &str) -> bool {
     let path = Path::new(program);
     if path.components().count() > 1 {
