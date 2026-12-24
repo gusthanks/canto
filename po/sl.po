@@ -3117,6 +3117,16 @@ msgstr ""
 msgid "Automatically adjust volume between tracks"
 msgstr ""
 
+#. Translators: Title of a row in Preferences that expands to show the detailed normalisation settings.
+#: src/app/components/pages/settings/settings.blp
+msgid "Fine-Tuning"
+msgstr ""
+
+#. Translators: Subtitle of the row that expands to show the detailed normalisation settings.
+#: src/app/components/pages/settings/settings.blp
+msgid "Type, method, pre-gain and limiter"
+msgstr ""
+
 #: src/app/components/pages/settings/settings.blp
 msgid "Normalisation Type"
 msgstr ""
@@ -3395,6 +3405,16 @@ msgstr ""
 
 #: src/app/components/pages/settings/settings.blp
 msgid "ListenBrainz User Token"
+msgstr ""
+
+#. Translators: Title of the page in Preferences that holds the technical settings.
+#: src/app/components/pages/settings/settings.blp
+msgid "Advanced"
+msgstr ""
+
+#. Translators: Header for a group of technical preference items about how sound reaches the speakers
+#: src/app/components/pages/settings/settings.blp
+msgid "Audio Output"
 msgstr ""
 
 #: src/app/components/pages/settings/settings.blp

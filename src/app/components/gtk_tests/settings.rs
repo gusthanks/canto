@@ -7,6 +7,8 @@ gtk_tests! {
     genius_lyrics_switch => assert_genius_lyrics_switch,
     lastfm_love_switch => assert_lastfm_love_switch,
     preferences_pages_and_search => assert_preferences_pages_and_search,
+    preferences_advanced_holds_the_technical_settings =>
+        assert_preferences_advanced_holds_the_technical_settings,
     soloist_guide_and_banner => assert_soloist_guide_and_banner,
     login_custom_client_id => assert_login_custom_client_id,
     login_says_the_browser_has_it => assert_login_says_the_browser_has_it,
@@ -148,7 +150,7 @@ fn assert_lastfm_love_switch() {
 
 /// Preferences has built-in search enabled, actually finds rows across pages
 /// while skipping hidden librespot rows in external-player mode, and is
-/// organized into three pages: General, Audio, and Integrations.
+/// organized into four pages: General, Audio, Integrations and Advanced.
 fn assert_preferences_pages_and_search() {
     use libadwaita::prelude::{AdwDialogExt, ComboRowExt, PreferencesDialogExt};
     force_dark();
@@ -161,8 +163,8 @@ fn assert_preferences_pages_and_search() {
     );
     let pages = dialog.page_names_for_tests();
     check(
-        "Preferences splits into General, Audio, and Integrations pages",
-        pages == vec!["general", "audio", "integrations"],
+        "Preferences splits into General, Audio, Integrations and Advanced pages",
+        pages == vec!["general", "audio", "integrations", "advanced"],
         format!("{:?}", pages),
     );
 
@@ -1285,4 +1287,107 @@ fn assert_visual_bridge_runtime() {
     gsettings.reset(VISUAL_BRIDGE_ENABLED);
     gsettings.reset(LYRICS_OFFSET_MS);
     force_dark();
+}
+
+/// The technical settings sit on the Advanced page, in a fixed order that
+/// survives the groups that come and go with Canto's own player, and the
+/// normalisation details are folded under their switch. Renders
+/// "settings-advanced-sample" and "settings-advanced-external-sample".
+fn assert_preferences_advanced_holds_the_technical_settings() {
+    use libadwaita::prelude::{AdwDialogExt, PreferencesDialogExt};
+    force_dark();
+    no_animations();
+    let gsettings = gio::Settings::new(canto_config::settings::SETTINGS);
+    gsettings.reset(canto_config::settings::MUSIC_SOURCE);
+    let dialog = SettingsDialog::new();
+    let window = libadwaita::Window::new();
+    window.set_default_size(900, 760);
+    window.present();
+    dialog.present(Some(&window));
+    dialog.set_external_player_for_tests(false);
+    dialog.set_visible_page_name("advanced");
+    wait_frames(&window, 3);
+
+    // The four page tabs: every title whole
+    let mut cut_titles = Vec::new();
+    let mut tabs = 0;
+    let mut stack = vec![dialog.clone().upcast::<gtk::Widget>()];
+    while let Some(widget) = stack.pop() {
+        if widget.type_().name() == "AdwViewSwitcherButton" && widget.is_mapped() {
+            tabs += 1;
+        }
+        if let Some(label) = widget.downcast_ref::<gtk::Label>() {
+            let in_tab = label
+                .ancestor(libadwaita::ViewSwitcher::static_type())
+                .is_some();
+            if in_tab && label.is_mapped() && label.layout().is_ellipsized() {
+                cut_titles.push(label.text().to_string());
+            }
+        }
+        let mut child = widget.first_child();
+        while let Some(widget) = child {
+            child = widget.next_sibling();
+            stack.push(widget);
+        }
+    }
+    check(
+        "the four page tabs show their titles whole",
+        tabs >= 4 && cut_titles.is_empty(),
+        format!("{tabs} tabs, cut short: {cut_titles:?}"),
+    );
+
+    let (rows, folded) = dialog.technical_rows_for_tests();
+    let misplaced: Vec<_> = rows
+        .iter()
+        .filter(|(row, page)| {
+            let expected = if *row == "player_bitrate" {
+                "audio"
+            } else {
+                "advanced"
+            };
+            page.as_deref() != Some(expected)
+        })
+        .collect();
+    check(
+        "backend, format, volume curve, port, cache and Visual Bridge are on Advanced; quality stays on Audio",
+        misplaced.is_empty(),
+        format!("misplaced: {misplaced:?}"),
+    );
+    check(
+        "the normalisation details are folded inside their expander row",
+        folded,
+        folded,
+    );
+
+    let full = ["Audio Output", "Network", "Caching", "Visual Bridge"];
+    let groups = dialog.advanced_groups_for_tests();
+    check(
+        "Advanced lists Audio Output, Network, Caching, Visual Bridge",
+        groups == full,
+        format!("{groups:?}"),
+    );
+    distinct_colors(window.upcast_ref(), "settings-advanced-sample");
+
+    // An account that plays through Soloist: Canto's own player's settings go
+    dialog.set_external_player_for_tests(true);
+    wait_frames(&window, 3);
+    let groups = dialog.advanced_groups_for_tests();
+    check(
+        "without Canto's own player only Caching and Visual Bridge remain",
+        groups == ["Caching", "Visual Bridge"],
+        format!("{groups:?}"),
+    );
+    distinct_colors(window.upcast_ref(), "settings-advanced-external-sample");
+
+    dialog.set_external_player_for_tests(false);
+    wait_frames(&window, 3);
+    let groups = dialog.advanced_groups_for_tests();
+    check(
+        "when they come back the page keeps its order",
+        groups == full,
+        format!("{groups:?}"),
+    );
+
+    dialog.force_close();
+    window.destroy();
 }

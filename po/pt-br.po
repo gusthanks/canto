@@ -3096,6 +3096,16 @@ msgstr "Ativar normalização"
 msgid "Automatically adjust volume between tracks"
 msgstr "Ajustar automaticamente o volume entre as faixas"
 
+#. Translators: Title of a row in Preferences that expands to show the detailed normalisation settings.
+#: src/app/components/pages/settings/settings.blp
+msgid "Fine-Tuning"
+msgstr "Ajuste fino"
+
+#. Translators: Subtitle of the row that expands to show the detailed normalisation settings.
+#: src/app/components/pages/settings/settings.blp
+msgid "Type, method, pre-gain and limiter"
+msgstr "Tipo, método, pré-ganho e limitador"
+
 #: src/app/components/pages/settings/settings.blp
 msgid "Normalisation Type"
 msgstr "Tipo de normalização"
@@ -3392,6 +3402,16 @@ msgstr "Tirar uma música das curtidas também tira a curtida no Last.fm"
 #: src/app/components/pages/settings/settings.blp
 msgid "ListenBrainz User Token"
 msgstr "Token de Usuário do ListenBrainz"
+
+#. Translators: Title of the page in Preferences that holds the technical settings.
+#: src/app/components/pages/settings/settings.blp
+msgid "Advanced"
+msgstr "Avançado"
+
+#. Translators: Header for a group of technical preference items about how sound reaches the speakers
+#: src/app/components/pages/settings/settings.blp
+msgid "Audio Output"
+msgstr "Saída de áudio"
 
 #: src/app/components/pages/settings/settings.blp
 msgid "Visual Bridge"

@@ -61,12 +61,15 @@ mod imp {
     #[derive(Debug)]
     pub struct DynamicAudioLayout {
         pub audio_group: libadwaita::PreferencesGroup,
+        pub audio_output_group: libadwaita::PreferencesGroup,
         pub normalisation_group: libadwaita::PreferencesGroup,
         pub equalizer: EqualizerWidget,
         pub pan: PanWidget,
         pub pitch: PitchWidget,
         pub network_group: libadwaita::PreferencesGroup,
         pub soloist_group: libadwaita::PreferencesGroup,
+        pub caching_group: libadwaita::PreferencesGroup,
+        pub visual_bridge_group: libadwaita::PreferencesGroup,
         pub audio_cache_size: libadwaita::SpinRow,
         pub clear_cache_row: libadwaita::ActionRow,
         pub local_attached: bool,
@@ -87,6 +90,15 @@ mod imp {
 
         #[template_child]
         pub integrations_page: TemplateChild<libadwaita::PreferencesPage>,
+
+        #[template_child]
+        pub advanced_page: TemplateChild<libadwaita::PreferencesPage>,
+
+        #[template_child]
+        pub audio_output_group: TemplateChild<libadwaita::PreferencesGroup>,
+
+        #[template_child]
+        pub visual_bridge_group: TemplateChild<libadwaita::PreferencesGroup>,
 
         #[template_child]
         pub player_bitrate: TemplateChild<libadwaita::ComboRow>,
@@ -390,10 +402,66 @@ impl SettingsDialog {
             imp.general_page.name(),
             imp.audio_page.name(),
             imp.integrations_page.name(),
+            imp.advanced_page.name(),
         ]
         .iter()
         .filter_map(|name| name.as_ref().map(|s| s.to_string()))
         .collect()
+    }
+
+    /// The titles of the groups on the Advanced page, top to bottom.
+    #[cfg(test)]
+    pub fn advanced_groups_for_tests(&self) -> Vec<String> {
+        let mut titles = Vec::new();
+        let mut stack = vec![self.imp().advanced_page.get().upcast::<gtk::Widget>()];
+        while let Some(widget) = stack.pop() {
+            if let Some(group) = widget.downcast_ref::<libadwaita::PreferencesGroup>() {
+                titles.push(group.title().to_string());
+                continue;
+            }
+            // Pushed last to first, so the first child is visited first
+            let mut child = widget.last_child();
+            while let Some(widget) = child {
+                child = widget.prev_sibling();
+                stack.push(widget);
+            }
+        }
+        titles
+    }
+
+    /// The page each technical row sits on, and whether the normalisation
+    /// details are folded inside their expander row.
+    #[cfg(test)]
+    pub fn technical_rows_for_tests(&self) -> (Vec<(&'static str, Option<String>)>, bool) {
+        let imp = self.imp();
+        let page_of = |widget: &gtk::Widget| {
+            widget
+                .ancestor(libadwaita::PreferencesPage::static_type())
+                .and_downcast::<libadwaita::PreferencesPage>()
+                .and_then(|page| page.name())
+                .map(|name| name.to_string())
+        };
+        let rows = vec![
+            ("audio_backend", page_of(imp.audio_backend.upcast_ref())),
+            ("audio_format", page_of(imp.audio_format.upcast_ref())),
+            ("volume_curve", page_of(imp.volume_curve.upcast_ref())),
+            ("ap_port", page_of(imp.network_group.upcast_ref())),
+            (
+                "memory_cache_size",
+                page_of(imp.memory_cache_size.upcast_ref()),
+            ),
+            (
+                "visual_bridge",
+                page_of(imp.visual_bridge_switch.upcast_ref()),
+            ),
+            ("player_bitrate", page_of(imp.player_bitrate.upcast_ref())),
+        ];
+        let folded = imp
+            .normalisation_type
+            .ancestor(libadwaita::ExpanderRow::static_type())
+            .and_downcast::<libadwaita::ExpanderRow>()
+            .is_some_and(|expander| !expander.is_expanded());
+        (rows, folded)
     }
 
     #[cfg(test)]
@@ -431,12 +499,15 @@ impl SettingsDialog {
         let imp = self.imp();
         *imp.dynamic_audio.borrow_mut() = Some(imp::DynamicAudioLayout {
             audio_group: imp.audio_group.get(),
+            audio_output_group: imp.audio_output_group.get(),
             normalisation_group: imp.normalisation_group.get(),
             equalizer: imp.equalizer.get(),
             pan: imp.pan.get(),
             pitch: imp.pitch.get(),
             network_group: imp.network_group.get(),
             soloist_group: imp.soloist_group.get(),
+            caching_group: imp.caching_group.get(),
+            visual_bridge_group: imp.visual_bridge_group.get(),
             audio_cache_size: imp.audio_cache_size.get(),
             clear_cache_row: imp.clear_cache_row.get(),
             local_attached: true,
@@ -458,7 +529,8 @@ impl SettingsDialog {
             .alsa_device_row
             .downcast_ref::<libadwaita::ActionRow>()
             .unwrap();
-        let audio_group = widget.audio_group.get();
+        // The ALSA device sits with the backend, in Advanced
+        let audio_group = widget.audio_output_group.get();
 
         let row_for_backend = alsa_device_row.clone();
         let group_for_backend = audio_group.clone();
@@ -1465,7 +1537,6 @@ impl SettingsDialog {
 
         if layout.local_attached != show_local
             || layout.normalisation_attached != show_norm
-            || layout.spotify_network_attached != show_network
             || layout.soloist_attached != show_soloist
         {
             let audio_page = imp.audio_page.get();
@@ -1477,9 +1548,6 @@ impl SettingsDialog {
             }
             if layout.normalisation_attached {
                 audio_page.remove(&layout.normalisation_group);
-            }
-            if layout.spotify_network_attached {
-                audio_page.remove(&layout.network_group);
             }
             if layout.soloist_attached {
                 audio_page.remove(&layout.soloist_group);
@@ -1494,18 +1562,39 @@ impl SettingsDialog {
                 audio_page.add(&layout.pan);
                 audio_page.add(&layout.pitch);
             }
-            if show_network {
-                audio_page.add(&layout.network_group);
-            }
             if show_soloist {
                 audio_page.add(&layout.soloist_group);
             }
-
-            layout.local_attached = show_local;
-            layout.normalisation_attached = show_norm;
-            layout.spotify_network_attached = show_network;
-            layout.soloist_attached = show_soloist;
         }
+
+        // The Advanced page: audio output and network come and go with
+        // Canto's own player; the page is put back in its order each time,
+        // since a group added again goes to the end.
+        if layout.local_attached != show_local || layout.spotify_network_attached != show_network {
+            let advanced_page = imp.advanced_page.get();
+            if layout.local_attached {
+                advanced_page.remove(&layout.audio_output_group);
+            }
+            if layout.spotify_network_attached {
+                advanced_page.remove(&layout.network_group);
+            }
+            advanced_page.remove(&layout.caching_group);
+            advanced_page.remove(&layout.visual_bridge_group);
+
+            if show_local {
+                advanced_page.add(&layout.audio_output_group);
+            }
+            if show_network {
+                advanced_page.add(&layout.network_group);
+            }
+            advanced_page.add(&layout.caching_group);
+            advanced_page.add(&layout.visual_bridge_group);
+        }
+
+        layout.local_attached = show_local;
+        layout.normalisation_attached = show_norm;
+        layout.spotify_network_attached = show_network;
+        layout.soloist_attached = show_soloist;
 
         if layout.audio_cache_attached != show_cache {
             let caching_group = imp.caching_group.get();

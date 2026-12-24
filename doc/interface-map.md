@@ -426,17 +426,27 @@ Files: `src/app/components/shell/utility_panel/` (tabs and frame) and
 ## 10. Theme, preferences, login and small things
 
 - Preferences (`src/app/components/pages/settings/settings.blp`, `settings.rs`,
-  `settings_model.rs`) has built-in search enabled and is split into three
+  `settings_model.rs`) has built-in search enabled and is split into four
   pages: `general_page` (Appearance, Music Source switcher in
   `music_source_group` / `music_source_combo` for `music-source`,
   `local-music-folders`, `subsonic-url`, `subsonic-username`, and
-  `subsonic-password`, Playback, Caching, Experimental Features), `audio_page`
+  `subsonic-password`, Playback, Experimental Features), `audio_page`
   (`win.preferences-audio`, holding `soloist_group`, `crossfade_seconds` for
   `crossfade-seconds` via `MixController` (hidden, and played as 0, while
   `CROSSFADE_AVAILABLE` in `canto-config` is false), plus the librespot/audio engine
-  normalisation, equalizer, pan, pitch and network controls; Spotify-only sections
-  hide on Local/Subsonic), and `integrations_page`
-  (`win.preferences-integrations`).
+  normalisation, equalizer, pan and pitch controls; Spotify-only sections
+  hide on Local/Subsonic), `integrations_page`
+  (`win.preferences-integrations`) and `advanced_page`.
+- `advanced_page` holds what most people never touch, in this order:
+  `audio_output_group` (backend, ALSA device, sample format, volume curve),
+  `network_group`, `caching_group` and `visual_bridge_group`. The first two
+  belong to Canto's own player and come and go with it;
+  `sync_audio_page_layout` puts the page back in order each time, since a
+  group added again goes to the end. The normalisation details sit folded in
+  `normalisation_tuning` (an `Adw.ExpanderRow`) under their switch. The
+  dialog is 720 wide (`content-width`) so the four tab titles fit. Test:
+  `assert_preferences_advanced_holds_the_technical_settings`
+  (`src/app/components/gtk_tests/settings.rs`).
 - Soloist onboarding: when an account needs Soloist and has no API key saved,
   `soloist_banner_revealer` under `top_bar` in `src/window.blp` shows a
   dismissible contextual banner (`should_show_soloist_banner` in
