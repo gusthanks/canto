@@ -690,37 +690,74 @@ impl WindowLayout {
 
     /// In narrow windows home and search sit at the start of the top bar;
     /// with the full sidebar open they move right, to end where it ends.
+    ///
+    /// The place is checked after each frame the window draws anyway: while
+    /// the sidebar slides or the window resizes every frame is one, and at
+    /// rest there is none. A correction asks for one more frame, which finds
+    /// nothing left to correct. It was a tick callback that never ended, and
+    /// that alone kept the window drawing frames at rest (24/12)
     fn align_top_center_with_sidebar(builder: &gtk::Builder) {
         let center: gtk::Widget = builder.object("top_center").unwrap();
         let top_bar: gtk::Widget = builder.object("top_bar").unwrap();
         let sidebar: gtk::Widget = builder.object("navigation_panel").unwrap();
-        let weak_bar = top_bar.downgrade();
-        let weak_sidebar = sidebar.downgrade();
-        center.add_tick_callback(move |center, _| {
-            let (Some(bar), Some(sidebar)) = (weak_bar.upgrade(), weak_sidebar.upgrade()) else {
-                return glib::ControlFlow::Break;
-            };
-            let current = center.margin_start();
-            let mut wanted = 0;
-            let beside = sidebar.is_mapped()
-                && !sidebar.has_css_class(RAIL_CLASS)
-                && center.halign() == gtk::Align::Start;
-            if beside {
-                if let (Some(side), Some(own)) =
-                    (sidebar.compute_bounds(&bar), center.compute_bounds(&bar))
-                {
-                    let sidebar_end = side.x() + side.width();
-                    let start_without_margin = own.x() - current as f32;
-                    let gap = 12.0;
-                    wanted =
-                        (sidebar_end - gap - own.width() - start_without_margin).max(0.0) as i32;
+
+        type Watch = Rc<RefCell<Option<(gtk::gdk::FrameClock, glib::SignalHandlerId)>>>;
+        let watch: Watch = Default::default();
+        let start = {
+            let watch = Rc::clone(&watch);
+            let weak_bar = top_bar.downgrade();
+            let weak_sidebar = sidebar.downgrade();
+            move |center: &gtk::Widget| {
+                let Some(clock) = center.frame_clock() else {
+                    return;
+                };
+                let weak_center = center.downgrade();
+                let weak_bar = weak_bar.clone();
+                let weak_sidebar = weak_sidebar.clone();
+                let id = clock.connect_after_paint(move |_| {
+                    if let (Some(center), Some(bar), Some(sidebar)) = (
+                        weak_center.upgrade(),
+                        weak_bar.upgrade(),
+                        weak_sidebar.upgrade(),
+                    ) {
+                        Self::place_top_center(&center, &bar, &sidebar);
+                    }
+                });
+                if let Some((old_clock, old_id)) = watch.replace(Some((clock, id))) {
+                    old_clock.disconnect(old_id);
                 }
             }
-            if (wanted - current).abs() > 1 {
-                center.set_margin_start(wanted);
+        };
+        if center.is_realized() {
+            start(&center);
+        }
+        center.connect_realize(start);
+        center.connect_unrealize(move |_| {
+            if let Some((clock, id)) = watch.take() {
+                clock.disconnect(id);
             }
-            glib::ControlFlow::Continue
         });
+    }
+
+    fn place_top_center(center: &gtk::Widget, bar: &gtk::Widget, sidebar: &gtk::Widget) {
+        let current = center.margin_start();
+        let mut wanted = 0;
+        let beside = sidebar.is_mapped()
+            && !sidebar.has_css_class(RAIL_CLASS)
+            && center.halign() == gtk::Align::Start;
+        if beside {
+            if let (Some(side), Some(own)) =
+                (sidebar.compute_bounds(bar), center.compute_bounds(bar))
+            {
+                let sidebar_end = side.x() + side.width();
+                let start_without_margin = own.x() - current as f32;
+                let gap = 12.0;
+                wanted = (sidebar_end - gap - own.width() - start_without_margin).max(0.0) as i32;
+            }
+        }
+        if (wanted - current).abs() > 1 {
+            center.set_margin_start(wanted);
+        }
     }
 
     fn open_navigation_overlay(&self) {
