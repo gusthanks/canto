@@ -154,10 +154,6 @@ impl SongList {
         self.complete && !self.has_gap()
     }
 
-    pub fn batch_size(&self) -> usize {
-        self.batch_size
-    }
-
     pub fn iter(&self) -> impl Iterator<Item = &SongModel> {
         self.iter_from(0).map(|(_, song)| song)
     }
@@ -404,20 +400,6 @@ impl SongList {
             .filter_map(move |i| self.batches.get(&i))
             .nth(bi)?;
         batch.get(i % batch_size)
-    }
-
-    // Return the request needed to load the song at index i (if not loaded yet)
-    pub fn needed_batch_for(&self, i: usize) -> Option<PageRequest> {
-        let batch_size = self.batch_size;
-        let batch_id = i / batch_size;
-        if self.batches.contains_key(&batch_id) {
-            None
-        } else {
-            Some(PageRequest {
-                offset: batch_id * batch_size,
-                batch_size,
-            })
-        }
     }
 
     // Get the full song batch that contains i

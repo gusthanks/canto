@@ -146,13 +146,6 @@ impl UtilityPanelWidget {
         }
     }
 
-    pub fn set_content(&self, content: Option<&gtk::Widget>, _title: &str) {
-        self.set_pages(&PanelPages {
-            queue: content.cloned(),
-            ..Default::default()
-        });
-    }
-
     /// The Now Playing tab's bars move while music plays.
     pub fn set_now_playing(&self, playing: bool) {
         let indicator = &self.imp().now_indicator;

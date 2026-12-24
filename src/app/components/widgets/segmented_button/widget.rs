@@ -238,25 +238,6 @@ impl SegmentedButton {
         self.widget.imp().behavior.get()
     }
 
-    /// Force the control open or closed.
-    #[allow(dead_code)]
-    pub fn set_expanded(&self, value: bool) {
-        if value {
-            self.widget.set_expanded_internal(true);
-        } else {
-            let widget = self.widget.clone();
-            glib::idle_add_local_once(move || {
-                widget.set_expanded_internal(false);
-            });
-        }
-    }
-
-    /// Whether the extra segments are currently revealed.
-    #[allow(dead_code)]
-    pub fn is_expanded(&self) -> bool {
-        self.widget.imp().expanded.get()
-    }
-
     /// The root GTK widget to insert into the UI.
     pub fn widget(&self) -> &gtk::Widget {
         self.widget.upcast_ref()

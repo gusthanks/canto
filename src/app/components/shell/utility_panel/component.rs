@@ -39,14 +39,6 @@ impl UtilityPanel {
             .set_visible(has_content && !self.split.is_collapsed());
     }
 
-    #[allow(dead_code)]
-    pub fn set_content(&self, content: Option<&gtk::Widget>, _title: &str) {
-        self.set_pages(&PanelPages {
-            queue: content.cloned(),
-            ..Default::default()
-        });
-    }
-
     pub fn set_selection(&self, selected: Option<usize>, all_selected: bool) {
         self.widget.set_selection(selected, all_selected);
     }

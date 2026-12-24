@@ -111,13 +111,6 @@ impl SongListModel {
         self.inner().iter().map(|s| s.into_description()).collect()
     }
 
-    pub fn map_collect<T>(&self, map: impl Fn(Track) -> T) -> Vec<T> {
-        self.inner()
-            .iter()
-            .map(|s| map(s.into_description()))
-            .collect()
-    }
-
     pub fn add(&mut self, song_batch: Page<Track>) -> SongListModelPending {
         let range = self.inner_mut().add(song_batch);
         SongListModelPending::new(range, self)
@@ -137,10 +130,6 @@ impl SongListModel {
 
     pub fn song_batch_for(&self, i: usize) -> Option<Page<Track>> {
         self.inner().song_batch_for(i)
-    }
-
-    pub fn needed_batch_for(&self, i: usize) -> Option<PageRequest> {
-        self.inner().needed_batch_for(i)
     }
 
     pub fn is_complete(&self) -> bool {

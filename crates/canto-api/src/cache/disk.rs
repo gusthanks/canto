@@ -20,7 +20,6 @@ use uuid::Uuid;
 const NAMESPACE_URL: Uuid = Uuid::NAMESPACE_URL;
 
 /// Derive a deterministic UUIDv5 from a cache key.
-#[allow(dead_code)] // Not wired up yet.
 fn key_to_uuid(key: &str) -> Uuid {
     Uuid::new_v5(&NAMESPACE_URL, key.as_bytes())
 }

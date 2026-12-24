@@ -41,9 +41,7 @@ fn setup_credits(about: &libadwaita::AboutDialog) {
 
 fn setup_issue_link(about: &libadwaita::AboutDialog) {
     about.connect_activate_link(|_, uri| {
-        if uri.starts_with("https://github.com/Diegovsky/riff/issues")
-            || uri.starts_with("https://github.com/gusthanks/canto/issues")
-        {
+        if uri.starts_with("https://github.com/gusthanks/canto/issues") {
             report_issue();
             true
         } else {

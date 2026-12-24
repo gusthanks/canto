@@ -105,14 +105,6 @@ impl SongModel {
         );
     }
 
-    pub fn bind_artist(&self, o: &impl ObjectType, property: &str) {
-        self.imp().push_binding(
-            self.bind_property("artist", o, property)
-                .flags(glib::BindingFlags::DEFAULT | glib::BindingFlags::SYNC_CREATE)
-                .build(),
-        );
-    }
-
     pub fn bind_title(&self, o: &impl ObjectType, property: &str) {
         self.imp().push_binding(
             self.bind_property("title", o, property)
