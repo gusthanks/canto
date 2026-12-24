@@ -12,6 +12,7 @@ use std::future::Future;
 use std::sync::Arc;
 
 use crate::app::models::Track;
+use crate::app::state::Undo;
 use crate::app::{
     load, playlist_actions, AppAction, AppEvent, AppModel, BrowserAction, Dispatcher,
 };
@@ -102,6 +103,24 @@ where
     F: 'static + Send + Future<Output = Result<Vec<AppAction>, DomainError>>,
 {
     spawn_api_call(dispatcher, call)
+}
+
+/// Puts back what a notice's "Undo" button stands for (`AppAction::ShowUndo`).
+pub fn run_undo(app_model: &AppModel, dispatcher: &Dispatcher, undo: Undo) {
+    match undo {
+        Undo::SaveTracks(tracks) => {
+            let api = app_model.api();
+            dispatch_api_call(dispatcher, move || async move {
+                let ids = tracks.iter().map(|track| track.rri.id.clone()).collect();
+                api.save_tracks(ids).await?;
+                Ok(BrowserAction::SaveTracks(tracks).into())
+            });
+        }
+        // Says "Added to <playlist>" when done, as any add does
+        Undo::AddTracksToPlaylist(id, tracks) => {
+            add_tracks_to_playlist(app_model, dispatcher, id, tracks, None);
+        }
+    }
 }
 
 pub fn add_tracks_to_playlist(

@@ -3,22 +3,22 @@ use std::cell::Ref;
 use std::collections::HashSet;
 use std::ops::Deref;
 use std::rc::Rc;
-use std::sync::Arc;
 
 use gio::prelude::*;
 use gio::SimpleActionGroup;
 
 use crate::app::components::{
     add_tracks_to_playlist, build_song_menu_with_radio, dispatch_api_call, dispatch_api_call_many,
-    queue_source_tracks, PlaylistPicker, QueueMenuEntry, SongActions, REMOVE_FROM_PLAYLIST_ACTION,
+    labels, queue_source_tracks, PlaylistPicker, QueueMenuEntry, SongActions,
+    REMOVE_FROM_PLAYLIST_ACTION,
 };
 use crate::app::dispatch::Dispatcher;
 use crate::app::models::{SongListModel, Track};
 use crate::app::state::{
     load_context, start_actions, BrowserAction, PlaybackAction, SelectionAction, SelectionContext,
-    SelectionState,
+    SelectionState, Undo,
 };
-use crate::app::{AppAction, AppModel, AppState, SongsSource};
+use crate::app::{playlist_actions, AppAction, AppModel, AppState, SongsSource};
 use crate::settings;
 use canto_config::feature_flags::{self, FeatureFlag};
 
@@ -338,17 +338,25 @@ impl DetailsPageModel {
         };
         let id = id.clone();
         let uri = song.rri.uri.clone()?;
-        let api = self.app_model.api();
+        let song = song.clone();
+        let app_model = Rc::clone(&self.app_model);
         let dispatcher = self.dispatcher.clone();
         let action = gio::SimpleAction::new(REMOVE_FROM_PLAYLIST_ACTION, None);
         action.set_enabled(false);
         action.connect_activate(move |_, _| {
-            let api = Arc::clone(&api);
+            let api = app_model.api();
             let id = id.clone();
             let uris = vec![uri.clone()];
-            dispatch_api_call(&dispatcher, move || async move {
+            let removed = labels::removed_from_playlist_label(
+                playlist_actions::playlist_title(&app_model.get_state(), &id).as_deref(),
+            );
+            let undo = Undo::AddTracksToPlaylist(id.clone(), vec![song.clone()]);
+            dispatch_api_call_many(&dispatcher, move || async move {
                 api.remove_from_playlist(&id, uris.clone()).await?;
-                Ok(BrowserAction::RemoveTracksFromPlaylist(id, uris).into())
+                Ok(vec![
+                    BrowserAction::RemoveTracksFromPlaylist(id, uris).into(),
+                    AppAction::ShowUndo(removed, undo),
+                ])
             })
         });
         Some(action)
@@ -539,9 +547,15 @@ impl DetailsPageModel {
         let is_liked = self.is_song_liked(&song_id);
 
         if is_liked {
-            dispatch_api_call(&self.dispatcher, move || async move {
+            dispatch_api_call_many(&self.dispatcher, move || async move {
                 api.remove_tracks(vec![song_id.clone()]).await?;
-                Ok(BrowserAction::RemoveSavedTracks(vec![song_id]).into())
+                Ok(vec![
+                    BrowserAction::RemoveSavedTracks(vec![song_id]).into(),
+                    AppAction::ShowUndo(
+                        labels::REMOVED_FROM_LIKED.clone(),
+                        Undo::SaveTracks(vec![song_desc]),
+                    ),
+                ])
             });
         } else {
             dispatch_api_call(&self.dispatcher, move || async move {

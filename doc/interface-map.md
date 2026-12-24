@@ -19,6 +19,15 @@ decided about it. Read the section of an area before changing it.
   `Adw.OverlaySplitView`s: `navigation_split` (the library on the start side)
   and `utility_split` (the side panel on the end side), with the player bar
   below.
+- Notices (toasts) come from `src/app/components/shell/notification/mod.rs`:
+  `AppAction::ShowNotification` for plain text, `AppAction::ShowUndo` for a
+  removal that can be put back. Unliking a song ("Removed from Liked Songs")
+  and removing tracks from a playlist (`removed_from_playlist_label`) send
+  one with an `Undo` value; the "Undo" button runs `run_undo`
+  (`src/app/components/mod.rs`): the songs are liked again, or added to the
+  playlist again, at its end. One undo notice at a time: a newer one
+  replaces the one on screen (`show_undo`). Test:
+  `assert_removal_notice_offers_undo` (`notification.rs`).
 - The library, the page and the side panel are rounded cards over the bars'
   color (`@headerbar_bg_color`), with an 8 px gap between them. Both split views
   carry `canto-cards`; the rules are at the end of `src/app.css` (margins,

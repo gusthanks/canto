@@ -11,9 +11,11 @@ use std::cell::RefCell;
 use std::rc::Rc;
 
 use crate::app::components::utils::Clock;
-use crate::app::components::{dispatch_api_call, labels, remember_app_copied_link, EventListener};
+use crate::app::components::{
+    dispatch_api_call, dispatch_api_call_many, labels, remember_app_copied_link, EventListener,
+};
 use crate::app::models::{ArtistRef, Track, TrackExt};
-use crate::app::state::PlaybackEvent;
+use crate::app::state::{PlaybackEvent, Undo};
 use crate::app::{load, AppAction, AppEvent, AppModel, BrowserAction, BrowserEvent, Dispatcher};
 use canto_api::models::is_resource_url;
 use canto_api::{GeniusTrackInfo, Lyrics};
@@ -170,9 +172,15 @@ pub fn toggle_track_like(app_model: &AppModel, dispatcher: &Dispatcher, song: Tr
     let id = song.rri.id.clone();
     let api = app_model.api();
     if liked {
-        dispatch_api_call(dispatcher, move || async move {
+        dispatch_api_call_many(dispatcher, move || async move {
             api.remove_tracks(vec![id.clone()]).await?;
-            Ok(BrowserAction::RemoveSavedTracks(vec![id]).into())
+            Ok(vec![
+                BrowserAction::RemoveSavedTracks(vec![id]).into(),
+                AppAction::ShowUndo(
+                    labels::REMOVED_FROM_LIKED.clone(),
+                    Undo::SaveTracks(vec![song]),
+                ),
+            ])
         });
     } else {
         dispatch_api_call(dispatcher, move || async move {

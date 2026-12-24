@@ -13,6 +13,17 @@ use crate::app::state::{
     EntryKey, Route, SpotifyLink, UpdatableState,
 };
 
+/// What the "Undo" button of a notice puts back (`AppAction::ShowUndo`,
+/// run by `run_undo` in `components/mod.rs`).
+#[derive(Clone, Debug)]
+pub enum Undo {
+    /// Like these tracks again.
+    SaveTracks(Vec<Track>),
+    /// Add these tracks to the playlist again. They go to its end: the
+    /// places they had are not kept.
+    AddTracksToPlaylist(String, Vec<Track>),
+}
+
 // It's a big one...
 // All possible actions!
 // It's probably a VERY poor way to layout such a big enum, just look at the size, I'm so sorry I am not a sytems programmer
@@ -28,6 +39,8 @@ pub enum AppAction {
     Start,
     Raise,
     ShowNotification(String),
+    // A notice with an "Undo" button, for something just removed
+    ShowUndo(String, Undo),
     // A Spotify link from outside Canto (a `spotify:` URI handed to the app,
     // or MPRIS OpenUri): albums, artists and playlists open their page; a
     // song opens its album (resolved by ClipboardImport, which has the API)
@@ -95,6 +108,7 @@ pub enum AppEvent {
     Started,
     Raised,
     NotificationShown(String),
+    UndoShown(String, Undo),
     LinkOpenRequested(SpotifyLink),
     CurrentTrackLikeToggleRequested,
     RestartRequiredShown,
@@ -141,6 +155,7 @@ impl AppState {
             // Couple of actions that don't mutate the state (not intested in keeping track of what they change)
             // they're here just to have a consistent way of doing things (always an Action)
             AppAction::ShowNotification(c) => vec![AppEvent::NotificationShown(c)],
+            AppAction::ShowUndo(text, undo) => vec![AppEvent::UndoShown(text, undo)],
             AppAction::ToggleCurrentTrackLike => vec![AppEvent::CurrentTrackLikeToggleRequested],
             AppAction::OpenLink(text) => match SpotifyLink::parse(&text) {
                 Some(link) => vec![AppEvent::LinkOpenRequested(link)],

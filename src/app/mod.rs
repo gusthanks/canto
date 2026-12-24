@@ -269,7 +269,7 @@ impl App {
                 Arc::clone(&self.token_provider),
                 Arc::clone(&self.session_token_provider),
             ),
-            App::make_notification(builder),
+            App::make_notification(builder, Rc::clone(model), dispatcher.clone()),
             Box::new(theme::ThemeController::new(
                 Rc::clone(model),
                 Rc::clone(&self.theme_engine),
@@ -485,9 +485,16 @@ impl App {
         Box::new(user_menu)
     }
 
-    fn make_notification(builder: &gtk::Builder) -> Box<Notification> {
+    fn make_notification(
+        builder: &gtk::Builder,
+        app_model: Rc<AppModel>,
+        dispatcher: Dispatcher,
+    ) -> Box<Notification> {
         let toast_overlay: libadwaita::ToastOverlay = builder.object("toast_overlay").unwrap();
-        Box::new(Notification::new(toast_overlay))
+        Box::new(
+            Notification::new(toast_overlay)
+                .with_undo(move |undo| run_undo(&app_model, &dispatcher, undo)),
+        )
     }
 
     fn make_clipboard_import(

@@ -28,6 +28,7 @@ macro_rules! gtk_tests {
 mod dumps;
 mod library;
 mod lyrics;
+mod notification;
 mod now_panel;
 mod playback_bar;
 mod queue;

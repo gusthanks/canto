@@ -1,10 +1,10 @@
 use crate::app::components::EventListener;
-use crate::app::state::PlaybackEvent;
+use crate::app::state::{PlaybackEvent, Undo};
 use crate::app::AppEvent;
 use gettextrs::*;
 use gtk::prelude::*;
 use libadwaita::prelude::*;
-use std::cell::RefCell;
+use std::cell::{Cell, RefCell};
 use std::collections::HashMap;
 use std::rc::Rc;
 
@@ -17,6 +17,11 @@ type ActiveToasts = Rc<RefCell<HashMap<String, libadwaita::Toast>>>;
 pub struct Notification {
     toast_overlay: libadwaita::ToastOverlay,
     active: ActiveToasts,
+    /// What an "Undo" button runs (`with_undo`).
+    undo: Option<Rc<dyn Fn(Undo)>>,
+    /// The undo notice on screen, if any: a newer one takes its place.
+    last_undo: Rc<RefCell<Option<libadwaita::Toast>>>,
+    undo_count: Rc<Cell<u32>>,
 }
 
 impl Notification {
@@ -24,12 +29,21 @@ impl Notification {
         let notification = Self {
             toast_overlay,
             active: Rc::new(RefCell::new(HashMap::new())),
+            undo: None,
+            last_undo: Rc::new(RefCell::new(None)),
+            undo_count: Rc::new(Cell::new(0)),
         };
         if let Some(window) = notification.window() {
             let notification = notification.clone();
             window.connect_visible_dialog_notify(move |_| notification.dialog_changed());
         }
         notification
+    }
+
+    /// `run` puts back what an undo notice's button stands for.
+    pub fn with_undo(mut self, run: impl Fn(Undo) + 'static) -> Self {
+        self.undo = Some(Rc::new(run));
+        self
     }
 
     fn window(&self) -> Option<libadwaita::ApplicationWindow> {
@@ -87,6 +101,30 @@ impl Notification {
         self.add(content.to_string(), toast);
     }
 
+    /// A notice with an "Undo" button, for something just removed. One at a
+    /// time: a second removal replaces the first notice instead of waiting
+    /// behind it, so the button on screen always undoes the latest one.
+    fn show_undo(&self, content: &str, undo: Undo) {
+        let previous = self.last_undo.borrow_mut().take();
+        if let Some(previous) = previous {
+            previous.dismiss();
+        }
+        let toast = libadwaita::Toast::builder()
+            .title(content)
+            // translators: Button in a notification shown after removing something (a liked song, a track from a playlist): it puts it back.
+            .button_label(gettext("Undo"))
+            .build();
+        let run = self.undo.clone();
+        toast.connect_button_clicked(move |_| {
+            if let Some(run) = &run {
+                run(undo.clone());
+            }
+        });
+        self.last_undo.replace(Some(toast.clone()));
+        self.undo_count.set(self.undo_count.get().wrapping_add(1));
+        self.add(format!("undo-{}", self.undo_count.get()), toast);
+    }
+
     fn show_restart_required(&self) {
         let toast = libadwaita::Toast::builder()
             // translators: Shown in a toast after closing settings when a changed setting needs an app restart.
@@ -130,6 +168,7 @@ impl EventListener for Notification {
     fn on_event(&mut self, event: &AppEvent) {
         match event {
             AppEvent::NotificationShown(content) => self.show(content),
+            AppEvent::UndoShown(content, undo) => self.show_undo(content, undo.clone()),
             AppEvent::RestartRequiredShown => self.show_restart_required(),
             AppEvent::ConnectionLostChanged(lost) => self.set_connection_lost(*lost),
             AppEvent::PlaybackEvent(PlaybackEvent::NoPreviousTrack) => {

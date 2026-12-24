@@ -106,6 +106,9 @@ lazy_static! {
     // translators: This is the caption shown in the header of an album's detail page when the release is an EP (extended play).
     pub static ref EP_CAPTION: String = gettext("EP");
 
+    // translators: This notification, with an "Undo" button, is shown when tracks were removed from the Liked Songs.
+    pub static ref REMOVED_FROM_LIKED: String = gettext("Removed from Liked Songs");
+
     // The three texts of a page that could not be loaded (the same as in details_page.blp).
     pub static ref PAGE_LOAD_FAILED: String = gettext("Couldn't Load This Page");
     pub static ref PAGE_LOAD_FAILED_HINT: String = gettext("Check your connection and try again.");
@@ -127,6 +130,15 @@ lazy_static! {
 pub fn added_to_playlist_label(playlist: &str) -> String {
     // translators: This notification is shown when a track was added to a playlist; {} is the name of the playlist.
     fill(gettext("Added to {}"), &[playlist])
+}
+
+pub fn removed_from_playlist_label(playlist: Option<&str>) -> String {
+    match playlist.filter(|title| !title.is_empty()) {
+        // translators: This notification, with an "Undo" button, is shown when tracks were removed from a playlist; {} is the name of the playlist.
+        Some(playlist) => fill(gettext("Removed from {}"), &[playlist]),
+        // translators: This notification, with an "Undo" button, is shown when tracks were removed from a playlist whose name is not known.
+        None => gettext("Removed from playlist"),
+    }
 }
 
 pub fn already_in_playlist_label(playlist: &str) -> String {

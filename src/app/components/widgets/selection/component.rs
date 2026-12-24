@@ -4,13 +4,13 @@ use std::ops::Deref;
 use std::rc::Rc;
 
 use crate::app::components::{
-    add_tracks_to_playlist, dispatch_api_call_many, Component, EventListener,
+    add_tracks_to_playlist, dispatch_api_call_many, labels, Component, EventListener,
 };
 use crate::app::models::{PlaylistSummary, Track};
 use crate::app::state::{
-    LoginEvent, SelectionAction, SelectionContext, SelectionEvent, SelectionState,
+    LoginEvent, SelectionAction, SelectionContext, SelectionEvent, SelectionState, Undo,
 };
-use crate::app::{AppAction, AppEvent, AppModel, BrowserAction, Dispatcher};
+use crate::app::{playlist_actions, AppAction, AppEvent, AppModel, BrowserAction, Dispatcher};
 
 use super::widget::{SelectionToolState, SelectionToolbarWidget};
 
@@ -62,14 +62,14 @@ impl SelectionToolbarModel {
 
     fn remove_saved_tracks(&self) {
         let api = self.app_model.api();
-        let ids: Vec<String> = self
-            .selection()
-            .peek_selection()
-            .map(|s| s.rri.id.clone())
-            .collect();
+        let tracks: Vec<Track> = self.selection().peek_selection().cloned().collect();
+        let ids: Vec<String> = tracks.iter().map(|s| s.rri.id.clone()).collect();
         dispatch_api_call_many(&self.dispatcher, move || async move {
             api.remove_tracks(ids).await?;
-            Ok(vec![AppAction::UnsaveSelection])
+            Ok(vec![
+                AppAction::UnsaveSelection,
+                AppAction::ShowUndo(labels::REMOVED_FROM_LIKED.clone(), Undo::SaveTracks(tracks)),
+            ])
         })
     }
 
@@ -99,16 +99,23 @@ impl SelectionToolbarModel {
     fn remove_from_playlist(&self, id: &str) {
         let api = self.app_model.api();
         let id = id.to_string();
-        let uris: Vec<String> = self
+        let tracks: Vec<Track> = self
             .selection()
             .peek_selection()
-            .filter_map(|s| s.rri.uri.clone())
+            .filter(|s| s.rri.uri.is_some())
+            .cloned()
             .collect();
+        let uris: Vec<String> = tracks.iter().filter_map(|s| s.rri.uri.clone()).collect();
+        let removed = labels::removed_from_playlist_label(
+            playlist_actions::playlist_title(&self.app_model.get_state(), &id).as_deref(),
+        );
+        let undo = Undo::AddTracksToPlaylist(id.clone(), tracks);
         dispatch_api_call_many(&self.dispatcher, move || async move {
             api.remove_from_playlist(&id, uris.clone()).await?;
             Ok(vec![
                 BrowserAction::RemoveTracksFromPlaylist(id, uris).into(),
                 SelectionAction::Clear.into(),
+                AppAction::ShowUndo(removed, undo),
             ])
         })
     }

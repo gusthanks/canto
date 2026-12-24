@@ -215,6 +215,11 @@ msgstr ""
 msgid "EP"
 msgstr ""
 
+#. translators: This notification, with an "Undo" button, is shown when tracks were removed from the Liked Songs.
+#: src/app/components/labels.rs
+msgid "Removed from Liked Songs"
+msgstr ""
+
 #. translators: Shown in place of a card list when the selected filter (e.g. "EPs") matches nothing.
 #. Translators: Shown in place of a card list when the selected filter (e.g. "EPs") matches nothing.
 #: src/app/components/labels.rs
@@ -243,6 +248,17 @@ msgstr ""
 #: src/app/components/labels.rs
 #, rust-format
 msgid "Added to {}"
+msgstr ""
+
+#. translators: This notification, with an "Undo" button, is shown when tracks were removed from a playlist; {} is the name of the playlist.
+#: src/app/components/labels.rs
+#, rust-format
+msgid "Removed from {}"
+msgstr ""
+
+#. translators: This notification, with an "Undo" button, is shown when tracks were removed from a playlist whose name is not known.
+#: src/app/components/labels.rs
+msgid "Removed from playlist"
 msgstr ""
 
 #. translators: This notification is shown when nothing was added to a playlist, as it already lists the tracks; {} is the name of the playlist.
@@ -1371,6 +1387,11 @@ msgstr ""
 
 #: src/app/components/shell/device_selector/widget.rs
 msgid "This Computer"
+msgstr ""
+
+#. translators: Button in a notification shown after removing something (a liked song, a track from a playlist): it puts it back.
+#: src/app/components/shell/notification/mod.rs
+msgid "Undo"
 msgstr ""
 
 #. translators: Shown in a toast after closing settings when a changed setting needs an app restart.
