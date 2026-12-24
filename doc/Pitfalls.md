@@ -118,6 +118,14 @@ the slider's own margin (libadwaita uses it for the click area). Rule in
 `.content-pane` of an `OverlaySplitView` exist only at runtime: find them among
 the split's children by class and set their overflow in code.
 
+**The floating pane's class depends on the libadwaita version.** A collapsed
+`OverlaySplitView` marks its sidebar pane `.overlay-pane` from libadwaita 1.10
+and `.background` in 1.9, which is what the Flatpak runtime (GNOME 50) ships.
+A rule written for one alone drew the drawer without its frame in the Flatpak
+and passed on a machine with 1.10. Match both, as the drawer rules in
+`src/app.css` do. The canto-tests workflow runs the GTK tests on 1.9; check
+`assert_drawer_layout` in `src/app/components/gtk_tests/shell_layout.rs`.
+
 **The `.blp` default shows in tests.** Code that fills a widget may not run in a
 test, so the default from the `.blp` renders. When removing a text or icon,
 clear the `.blp` default too, not only the Rust setter.

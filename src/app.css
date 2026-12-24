@@ -895,20 +895,23 @@ overlay-split-view.canto-cards .navigation-sidebar {
 /* Narrow windows: the side panel floats over the page as a drawer (see
    shell/layout). Floating, the split's panes lose .sidebar-pane and
    .content-pane, so the rules above stop applying: the page keeps its gap
-   at the window's edge */
-overlay-split-view.utility-split--floating > widget:not(.overlay-pane) {
+   at the window's edge. The floating pane is .overlay-pane from libadwaita
+   1.10 and .background in 1.9, the one the Flatpak runtime ships */
+overlay-split-view.utility-split--floating > widget:not(.overlay-pane):not(.background) {
   margin-right: 4px;
 }
 
 /* The drawer is a card inside its pane. libadwaita dims the page only up
    to the pane's edge, so the gap around the card is the pane's own,
    shaded like the dimmed page */
-overlay-split-view.utility-split--floating > .overlay-pane {
+overlay-split-view.utility-split--floating > .overlay-pane,
+overlay-split-view.utility-split--floating > widget.background {
   padding: 8px;
   background-color: @shade_color;
 }
 
-overlay-split-view.utility-split--floating > .overlay-pane > * {
+overlay-split-view.utility-split--floating > .overlay-pane > *,
+overlay-split-view.utility-split--floating > widget.background > * {
   border-radius: 10px;
   background-color: @view_bg_color;
   box-shadow: 0 1px 4px alpha(black, 0.35), 0 0 0 1px alpha(@window_fg_color, 0.06);

@@ -666,7 +666,7 @@ impl WindowLayout {
     /// The library, the page and the side panel are rounded cards (see
     /// `.canto-cards` in app.css); what is inside them is cut at the corners.
     /// A window that starts narrow has its side panel floating already: its
-    /// pane is then an `.overlay-pane`.
+    /// pane is then an `.overlay-pane` (`.background` before libadwaita 1.10).
     fn clip_card_panes(builder: &gtk::Builder) {
         for name in ["navigation_split", "utility_split"] {
             let Some(split) = builder.object::<libadwaita::OverlaySplitView>(name) else {
@@ -674,7 +674,7 @@ impl WindowLayout {
             };
             let mut child = split.first_child();
             while let Some(pane) = child {
-                if ["sidebar-pane", "content-pane", "overlay-pane"]
+                if ["sidebar-pane", "content-pane", "overlay-pane", "background"]
                     .iter()
                     .any(|class| pane.has_css_class(class))
                 {
