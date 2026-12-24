@@ -2,7 +2,6 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Riff\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-24 21:12-0300\n"
 "Language: fi\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -11,194 +10,191 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #. translators: This is part of a contextual menu attached to a single track; this entry allows viewing the album containing a specific track.
-#: src/app/components/labels.rs:8
+#: src/app/components/labels.rs
 msgid "View Album"
 msgstr "Näytä albumi"
 
 #. translators: This is part of a contextual menu attached to a single track; the intent is to copy the link (public URL) to a specific track.
-#: src/app/components/labels.rs:11
-#: src/app/components/widgets/details_page/header.blp:214
+#: src/app/components/labels.rs
+#: src/app/components/widgets/details_page/header.blp
 msgid "Copy Link"
 msgstr "Kopioi linkki"
 
 #. translators: This is part of a contextual menu attached to a single track; this entry queues the track after the tracks already queued.
-#: src/app/components/labels.rs:14
-#: src/app/components/widgets/selection/selection_toolbar.blp:38
+#: src/app/components/labels.rs
+#: src/app/components/widgets/selection/selection_toolbar.blp
 msgid "Add to Queue"
 msgstr "Lisää jonoon"
 
 #. translators: This is part of a contextual menu attached to a single track; this entry opens a list of playlists to add the track to.
-#: src/app/components/labels.rs:17
-#: src/app/components/widgets/selection/selection_toolbar.blp:50
+#: src/app/components/labels.rs
+#: src/app/components/widgets/selection/selection_toolbar.blp
 msgid "Add to Playlist"
 msgstr "Lisää soittolistaan..."
 
 #. translators: This is part of a contextual menu attached to a single track; this entry starts selecting tracks, with this one.
-#: src/app/components/labels.rs:20
+#: src/app/components/labels.rs
 #, fuzzy
 msgid "Select Track"
 msgstr "Tallennetut kappaleet"
 
 #. translators: This is part of a contextual menu attached to a single track; this entry removes the track from the playlist being viewed.
-#: src/app/components/labels.rs:23
-#: src/app/components/widgets/selection/selection_toolbar.blp:72
+#: src/app/components/labels.rs
+#: src/app/components/widgets/selection/selection_toolbar.blp
 #, fuzzy
 msgid "Remove from Playlist"
 msgstr "Poista jonosta"
 
 #. translators: Name of the user's saved tracks, as the source of what's playing (e.g. "Next from: Saved Tracks").
-#: src/app/components/labels.rs:26
+#: src/app/components/labels.rs
 msgid "Saved Tracks"
 msgstr "Tallennetut kappaleet"
 
 #. translators: Header above the tracks the user added to the play queue, on the queue page.
 #. translators: Heading of the card showing the track that plays next.
-#: src/app/components/labels.rs:29
-#: src/app/components/shell/now_panel/mod.rs:476
+#: src/app/components/labels.rs src/app/components/shell/now_panel/mod.rs
 msgid "Next in Queue"
 msgstr ""
 
 #. translators: Header of the current track, on the queue page (when shown in the list).
 #. Translators: Tooltip on the cover art in the player bar.
 #. Translators: Tab label for the current track in utility panel.
-#: src/app/components/labels.rs:32
-#: src/app/components/shell/command_palette/widget.rs:568
-#: src/app/components/pages/shortcuts/shortcuts.blp:84
-#: src/app/components/shell/playback/playback_info.blp:19
-#: src/app/components/shell/utility_panel/utility_panel.blp:48
+#: src/app/components/labels.rs
+#: src/app/components/shell/command_palette/widget.rs
+#: src/app/components/pages/shortcuts/shortcuts.blp
+#: src/app/components/shell/playback/playback_info.blp
+#: src/app/components/shell/utility_panel/utility_panel.blp
 msgid "Now Playing"
 msgstr "Nyt toistetaan"
 
 #. translators: Tooltip of the button in the header of the queued tracks, on the queue page. It removes all queued tracks.
-#: src/app/components/labels.rs:35
+#: src/app/components/labels.rs
 msgid "Clear Queue"
 msgstr ""
 
 #. translators: Notification shown after tracks were added to the play queue.
-#: src/app/components/labels.rs:38
+#: src/app/components/labels.rs
 #, fuzzy
 msgid "Added to queue"
 msgstr "Lisää jonoon"
 
 #. translators: This is part of a contextual menu attached to a single track; this entry removes a track from the play queue.
-#: src/app/components/labels.rs:41
+#: src/app/components/labels.rs
 msgid "Remove from Queue"
 msgstr "Poista jonosta"
 
 #. translators: Contextual menu entry moving a queued track one step earlier in the play queue.
-#: src/app/components/labels.rs:44
+#: src/app/components/labels.rs
 msgid "Move Up"
 msgstr ""
 
 #. translators: Contextual menu entry moving a queued track one step later in the play queue.
-#: src/app/components/labels.rs:47
+#: src/app/components/labels.rs
 msgid "Move Down"
 msgstr ""
 
 #. translators: This is part of a contextual menu attached to a single track; this entry saves the track to the user's saved tracks.
-#: src/app/components/labels.rs:50
-#: src/app/components/widgets/track_list/track_row.blp:178
-#: src/app/components/widgets/selection/selection_toolbar.blp:83
+#: src/app/components/labels.rs
+#: src/app/components/widgets/track_list/track_row.blp
+#: src/app/components/widgets/selection/selection_toolbar.blp
 #, fuzzy
 msgid "Add to Saved Tracks"
 msgstr "Tallennetut kappaleet"
 
 #. translators: This is part of a contextual menu attached to a single track; this entry removes the track from the user's saved tracks.
-#: src/app/components/labels.rs:53
+#: src/app/components/labels.rs
 #, fuzzy
 msgid "Remove from Saved Tracks"
 msgstr "Tallennetut kappaleet"
 
 #. translators: This is part of a contextual menu attached to a single track, and the tooltip of the pin button on a detail page; this entry pins the item to the sidebar.
-#: src/app/components/labels.rs:56
+#: src/app/components/labels.rs
 msgid "Pin to Sidebar"
 msgstr ""
 
 #. translators: This is part of a contextual menu attached to a single track, and the tooltip of the pin button on a detail page; this entry removes the item from the sidebar.
-#: src/app/components/labels.rs:59
+#: src/app/components/labels.rs
 msgid "Unpin from Sidebar"
 msgstr ""
 
 #. translators: This is the tooltip for the like/star button on an album's detail page; it saves the album to the user's saved albums.
-#: src/app/components/labels.rs:62
+#: src/app/components/labels.rs
 msgid "Add to Saved Albums"
 msgstr ""
 
 #. translators: This is the tooltip for the like/star button on an album's detail page; it removes the album from the user's saved albums.
-#: src/app/components/labels.rs:65
+#: src/app/components/labels.rs
 #, fuzzy
 msgid "Remove from Saved Albums"
 msgstr "Poista jonosta"
 
 #. translators: This is the tooltip for the like/star button on an artist's detail page; it follows the artist, adding them to the user's saved artists.
-#: src/app/components/labels.rs:68
+#: src/app/components/labels.rs
 #, fuzzy
 msgid "Add to Saved Artists"
 msgstr "Lisää soittolistaan..."
 
 #. translators: This is the tooltip for the like/star button on an artist's detail page; it unfollows the artist, removing them from the user's saved artists.
-#: src/app/components/labels.rs:71
+#: src/app/components/labels.rs
 #, fuzzy
 msgid "Remove from Saved Artists"
 msgstr "Ei tallennettuja soittolistoja."
 
 #. translators: This is the tooltip for the like/star button on a playlist's detail page; it saves the playlist to the user's saved playlists.
-#: src/app/components/labels.rs:74
+#: src/app/components/labels.rs
 #, fuzzy
 msgid "Add to Saved Playlists"
 msgstr "Lisää soittolistaan..."
 
 #. translators: This is the tooltip for the like/star button on a playlist's detail page; it removes the playlist from the user's saved playlists.
-#: src/app/components/labels.rs:77
+#: src/app/components/labels.rs
 #, fuzzy
 msgid "Remove from Saved Playlists"
 msgstr "Ei tallennettuja soittolistoja."
 
 #. translators: This is part of a contextual menu attached to a playlist in the sidebar; this entry starts playing the playlist from the first track.
-#: src/app/components/labels.rs:80
-#: src/app/components/shell/playback/playback_controls.rs:80
-#: src/app/components/shell/now_panel/stats.rs:411
-#: src/app/components/shell/now_panel/stats.rs:435
-#: src/app/components/shell/mini_player.rs:587
-#: src/app/components/shell/mini_player.rs:715
-#: src/app/components/widgets/details_page/header.rs:324
-#: src/app/components/widgets/details_page/header.blp:175
+#: src/app/components/labels.rs
+#: src/app/components/shell/playback/playback_controls.rs
+#: src/app/components/shell/now_panel/stats.rs
+#: src/app/components/shell/mini_player.rs
+#: src/app/components/widgets/details_page/header.rs
+#: src/app/components/widgets/details_page/header.blp
 msgid "Play"
 msgstr "Toista"
 
 #. translators: This is part of a contextual menu attached to a playlist in the sidebar; this entry starts playing the playlist in shuffle mode.
-#: src/app/components/labels.rs:83
-#: src/app/components/pages/shortcuts/shortcuts.blp:50
-#: src/app/components/shell/playback/playback_controls.blp:15
-#: src/app/components/widgets/details_page/header.blp:188
+#: src/app/components/labels.rs
+#: src/app/components/pages/shortcuts/shortcuts.blp
+#: src/app/components/shell/playback/playback_controls.blp
+#: src/app/components/widgets/details_page/header.blp
 msgid "Shuffle"
 msgstr "Sekoita"
 
 #. translators: This is part of a contextual menu attached to a playlist in the sidebar; this entry deletes a playlist owned by the user.
-#: src/app/components/labels.rs:86
+#: src/app/components/labels.rs
 #, fuzzy
 msgid "Delete Playlist"
 msgstr "Uusi soittolista"
 
 #. translators: This is part of a contextual menu attached to a playlist in the sidebar; this entry unfollows a playlist the user does not own.
-#: src/app/components/labels.rs:89
+#: src/app/components/labels.rs
 #, fuzzy
 msgid "Unfollow Playlist"
 msgstr "Kaikki soittolistat"
 
 #. translators: This is part of the menu of a playlist's page; this entry opens a dialog to edit the name, description, cover and visibility of a playlist owned by the user.
-#: src/app/components/labels.rs:92
+#: src/app/components/labels.rs
 msgid "Edit Details"
 msgstr ""
 
 #. translators: This is the caption shown in the header of a playlist's detail page when anyone can open the playlist.
-#: src/app/components/labels.rs:95
+#: src/app/components/labels.rs
 #, fuzzy
 msgid "Public Playlist"
 msgstr "Kaikki soittolistat"
 
 #. translators: This is the caption shown in the header of a playlist's detail page when nobody but its owner can open the playlist.
-#: src/app/components/labels.rs:98
+#: src/app/components/labels.rs
 #, fuzzy
 msgid "Private Playlist"
 msgstr "Uusi soittolista"
@@ -206,67 +202,65 @@ msgstr "Uusi soittolista"
 #. translators: This is the caption shown in the header of an album's detail page when the release is a full album.
 #. translators: An album in the back/forward history menu, while its name is loading.
 #. translators: Row title for album name in the Track Details dialog.
-#: src/app/components/labels.rs:101 src/app/components/labels.rs:189
-#: src/app/components/shell/command_palette/widget.rs:880
-#: src/app/components/shell/command_palette/widget.rs:964
-#: src/app/components/shell/navigation_panel/model.rs:419
-#: src/app/components/shell/navigation_panel/model.rs:903
-#: src/app/components/widgets/track_list/track_details.rs:271
-#: src/app/components/pages/settings/settings.blp:374
+#: src/app/components/labels.rs
+#: src/app/components/shell/command_palette/widget.rs
+#: src/app/components/shell/navigation_panel/model.rs
+#: src/app/components/widgets/track_list/track_details.rs
+#: src/app/components/pages/settings/settings.blp
 #, fuzzy
 msgid "Album"
 msgstr "Albumit"
 
 #. translators: This is the caption shown in the header of an album's detail page when the release is a single.
-#: src/app/components/labels.rs:104
+#: src/app/components/labels.rs
 msgid "Single"
 msgstr ""
 
 #. translators: This is the caption shown in the header of an album's detail page when the release is an EP (extended play).
-#: src/app/components/labels.rs:107
+#: src/app/components/labels.rs
 msgid "EP"
 msgstr ""
 
 #. translators: Shown in place of a card list when the selected filter (e.g. "EPs") matches nothing.
 #. Translators: Shown in place of a card list when the selected filter (e.g. "EPs") matches nothing.
-#: src/app/components/labels.rs:110
-#: src/app/components/widgets/details_page/details_section.blp:39
+#: src/app/components/labels.rs
+#: src/app/components/widgets/details_page/details_section.blp
 msgid "No items found for this filter"
 msgstr ""
 
 #. translators: This is the caption shown in the header of an album's detail page when the release is a compilation.
-#: src/app/components/labels.rs:113
+#: src/app/components/labels.rs
 #, fuzzy
 msgid "Compilation"
 msgstr "Normaali"
 
 #. translators: Contextual menu entry starting a Track Radio queue of similar tracks based on this song.
-#: src/app/components/labels.rs:116
-#: src/app/components/shell/command_palette/widget.rs:735
-#: src/app/components/shell/playback/playback_widget.blp:576 src/window.blp:514
+#: src/app/components/labels.rs
+#: src/app/components/shell/command_palette/widget.rs
+#: src/app/components/shell/playback/playback_widget.blp src/window.blp
 msgid "Start Track Radio"
 msgstr ""
 
 #. translators: Contextual menu entry opening a dialog with metadata, credits, and story for a single track.
-#: src/app/components/labels.rs:119
+#: src/app/components/labels.rs
 #, fuzzy
 msgid "Track Details"
 msgstr "Kappaleita"
 
 #. translators: This notification is shown when a track was added to a playlist; {} is the name of the playlist.
-#: src/app/components/labels.rs:124
+#: src/app/components/labels.rs
 #, fuzzy, rust-format
 msgid "Added to {}"
 msgstr "Lisää kohteeseen {}"
 
 #. translators: This notification is shown when nothing was added to a playlist, as it already lists the tracks; {} is the name of the playlist.
-#: src/app/components/labels.rs:129
+#: src/app/components/labels.rs
 #, rust-format
 msgid "Already in {}"
 msgstr ""
 
 #. translators: This notification is shown when tracks were added to a playlist, except those it already lists; the first {} is the name of the playlist, the second {} is how many tracks were left out.
-#: src/app/components/labels.rs:135
+#: src/app/components/labels.rs
 #, rust-format
 msgid "Added to {}, skipping {} track already in it"
 msgid_plural "Added to {}, skipping {} tracks already in it"
@@ -274,7 +268,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: This shows up when in selection mode. This text should be as short as possible.
-#: src/app/components/labels.rs:144
+#: src/app/components/labels.rs
 #, fuzzy, rust-format
 msgid "{} track selected"
 msgid_plural "{} tracks selected"
@@ -282,13 +276,13 @@ msgstr[0] "{} kappale valittu"
 msgstr[1] "{} kappaletta valittu"
 
 #. translators: Header above the rest of the album, playlist or artist being played, on the queue page. {} is its name.
-#: src/app/components/labels.rs:162
+#: src/app/components/labels.rs
 #, fuzzy, rust-format
 msgid "Next from: {}"
 msgstr "Lisää esittäjältä {}"
 
 #. translators: Description of the shuffle separation preference. {} is the number of other songs, chosen by the user. "When possible" because an album or playlist can have too few songs.
-#: src/app/components/labels.rs:168
+#: src/app/components/labels.rs
 #, rust-format
 msgid ""
 "When possible, shuffle and repeat mode will play at least {} other song "
@@ -300,175 +294,168 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: This is part of a contextual menu attached to a single track; the full text is "More from <artist>".
-#: src/app/components/labels.rs:177
+#: src/app/components/labels.rs
 #, rust-format
 msgid "More from {}"
 msgstr "Lisää esittäjältä {}"
 
 #. translators: This is part of a larger label that reads "<Album> by <Artist>"
-#: src/app/components/labels.rs:182
+#: src/app/components/labels.rs
 #, rust-format
 msgid "{} by {}"
 msgstr "{} tehnyt {}"
 
 #. translators: An artist in the back/forward history menu, while their name is loading.
 #. translators: Track sort option sorting alphabetically by artist name.
-#: src/app/components/labels.rs:191
-#: src/app/components/shell/command_palette/widget.rs:881
-#: src/app/components/shell/command_palette/widget.rs:965
-#: src/app/components/shell/navigation_panel/model.rs:421
-#: src/app/components/shell/navigation_panel/model.rs:928
-#: src/app/components/widgets/details_page/component.rs:113
+#: src/app/components/labels.rs
+#: src/app/components/shell/command_palette/widget.rs
+#: src/app/components/shell/navigation_panel/model.rs
+#: src/app/components/widgets/details_page/component.rs
 #, fuzzy
 msgid "Artist"
 msgstr "Esittäjät"
 
 #. translators: A playlist in the back/forward history menu, while its name is loading.
-#: src/app/components/labels.rs:193
-#: src/app/components/pages/details_playlist/model.rs:155
-#: src/app/components/pages/saved_tracks/model.rs:63
-#: src/app/components/shell/command_palette/widget.rs:882
-#: src/app/components/shell/command_palette/widget.rs:963
-#: src/app/components/shell/navigation_panel/model.rs:440
-#: src/app/components/shell/navigation_panel/model.rs:822
+#: src/app/components/labels.rs
+#: src/app/components/pages/details_playlist/model.rs
+#: src/app/components/pages/saved_tracks/model.rs
+#: src/app/components/shell/command_palette/widget.rs
+#: src/app/components/shell/navigation_panel/model.rs
 #, fuzzy
 msgid "Playlist"
 msgstr "Soittolistat"
 
 #. translators: A user's page in the back/forward history menu, while their name is loading.
-#: src/app/components/labels.rs:195
+#: src/app/components/labels.rs
 msgid "User"
 msgstr ""
 
 #. translators: The search page in the back/forward history menu.
-#: src/app/components/labels.rs:197
-#: src/app/components/shell/command_palette/widget.rs:590 src/window.blp:196
-#: src/window.blp:224
+#: src/app/components/labels.rs
+#: src/app/components/shell/command_palette/widget.rs src/window.blp
 #, fuzzy
 msgid "Search"
 msgstr "Etsi Spotifysta."
 
 #. translators: This notification is shown when uploading the cover of a playlist failed.
-#: src/app/components/mod.rs:155
+#: src/app/components/mod.rs
 msgid "The playlist's cover could not be uploaded."
 msgstr ""
 
 #. translators: This notification is shown when Spotify throttles requests.
-#: src/app/components/mod.rs:256 src/connect/player.rs:1362
+#: src/app/components/mod.rs src/connect/player.rs
 msgid "Rate limited by Spotify. Please wait a moment and try again."
 msgstr ""
 
 #. translators: This notification is the default message for unhandled errors. Logs refer to console output.
-#: src/app/components/mod.rs:272
+#: src/app/components/mod.rs
 msgid "An error occured. Check logs for details!"
 msgstr "Tapahtui virhe. Katso lisätiedot lokista!"
 
 #. translators: Heading of a list in the stats.
-#: src/app/components/pages/details_artist/widget.rs:33
-#: src/app/components/shell/stats_dialog.rs:251
+#: src/app/components/pages/details_artist/widget.rs
+#: src/app/components/shell/stats_dialog.rs
 msgid "Top Tracks"
 msgstr "Suosituimmat kappaleet"
 
-#: src/app/components/pages/details_artist/widget.rs:35
+#: src/app/components/pages/details_artist/widget.rs
 msgid "Releases"
 msgstr "Julkaisut"
 
 #. translators: This notification is shown when the user emptied the description of a playlist, which cannot be removed once set.
-#: src/app/components/pages/details_playlist/model.rs:105
+#: src/app/components/pages/details_playlist/model.rs
 msgid "A playlist's description can't be removed, so it was kept."
 msgstr ""
 
-#: src/app/components/pages/details_playlist/model.rs:142
-#: src/app/components/pages/saved_tracks/model.rs:75
+#: src/app/components/pages/details_playlist/model.rs
+#: src/app/components/pages/saved_tracks/model.rs
 #, fuzzy, rust-format
 msgid "{} Track"
 msgid_plural "{} Tracks"
 msgstr[0] "Kappaleita"
 msgstr[1] "Kappaleita"
 
-#: src/app/components/pages/details_user/model.rs:50
+#: src/app/components/pages/details_user/model.rs
 msgid "Profile"
 msgstr ""
 
-#: src/app/components/pages/details_user/widget.rs:34
+#: src/app/components/pages/details_user/widget.rs
 #, fuzzy
 msgid "Public Playlists"
 msgstr "Kaikki soittolistat"
 
-#: src/app/components/pages/lyrics/add_lyrics.rs:349
+#: src/app/components/pages/lyrics/add_lyrics.rs
 msgid "Preparing and sending… This can take a minute on a slower computer."
 msgstr ""
 
 #. translators: In "Add Lyrics" when sending failed. {} is the reason, from LRCLIB.
-#: src/app/components/pages/lyrics/add_lyrics.rs:383
+#: src/app/components/pages/lyrics/add_lyrics.rs
 #, rust-format
 msgid "Couldn't publish: {}"
 msgstr ""
 
 #. translators: Title of the window when syncing existing plain lyrics line by line.
-#: src/app/components/pages/lyrics/add_lyrics.rs:439
+#: src/app/components/pages/lyrics/add_lyrics.rs
 #, fuzzy
 msgid "Sync Lyrics"
 msgstr "Nyt toistetaan"
 
 #. translators: Title of the window where a listener adds the lyrics of a song no source has.
 #. Translators: Button under "No Lyrics Available": opens a window to type or paste the song's lyrics and publish them to LRCLIB.
-#: src/app/components/pages/lyrics/add_lyrics.rs:442
-#: src/app/components/pages/lyrics/lyrics_page.blp:166
+#: src/app/components/pages/lyrics/add_lyrics.rs
+#: src/app/components/pages/lyrics/lyrics_page.blp
 #, fuzzy
 msgid "Add Lyrics"
 msgstr "Nyt toistetaan"
 
 #. translators: Mode toggle in Add Lyrics for typing or pasting text.
-#: src/app/components/pages/lyrics/add_lyrics.rs:480
+#: src/app/components/pages/lyrics/add_lyrics.rs
 msgid "Write / Paste"
 msgstr ""
 
 #. translators: Mode toggle in Add Lyrics opening the 1-button Lyrics Sync Studio.
-#: src/app/components/pages/lyrics/add_lyrics.rs:483
-#: src/app/components/pages/lyrics/add_lyrics.rs:1092
+#: src/app/components/pages/lyrics/add_lyrics.rs
 msgid "Sync While Listening"
 msgstr ""
 
-#: src/app/components/pages/lyrics/add_lyrics.rs:499
+#: src/app/components/pages/lyrics/add_lyrics.rs
 msgid ""
 "Paste or type the lyrics, one line per line. Lines that start with a time, "
 "like [01:23.45], follow the song."
 msgstr ""
 
 #. translators: Play/pause button inside the Lyrics Sync Studio.
-#: src/app/components/pages/lyrics/add_lyrics.rs:564
+#: src/app/components/pages/lyrics/add_lyrics.rs
 #, fuzzy
 msgid "Play / Pause"
 msgstr "Keskeytä"
 
 #. translators: Rewind 3 seconds button inside the Lyrics Sync Studio.
-#: src/app/components/pages/lyrics/add_lyrics.rs:573
+#: src/app/components/pages/lyrics/add_lyrics.rs
 msgid "Rewind 3 seconds (Left arrow)"
 msgstr ""
 
 #. translators: Primary button in the Lyrics Sync Studio that stamps the current song time onto the active lyric line.
-#: src/app/components/pages/lyrics/add_lyrics.rs:585
-#: src/app/components/pages/lyrics/add_lyrics.rs:1093
+#: src/app/components/pages/lyrics/add_lyrics.rs
 msgid "Stamp Line"
 msgstr ""
 
 #. translators: Tooltip of the Stamp Line button in the Lyrics Sync Studio.
-#: src/app/components/pages/lyrics/add_lyrics.rs:590
+#: src/app/components/pages/lyrics/add_lyrics.rs
 msgid "Stamp current time (Space)"
 msgstr ""
 
 #. translators: Undo button in the Lyrics Sync Studio clearing the last timestamp.
-#: src/app/components/pages/lyrics/add_lyrics.rs:597
+#: src/app/components/pages/lyrics/add_lyrics.rs
 msgid "Undo last line (Backspace)"
 msgstr ""
 
 #. translators: Reset button in the Lyrics Sync Studio clearing all line timestamps.
-#: src/app/components/pages/lyrics/add_lyrics.rs:605
+#: src/app/components/pages/lyrics/add_lyrics.rs
 msgid "Clear all timestamps"
 msgstr ""
 
-#: src/app/components/pages/lyrics/add_lyrics.rs:613
+#: src/app/components/pages/lyrics/add_lyrics.rs
 msgid ""
 "Lyrics you add go to LRCLIB, a free public lyrics library, without an "
 "account: anyone can read and use them. Add only lyrics you typed yourself or "
@@ -476,41 +463,41 @@ msgid ""
 msgstr ""
 
 #. translators: Button in "Add Lyrics" that shows what will be sent, before sending it.
-#: src/app/components/pages/lyrics/add_lyrics.rs:622
+#: src/app/components/pages/lyrics/add_lyrics.rs
 msgid "Review and Publish…"
 msgstr ""
 
 #. translators: Shown in Lyrics Sync Studio once all lines have timestamps.
-#: src/app/components/pages/lyrics/add_lyrics.rs:677
+#: src/app/components/pages/lyrics/add_lyrics.rs
 #, rust-format
 msgid "All {} lines synced · ready to review"
 msgstr ""
 
 #. translators: Status line in Lyrics Sync Studio. First {} is line index, second {} is total lines.
-#: src/app/components/pages/lyrics/add_lyrics.rs:684
+#: src/app/components/pages/lyrics/add_lyrics.rs
 #, rust-format
 msgid "Line {} of {} · Press Space on each line"
 msgstr ""
 
 #. translators: In the confirmation before publishing lyrics. {} is the number of lines.
-#: src/app/components/pages/lyrics/add_lyrics.rs:1039
+#: src/app/components/pages/lyrics/add_lyrics.rs
 #, fuzzy, rust-format
 msgid "{} lines, following the song"
 msgstr "Järjestelmä"
 
 #. translators: In the confirmation before publishing lyrics. {} is the number of lines.
-#: src/app/components/pages/lyrics/add_lyrics.rs:1042
+#: src/app/components/pages/lyrics/add_lyrics.rs
 #, rust-format
 msgid "{} lines, without times"
 msgstr ""
 
 #. translators: Last line of the confirmation before publishing lyrics to LRCLIB.
-#: src/app/components/pages/lyrics/add_lyrics.rs:1053
+#: src/app/components/pages/lyrics/add_lyrics.rs
 msgid "Once published, anyone can see and use them."
 msgstr ""
 
 #. translators: Heading of the confirmation before publishing lyrics.
-#: src/app/components/pages/lyrics/add_lyrics.rs:1056
+#: src/app/components/pages/lyrics/add_lyrics.rs
 msgid "Publish to LRCLIB?"
 msgstr ""
 
@@ -518,56 +505,55 @@ msgstr ""
 #. translators: Button of the dialog asking to confirm clearing the play queue: keeps the queue.
 #. Translators: Button label. Exits selection mode.
 #. translators: Button of a dialog asking to confirm something that cannot be undone: leaves things as they are.
-#: src/app/components/pages/lyrics/add_lyrics.rs:1058
-#: src/app/components/shell/clipboard_import/mod.rs:124
-#: src/app/components/widgets/queue_list/model.rs:311
-#: src/app/components/pages/queue/queue_page.blp:19
-#: src/app/components/shell/headerbar/headerbar.blp:118
-#: src/app/components/shell/utility_panel/utility_panel.blp:127
-#: src/app/components/utils.rs:238
+#: src/app/components/pages/lyrics/add_lyrics.rs
+#: src/app/components/shell/clipboard_import/mod.rs
+#: src/app/components/widgets/queue_list/model.rs
+#: src/app/components/pages/queue/queue_page.blp
+#: src/app/components/shell/headerbar/headerbar.blp
+#: src/app/components/shell/utility_panel/utility_panel.blp
+#: src/app/components/utils.rs
 msgid "Cancel"
 msgstr "Peru"
 
 #. translators: Button in the confirmation before publishing lyrics: sends them.
-#: src/app/components/pages/lyrics/add_lyrics.rs:1060
+#: src/app/components/pages/lyrics/add_lyrics.rs
 msgid "Publish"
 msgstr ""
 
 #. translators: Title of the full-screen lyrics window.
 #. Translators: Tooltip of the player bar button that shows or hides synced lyrics.
 #. Translators: Tab label for lyrics in utility panel.
-#: src/app/components/pages/lyrics/component.rs:89
-#: src/app/components/shell/now_panel/mod.rs:461
-#: src/app/components/shell/fullscreen_lyrics.rs:101
-#: src/app/components/pages/settings/settings.blp:603
-#: src/app/components/shell/playback/playback_widget.blp:124
-#: src/app/components/shell/utility_panel/utility_panel.blp:74
-#: src/app/components/shell/playback/playback_widget.rs:530
+#: src/app/components/pages/lyrics/component.rs
+#: src/app/components/shell/now_panel/mod.rs
+#: src/app/components/shell/fullscreen_lyrics.rs
+#: src/app/components/pages/settings/settings.blp
+#: src/app/components/shell/playback/playback_widget.blp
+#: src/app/components/shell/utility_panel/utility_panel.blp
+#: src/app/components/shell/playback/playback_widget.rs
 msgid "Lyrics"
 msgstr ""
 
 #. translators: Shown once lyrics the listener added were published.
-#: src/app/components/pages/lyrics/component.rs:193
+#: src/app/components/pages/lyrics/component.rs
 msgid "Lyrics published to LRCLIB"
 msgstr ""
 
 #. translators: Short text displayed instead of a track title when nothing plays
-#: src/app/components/pages/lyrics/component.rs:586
-#: src/app/components/pages/lyrics/component.rs:967
-#: src/app/components/shell/playback/playback_info.rs:129
-#: src/app/components/shell/fullscreen_lyrics.rs:212
+#: src/app/components/pages/lyrics/component.rs
+#: src/app/components/shell/playback/playback_info.rs
+#: src/app/components/shell/fullscreen_lyrics.rs
 #, fuzzy
 msgid "No Track Playing"
 msgstr "Nyt toistetaan"
 
 #. Translators: Shown when no lyrics are found.
-#: src/app/components/pages/lyrics/component.rs:759
-#: src/app/components/pages/lyrics/lyrics_page.blp:127
+#: src/app/components/pages/lyrics/component.rs
+#: src/app/components/pages/lyrics/lyrics_page.blp
 msgid "No Lyrics Available"
 msgstr ""
 
-#: src/app/components/pages/lyrics/component.rs:760
-#: src/app/components/pages/lyrics/lyrics_page.blp:128
+#: src/app/components/pages/lyrics/component.rs
+#: src/app/components/pages/lyrics/lyrics_page.blp
 msgid "Lyrics couldn't be found for this song."
 msgstr ""
 
@@ -575,40 +561,40 @@ msgstr ""
 #. / title without edition notes ("- Remastered", "(feat. ...)") and the word
 #. / for lyrics in the app's language ("lyrics", "letra").
 #. translators: The word added to a web search for a song's lyrics ("Search the Web" under "No Lyrics Available"): what people type in a search engine in your language, like "letra" in Portuguese.
-#: src/app/components/pages/lyrics/component.rs:771
+#: src/app/components/pages/lyrics/component.rs
 msgid "lyrics"
 msgstr ""
 
 #. Translators: Heading of the lyrics timing part of the lyrics options popover.
-#: src/app/components/pages/lyrics/widget.rs:221
-#: src/app/components/pages/lyrics/lyrics_page.blp:292
+#: src/app/components/pages/lyrics/widget.rs
+#: src/app/components/pages/lyrics/lyrics_page.blp
 msgid "Lyrics Timing"
 msgstr ""
 
 #. translators: Tooltip of the lyrics timing button while an offset is set. {} is like "+200 ms".
-#: src/app/components/pages/lyrics/widget.rs:225
+#: src/app/components/pages/lyrics/widget.rs
 #, rust-format
 msgid "Lyrics Timing ({})"
 msgstr ""
 
 #. translators: Tooltip of the mark on a lyric line that Genius explains.
-#: src/app/components/pages/lyrics/widget.rs:491
+#: src/app/components/pages/lyrics/widget.rs
 msgid "What This Line Means"
 msgstr ""
 
 #. translators: First entry of the lyrics translation languages: the app's own language.
-#: src/app/components/pages/lyrics/widget.rs:520
+#: src/app/components/pages/lyrics/widget.rs
 msgid "App Language"
 msgstr ""
 
 #. translators: Quiet line above the lyrics saying where they came from. {} is the source's name, "LRCLIB" or "Genius" (keep it as is).
-#: src/app/components/pages/lyrics/widget.rs:778
+#: src/app/components/pages/lyrics/widget.rs
 #, rust-format
 msgid "Lyrics: {}"
 msgstr ""
 
 #. translators: Quiet line above lyrics that have no timing, so they don't follow the song. {} is the source's name, "LRCLIB" or "Genius" (keep it as is).
-#: src/app/components/pages/lyrics/widget.rs:781
+#: src/app/components/pages/lyrics/widget.rs
 #, rust-format
 msgid "Lyrics: {} · not synced"
 msgstr ""
@@ -616,1178 +602,1157 @@ msgstr ""
 #. translators: Title of the queue, listing what plays next, when it's shown beside the content.
 #. Translators: Tooltip of the playback bar button that shows or hides the queue.
 #. Translators: Tab label for the queue in utility panel.
-#: src/app/components/pages/queue/component.rs:99
-#: src/app/components/pages/queue/component.rs:157
-#: src/app/components/shell/playback/playback_widget.blp:144
-#: src/app/components/shell/utility_panel/utility_panel.blp:67
-#: src/app/components/shell/playback/playback_widget.rs:536
+#: src/app/components/pages/queue/component.rs
+#: src/app/components/shell/playback/playback_widget.blp
+#: src/app/components/shell/utility_panel/utility_panel.blp
+#: src/app/components/shell/playback/playback_widget.rs
 msgid "Queue"
 msgstr ""
 
 #. translators: Toast shown after saving the current play queue as a new playlist.
-#: src/app/components/pages/queue/component.rs:197
+#: src/app/components/pages/queue/component.rs
 #, fuzzy
 msgid "Queue saved as playlist"
 msgstr "Ei tallennettuja soittolistoja."
 
 #. translators: Shown in Recently Played, above the queue, when Spotify didn't answer.
-#: src/app/components/pages/queue/component.rs:406
+#: src/app/components/pages/queue/component.rs
 msgid "Couldn't load your recent songs."
 msgstr ""
 
 #. translators: Shown in Recently Played, above the queue, when the account has no history yet.
-#: src/app/components/pages/queue/component.rs:421
+#: src/app/components/pages/queue/component.rs
 #, fuzzy
 msgid "Songs you play will show up here."
 msgstr "Soittolistasi näytetään täällä."
 
 #. translators: When a song in Recently Played was played: less than a minute ago.
-#: src/app/components/pages/queue/component.rs:534
+#: src/app/components/pages/queue/component.rs
 msgid "Just now"
 msgstr ""
 
-#: src/app/components/pages/queue/component.rs:538
+#: src/app/components/pages/queue/component.rs
 #, rust-format
 msgid "{} min ago"
 msgid_plural "{} min ago"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/app/components/pages/queue/component.rs:544
+#: src/app/components/pages/queue/component.rs
 #, rust-format
 msgid "{} h ago"
 msgid_plural "{} h ago"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/app/components/pages/queue/component.rs:550
+#: src/app/components/pages/queue/component.rs
 #, rust-format
 msgid "{} day ago"
 msgid_plural "{} days ago"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/app/components/pages/saved_albums/model.rs:123
+#: src/app/components/pages/saved_albums/model.rs
 msgid "You have no saved albums."
 msgstr "Ei tallennettuja albumeja."
 
-#: src/app/components/pages/saved_albums/model.rs:126
+#: src/app/components/pages/saved_albums/model.rs
 msgid "Your library will be shown here."
 msgstr "Kirjastosi näytetään täällä."
 
-#: src/app/components/pages/saved_artists/model.rs:101
+#: src/app/components/pages/saved_artists/model.rs
 #, fuzzy
 msgid "You have no saved artists."
 msgstr "Ei tallennettuja soittolistoja."
 
-#: src/app/components/pages/saved_artists/model.rs:104
+#: src/app/components/pages/saved_artists/model.rs
 #, fuzzy
 msgid "Your followed artists will be shown here."
 msgstr "Soittolistasi näytetään täällä."
 
 #. translators: Filter of the saved playlists: shows all of them.
-#: src/app/components/pages/saved_playlists/model.rs:119
-#: src/app/models/card_enums.rs:179
+#: src/app/components/pages/saved_playlists/model.rs
+#: src/app/models/card_enums.rs
 msgid "All"
 msgstr ""
 
 #. translators: Filter of the saved playlists: shows only those the user created.
-#: src/app/components/pages/saved_playlists/model.rs:121
+#: src/app/components/pages/saved_playlists/model.rs
 #, fuzzy
 msgid "Created"
 msgstr "Luo"
 
 #. translators: Filter of the saved playlists: shows only those made by others, which the user follows.
-#: src/app/components/pages/saved_playlists/model.rs:123
+#: src/app/components/pages/saved_playlists/model.rs
 msgid "Followed"
 msgstr ""
 
-#: src/app/components/pages/saved_playlists/model.rs:142
+#: src/app/components/pages/saved_playlists/model.rs
 msgid "You have no saved playlists."
 msgstr "Ei tallennettuja soittolistoja."
 
-#: src/app/components/pages/saved_playlists/model.rs:145
+#: src/app/components/pages/saved_playlists/model.rs
 msgid "Your playlists will be shown here."
 msgstr "Soittolistasi näytetään täällä."
 
 #. translators: This is a navigation panel entry to browse to the songs the user liked (the heart).
-#: src/app/components/pages/saved_tracks/model.rs:59
-#: src/app/components/shell/command_palette/widget.rs:601
-#: src/app/components/shell/navigation_panel/model.rs:571
-#: src/app/components/shell/navigation_panel/navigation_panel_item.rs:73
+#: src/app/components/pages/saved_tracks/model.rs
+#: src/app/components/shell/command_palette/widget.rs
+#: src/app/components/shell/navigation_panel/model.rs
+#: src/app/components/shell/navigation_panel/navigation_panel_item.rs
 msgid "Liked Songs"
 msgstr ""
 
-#: src/app/components/pages/search/search.rs:269
+#: src/app/components/pages/search/search.rs
 msgid "Show All"
 msgstr ""
 
 #. Translators: This refers to a number of tracks
-#: src/app/components/pages/search/search.rs:499
-#: src/app/components/pages/details_album/release_details.blp:56
-#: src/app/components/pages/shortcuts/shortcuts.blp:104
+#: src/app/components/pages/search/search.rs
+#: src/app/components/pages/details_album/release_details.blp
+#: src/app/components/pages/shortcuts/shortcuts.blp
 msgid "Tracks"
 msgstr "Kappaleita"
 
 #. translators: This is a navigation panel entry to browse to followed artists.
-#: src/app/components/pages/search/search.rs:543
-#: src/app/components/shell/command_palette/widget.rs:612
-#: src/app/components/shell/navigation/factory.rs:84
-#: src/app/components/shell/navigation_panel/navigation_panel_item.rs:77
-#: src/app/components/shell/navigation_panel/navigation_panel.rs:417
-#: src/app/components/pages/shortcuts/shortcuts.blp:89
+#: src/app/components/pages/search/search.rs
+#: src/app/components/shell/command_palette/widget.rs
+#: src/app/components/shell/navigation/factory.rs
+#: src/app/components/shell/navigation_panel/navigation_panel_item.rs
+#: src/app/components/shell/navigation_panel/navigation_panel.rs
+#: src/app/components/pages/shortcuts/shortcuts.blp
 msgid "Artists"
 msgstr "Esittäjät"
 
-#: src/app/components/pages/search/search.rs:553
-#: src/app/components/shell/navigation_panel/navigation_panel.rs:416
-#: src/app/models/card_enums.rs:180
-#: src/app/components/pages/shortcuts/shortcuts.blp:94
+#: src/app/components/pages/search/search.rs
+#: src/app/components/shell/navigation_panel/navigation_panel.rs
+#: src/app/models/card_enums.rs
+#: src/app/components/pages/shortcuts/shortcuts.blp
 msgid "Albums"
 msgstr "Albumit"
 
 #. translators: This is a navigation panel entry that marks that the entries below are playlists.
-#: src/app/components/pages/search/search.rs:563
-#: src/app/components/shell/command_palette/widget.rs:623
-#: src/app/components/shell/navigation/factory.rs:73
-#: src/app/components/shell/navigation_panel/navigation_panel_item.rs:75
-#: src/app/components/shell/navigation_panel/navigation_panel.rs:415
-#: src/app/components/pages/shortcuts/shortcuts.blp:99
+#: src/app/components/pages/search/search.rs
+#: src/app/components/shell/command_palette/widget.rs
+#: src/app/components/shell/navigation/factory.rs
+#: src/app/components/shell/navigation_panel/navigation_panel_item.rs
+#: src/app/components/shell/navigation_panel/navigation_panel.rs
+#: src/app/components/pages/shortcuts/shortcuts.blp
 msgid "Playlists"
 msgstr "Soittolistat"
 
-#: src/app/components/pages/settings/settings.rs:526
+#: src/app/components/pages/settings/settings.rs
 msgid "Unsupported due to legal restrictions."
 msgstr ""
 
-#: src/app/components/pages/settings/settings.rs:1159
+#: src/app/components/pages/settings/settings.rs
 msgid "Experimental Features"
 msgstr ""
 
-#: src/app/components/pages/settings/settings.rs:1161
+#: src/app/components/pages/settings/settings.rs
 msgid ""
 "These features are still in development and may be unstable or incomplete."
 msgstr ""
 
-#: src/app/components/pages/settings/settings.rs:1286
-#: src/app/components/pages/settings/settings.blp:541
+#: src/app/components/pages/settings/settings.rs
+#: src/app/components/pages/settings/settings.blp
 #, fuzzy
 msgid "No folder selected"
 msgstr "{} kappale valittu"
 
-#: src/app/components/pages/settings/settings.rs:1350
-#: src/app/components/pages/login/login.rs:240
+#: src/app/components/pages/settings/settings.rs
+#: src/app/components/pages/login/login.rs
 msgid "Choose Music Folder"
 msgstr ""
 
-#: src/app/components/pages/settings/settings.rs:1396
+#: src/app/components/pages/settings/settings.rs
 msgid "Enter server URL, username, and password first"
 msgstr ""
 
-#: src/app/components/pages/settings/settings.rs:1402
+#: src/app/components/pages/settings/settings.rs
 msgid "Testing connection…"
 msgstr ""
 
-#: src/app/components/pages/settings/settings.rs:1416
+#: src/app/components/pages/settings/settings.rs
 #, rust-format
 msgid "Connected ({})"
 msgstr ""
 
-#: src/app/components/pages/settings/settings.rs:1573
+#: src/app/components/pages/settings/settings.rs
 msgid "Couldn't save the key in the keyring"
 msgstr ""
 
-#: src/app/components/pages/settings/settings.rs:1597
+#: src/app/components/pages/settings/settings.rs
 msgid "Soloist API Key (saved; type a new one to replace it)"
 msgstr ""
 
-#: src/app/components/pages/settings/settings.rs:1599
-#: src/app/components/pages/settings/settings.blp:502
+#: src/app/components/pages/settings/settings.rs
+#: src/app/components/pages/settings/settings.blp
 msgid "Soloist API Key"
 msgstr ""
 
-#: src/app/components/pages/settings/settings.rs:1673
-#: src/app/components/pages/settings/settings.rs:1695
+#: src/app/components/pages/settings/settings.rs
 msgid "Step 1 opened in browser. Approve access, then click 2. Complete."
 msgstr ""
 
-#: src/app/components/pages/settings/settings.rs:1675
+#: src/app/components/pages/settings/settings.rs
 msgid ""
 "Last.fm no longer accepts this connection. Your plays are kept: click 1. "
 "Open Auth to connect again"
 msgstr ""
 
-#: src/app/components/pages/settings/settings.rs:1682
-#: src/app/components/pages/settings/settings.rs:1786
+#: src/app/components/pages/settings/settings.rs
 msgid "Connected to Last.fm"
 msgstr ""
 
-#: src/app/components/pages/settings/settings.rs:1684
+#: src/app/components/pages/settings/settings.rs
 msgid "Connected as"
 msgstr ""
 
-#: src/app/components/pages/settings/settings.rs:1697
+#: src/app/components/pages/settings/settings.rs
 msgid "Click 1. Open Auth to approve Canto in your browser"
 msgstr ""
 
-#: src/app/components/pages/settings/settings.rs:1699
-#: src/app/components/pages/settings/settings.blp:655
+#: src/app/components/pages/settings/settings.rs
+#: src/app/components/pages/settings/settings.blp
 msgid "Enter API Key and Secret above, then connect your account"
 msgstr ""
 
-#: src/app/components/pages/settings/settings.rs:1716
-#: src/app/components/pages/settings/settings.rs:1763
+#: src/app/components/pages/settings/settings.rs
 msgid "Enter your Last.fm API Key and Secret first"
 msgstr ""
 
-#: src/app/components/pages/settings/settings.rs:1742
+#: src/app/components/pages/settings/settings.rs
 msgid ""
 "Could not start Last.fm authorization. Check API credentials and network."
 msgstr ""
 
-#: src/app/components/pages/settings/settings.rs:1755
+#: src/app/components/pages/settings/settings.rs
 msgid "Run Step 1 first to open browser authorization"
 msgstr ""
 
-#: src/app/components/pages/settings/settings.rs:1788
+#: src/app/components/pages/settings/settings.rs
 msgid "Connected to Last.fm as"
 msgstr ""
 
-#: src/app/components/pages/settings/settings.rs:1795
+#: src/app/components/pages/settings/settings.rs
 msgid ""
 "Last.fm authorization is not approved yet. Approve in browser, then try Step "
 "2 again."
 msgstr ""
 
-#: src/app/components/pages/settings/settings.rs:1823
+#: src/app/components/pages/settings/settings.rs
 msgid "Locked by a Family plan parental control and cannot be changed here."
 msgstr ""
 
 #. translators: Genius form field that should be left untouched.
-#: src/app/components/pages/settings/settings.rs:1985
+#: src/app/components/pages/settings/settings.rs
 msgid "Keep the default"
 msgstr ""
 
 #. translators: Tooltip of the button copying a value for a form field.
 #. Translators: Tooltip of the button copying the OAuth Redirect URI.
-#: src/app/components/pages/settings/settings.rs:1994
-#: src/app/components/pages/login/login.blp:253
+#: src/app/components/pages/settings/settings.rs
+#: src/app/components/pages/login/login.blp
 #, fuzzy
 msgid "Copy"
 msgstr "Kopioi linkki"
 
 #. translators: Toast after copying a value; {} is the value.
-#: src/app/components/pages/settings/settings.rs:2001
+#: src/app/components/pages/settings/settings.rs
 #, rust-format
 msgid "Copied {}"
 msgstr ""
 
-#: src/app/components/pages/settings/settings.rs:2023
+#: src/app/components/pages/settings/settings.rs
 msgid ""
 "1. Click the button below to open the New API Client form on Genius (sign in "
 "if asked)."
 msgstr ""
 
-#: src/app/components/pages/settings/settings.rs:2026
+#: src/app/components/pages/settings/settings.rs
 msgid "2. Fill in the form like this, then click 'Save':"
 msgstr ""
 
-#: src/app/components/pages/settings/settings.rs:2038
+#: src/app/components/pages/settings/settings.rs
 msgid ""
 "3. On the next page, click 'Generate Access Token' and copy the Client "
 "Access Token. Canto doesn't need the Client ID or Client Secret."
 msgstr ""
 
-#: src/app/components/pages/settings/settings.rs:2041
+#: src/app/components/pages/settings/settings.rs
 msgid "4. Back in Canto, paste it into Client Access Token, under Genius."
 msgstr ""
 
-#: src/app/components/pages/settings/settings.rs:2048
+#: src/app/components/pages/settings/settings.rs
 #, fuzzy
 msgid "Open Genius"
 msgstr "Etsi Spotifysta."
 
-#: src/app/components/pages/settings/settings.rs:2056
-#: src/app/components/pages/settings/settings.rs:2149
-#: src/app/components/pages/settings/settings.rs:2217
-#: src/app/components/shell/window/close_dialog.rs:67
-#: src/app/components/widgets/details_page/artwork_viewer.rs:159
+#: src/app/components/pages/settings/settings.rs
+#: src/app/components/shell/window/close_dialog.rs
+#: src/app/components/widgets/details_page/artwork_viewer.rs
 msgid "Close"
 msgstr ""
 
-#: src/app/components/pages/settings/settings.rs:2068
+#: src/app/components/pages/settings/settings.rs
 msgid "How to Get a Genius Token"
 msgstr ""
 
-#: src/app/components/pages/settings/settings.rs:2093
+#: src/app/components/pages/settings/settings.rs
 msgid "How to Set Up Scrobbling"
 msgstr ""
 
-#: src/app/components/pages/settings/settings.rs:2106
+#: src/app/components/pages/settings/settings.rs
 msgid "Last.fm (API Key + Browser Auth)"
 msgstr ""
 
-#: src/app/components/pages/settings/settings.rs:2112
+#: src/app/components/pages/settings/settings.rs
 msgid ""
 "1. Open last.fm/api/account/create, create an API application, and copy the "
 "API Key and Shared Secret into Canto."
 msgstr ""
 
-#: src/app/components/pages/settings/settings.rs:2115
+#: src/app/components/pages/settings/settings.rs
 msgid ""
 "2. Click '1. Open Auth' to open Last.fm in your browser and approve access "
 "for Canto."
 msgstr ""
 
-#: src/app/components/pages/settings/settings.rs:2118
+#: src/app/components/pages/settings/settings.rs
 msgid ""
 "3. Return to Canto and click '2. Complete' to store your persistent session "
 "key."
 msgstr ""
 
-#: src/app/components/pages/settings/settings.rs:2121
+#: src/app/components/pages/settings/settings.rs
 msgid "ListenBrainz (User Token)"
 msgstr ""
 
-#: src/app/components/pages/settings/settings.rs:2128
+#: src/app/components/pages/settings/settings.rs
 msgid ""
 "Open listenbrainz.org/settings, copy your User Token, and paste it into "
 "ListenBrainz User Token."
 msgstr ""
 
-#: src/app/components/pages/settings/settings.rs:2135
+#: src/app/components/pages/settings/settings.rs
 msgid "Open Last.fm API"
 msgstr ""
 
-#: src/app/components/pages/settings/settings.rs:2142
+#: src/app/components/pages/settings/settings.rs
 msgid "Open ListenBrainz"
 msgstr ""
 
-#: src/app/components/pages/settings/settings.rs:2180
+#: src/app/components/pages/settings/settings.rs
 msgid ""
 "Spotify blocks built-in playback on some accounts. Spotify Soloist is "
 "Spotify’s official headless player for Linux, using a fraction of the memory "
 "of the desktop app."
 msgstr ""
 
-#: src/app/components/pages/settings/settings.rs:2183
+#: src/app/components/pages/settings/settings.rs
 msgid "1. Open the Spotify Soloist Dashboard below and create a free API key."
 msgstr ""
 
-#: src/app/components/pages/settings/settings.rs:2186
+#: src/app/components/pages/settings/settings.rs
 msgid ""
 "2. In Canto, go to Preferences → Audio → Spotify Soloist, paste the key into "
 "Soloist API Key, and press Apply."
 msgstr ""
 
-#: src/app/components/pages/settings/settings.rs:2190
+#: src/app/components/pages/settings/settings.rs
 msgid ""
 "3. Automatic download is only available on x86_64. Install Soloist manually "
 "in PATH or set CANTO_SOLOIST_CMD, then press play and pick “Canto” once in "
 "Spotify on your phone to link it."
 msgstr ""
 
-#: src/app/components/pages/settings/settings.rs:2193
+#: src/app/components/pages/settings/settings.rs
 msgid ""
 "3. Press play in Canto: Canto downloads Soloist automatically. On first use, "
 "open Spotify on your phone once and pick “Canto” in the device list to link "
 "it."
 msgstr ""
 
-#: src/app/components/pages/settings/settings.rs:2204
+#: src/app/components/pages/settings/settings.rs
 msgid "Open Dashboard"
 msgstr ""
 
-#: src/app/components/pages/settings/settings.rs:2212
+#: src/app/components/pages/settings/settings.rs
 msgid "Soloist Settings"
 msgstr ""
 
-#: src/app/components/pages/settings/settings.rs:2231
+#: src/app/components/pages/settings/settings.rs
 msgid "Set Up Spotify Soloist"
 msgstr ""
 
-#: src/app/components/shell/clipboard_import/mod.rs:99
+#: src/app/components/shell/clipboard_import/mod.rs
 msgid "Open Spotify link?"
 msgstr ""
 
-#: src/app/components/shell/clipboard_import/mod.rs:103
+#: src/app/components/shell/clipboard_import/mod.rs
 msgid "There’s a Spotify album link in your clipboard. Open it in Canto?"
 msgstr ""
 
-#: src/app/components/shell/clipboard_import/mod.rs:107
+#: src/app/components/shell/clipboard_import/mod.rs
 msgid "There’s a Spotify artist link in your clipboard. Open it in Canto?"
 msgstr ""
 
-#: src/app/components/shell/clipboard_import/mod.rs:111
+#: src/app/components/shell/clipboard_import/mod.rs
 msgid "There’s a Spotify playlist link in your clipboard. Open it in Canto?"
 msgstr ""
 
-#: src/app/components/shell/clipboard_import/mod.rs:115
+#: src/app/components/shell/clipboard_import/mod.rs
 msgid "There’s a Spotify profile link in your clipboard. Open it in Canto?"
 msgstr ""
 
-#: src/app/components/shell/clipboard_import/mod.rs:119
+#: src/app/components/shell/clipboard_import/mod.rs
 msgid "There’s a Spotify track link in your clipboard. Open it in Canto?"
 msgstr ""
 
-#: src/app/components/shell/clipboard_import/mod.rs:125
+#: src/app/components/shell/clipboard_import/mod.rs
 msgid "Open"
 msgstr ""
 
-#: src/app/components/shell/command_palette/command_palette.blp:5
-#: src/app/components/pages/shortcuts/shortcuts.blp:69 src/window.blp:509
+#: src/app/components/shell/command_palette/command_palette.blp
+#: src/app/components/pages/shortcuts/shortcuts.blp src/window.blp
 msgid "Command Palette"
 msgstr ""
 
 #. Translators: Placeholder inside the Ctrl+K Command Palette search box.
-#: src/app/components/shell/command_palette/command_palette.blp:28
+#: src/app/components/shell/command_palette/command_palette.blp
 msgid "Jump to page, theme, device, timer, or search Spotify…"
 msgstr ""
 
 #. Translators: Shown in Ctrl+K Command Palette when no command matches the query.
-#: src/app/components/shell/command_palette/command_palette.blp:67
+#: src/app/components/shell/command_palette/command_palette.blp
 msgid "No matching commands"
 msgstr ""
 
-#: src/app/components/shell/command_palette/command_palette.blp:68
+#: src/app/components/shell/command_palette/command_palette.blp
 msgid "Try a different keyword or search for an artist, album, or song."
 msgstr ""
 
-#: src/app/components/shell/command_palette/widget.rs:561
-#: src/app/components/pages/shortcuts/shortcuts.blp:61
+#: src/app/components/shell/command_palette/widget.rs
+#: src/app/components/pages/shortcuts/shortcuts.blp
 #, fuzzy
 msgid "Navigation"
 msgstr "Normaali"
 
-#: src/app/components/shell/command_palette/widget.rs:562
+#: src/app/components/shell/command_palette/widget.rs
 msgid "Theme"
 msgstr "Teema"
 
-#: src/app/components/shell/command_palette/widget.rs:563
+#: src/app/components/shell/command_palette/widget.rs
 msgid "Action"
 msgstr ""
 
-#: src/app/components/shell/command_palette/widget.rs:564
-#: src/app/components/shell/command_palette/widget.rs:777
-#: src/app/components/sleep_timer.rs:45 src/app/components/sleep_timer.rs:49
-#: src/app/components/shell/playback/playback_widget.blp:166
-#: src/app/components/shell/playback/playback_widget.blp:206
-#: src/app/components/shell/playback/playback_widget.blp:522
-#: src/app/components/shell/playback/playback_widget.blp:758
+#: src/app/components/shell/command_palette/widget.rs
+#: src/app/components/sleep_timer.rs
+#: src/app/components/shell/playback/playback_widget.blp
 msgid "Sleep Timer"
 msgstr ""
 
-#: src/app/components/shell/command_palette/widget.rs:565
-#: src/app/components/shell/playback/playback_widget.rs:543
+#: src/app/components/shell/command_palette/widget.rs
+#: src/app/components/shell/playback/playback_widget.rs
 #, fuzzy
 msgid "Device"
 msgstr "ALSA-laite"
 
-#: src/app/components/shell/command_palette/widget.rs:569
+#: src/app/components/shell/command_palette/widget.rs
 msgid "Show the current track in the side panel"
 msgstr ""
 
 #. translators: This is a navigation panel entry to browse to saved albums.
-#: src/app/components/shell/command_palette/widget.rs:579
-#: src/app/components/shell/command_palette/widget.rs:962
-#: src/app/components/shell/navigation/factory.rs:57
-#: src/app/components/shell/navigation_panel/navigation_panel_item.rs:71
-#: src/app/components/shell/navigation_panel/navigation_panel_item.rs:140
+#: src/app/components/shell/command_palette/widget.rs
+#: src/app/components/shell/navigation/factory.rs
+#: src/app/components/shell/navigation_panel/navigation_panel_item.rs
 msgid "Library"
 msgstr "Kirjasto"
 
-#: src/app/components/shell/command_palette/widget.rs:580
+#: src/app/components/shell/command_palette/widget.rs
 #, fuzzy
 msgid "Browse saved albums"
 msgstr "Ei tallennettuja albumeja."
 
-#: src/app/components/shell/command_palette/widget.rs:591
+#: src/app/components/shell/command_palette/widget.rs
 #, fuzzy
 msgid "Open search page"
 msgstr "Kirjoita etsiäksesi."
 
-#: src/app/components/shell/command_palette/widget.rs:602
+#: src/app/components/shell/command_palette/widget.rs
 #, fuzzy
 msgid "Open your saved tracks"
 msgstr "Tallennetut kappaleet"
 
-#: src/app/components/shell/command_palette/widget.rs:613
+#: src/app/components/shell/command_palette/widget.rs
 #, fuzzy
 msgid "Open followed artists"
 msgstr "Kaikki soittolistat"
 
-#: src/app/components/shell/command_palette/widget.rs:624
+#: src/app/components/shell/command_palette/widget.rs
 #, fuzzy
 msgid "Open saved playlists"
 msgstr "Ei tallennettuja soittolistoja."
 
-#: src/app/components/shell/command_palette/widget.rs:634
+#: src/app/components/shell/command_palette/widget.rs
 msgid "Settings"
 msgstr ""
 
-#: src/app/components/shell/command_palette/widget.rs:635
+#: src/app/components/shell/command_palette/widget.rs
 #, fuzzy
 msgid "Open Preferences dialog"
 msgstr "Asetukset"
 
-#: src/app/components/shell/command_palette/widget.rs:647
+#: src/app/components/shell/command_palette/widget.rs
 msgid "Toggle Queue"
 msgstr ""
 
-#: src/app/components/shell/command_palette/widget.rs:648
+#: src/app/components/shell/command_palette/widget.rs
 msgid "Show or hide the playback queue panel"
 msgstr ""
 
-#: src/app/components/shell/command_palette/widget.rs:658
+#: src/app/components/shell/command_palette/widget.rs
 msgid "Toggle Lyrics"
 msgstr ""
 
-#: src/app/components/shell/command_palette/widget.rs:659
+#: src/app/components/shell/command_palette/widget.rs
 msgid "Show or hide Lyrics and Track Notes"
 msgstr ""
 
 #. translators: Command palette entry: opens the side panel's About tab.
 #. translators: Heading of the Genius song bio.
-#: src/app/components/shell/command_palette/widget.rs:670
-#: src/app/components/shell/now_panel/about.rs:316
+#: src/app/components/shell/command_palette/widget.rs
+#: src/app/components/shell/now_panel/about.rs
 msgid "About This Song"
 msgstr ""
 
 #. translators: Subtitle of the "About This Song" command palette entry.
-#: src/app/components/shell/command_palette/widget.rs:672
+#: src/app/components/shell/command_palette/widget.rs
 msgid "Credits, story and artist, from Genius"
 msgstr ""
 
 #. translators: Command palette entry: opens the side panel's Stats tab for the playing song.
-#: src/app/components/shell/command_palette/widget.rs:683
+#: src/app/components/shell/command_palette/widget.rs
 #, fuzzy
 msgid "Current Song Stats"
 msgstr "Kirjasto"
 
 #. translators: Subtitle of the "Current Song Stats" command palette entry.
-#: src/app/components/shell/command_palette/widget.rs:685
+#: src/app/components/shell/command_palette/widget.rs
 msgid "Plays, listeners and tags for this track (Last.fm)"
 msgstr ""
 
 #. Translators: Tooltip of the button in the lyrics that shows them full screen.
-#: src/app/components/shell/command_palette/widget.rs:696
-#: src/app/components/pages/lyrics/lyrics_page.blp:367
+#: src/app/components/shell/command_palette/widget.rs
+#: src/app/components/pages/lyrics/lyrics_page.blp
 msgid "Full-Screen Lyrics"
 msgstr ""
 
-#: src/app/components/shell/command_palette/widget.rs:697
+#: src/app/components/shell/command_palette/widget.rs
 msgid "Show the lyrics big, over the cover"
 msgstr ""
 
 #. Translators: Tooltip of the player bar button that opens the small player window.
-#: src/app/components/shell/command_palette/widget.rs:707
-#: src/app/components/shell/playback/playback_widget.blp:390
-#: src/app/components/shell/playback/playback_widget.rs:556
+#: src/app/components/shell/command_palette/widget.rs
+#: src/app/components/shell/playback/playback_widget.blp
+#: src/app/components/shell/playback/playback_widget.rs
 msgid "Mini Player"
 msgstr ""
 
-#: src/app/components/shell/command_palette/widget.rs:708
+#: src/app/components/shell/command_palette/widget.rs
 msgid "Keep the controls in a small window"
 msgstr ""
 
 #. translators: Command palette entry: opens the personal Last.fm listening statistics dialog.
-#: src/app/components/shell/command_palette/widget.rs:719
+#: src/app/components/shell/command_palette/widget.rs
 #, fuzzy
 msgid "Your Top Stats"
 msgstr "Kirjasto"
 
 #. translators: Subtitle of the "Your Top Stats" command palette entry.
-#: src/app/components/shell/command_palette/widget.rs:721
+#: src/app/components/shell/command_palette/widget.rs
 msgid "Your most played artists, tracks and albums (Last.fm)"
 msgstr ""
 
-#: src/app/components/shell/command_palette/widget.rs:754
+#: src/app/components/shell/command_palette/widget.rs
 msgid "Sleep Timer: Off"
 msgstr ""
 
-#: src/app/components/shell/command_palette/widget.rs:755
+#: src/app/components/shell/command_palette/widget.rs
 msgid "Disable active sleep timer"
 msgstr ""
 
-#: src/app/components/shell/command_palette/widget.rs:765
+#: src/app/components/shell/command_palette/widget.rs
 msgid "Sleep Timer: End of Current Track"
 msgstr ""
 
-#: src/app/components/shell/command_palette/widget.rs:766
+#: src/app/components/shell/command_palette/widget.rs
 msgid "Pause playback when this song finishes"
 msgstr ""
 
-#: src/app/components/shell/command_palette/widget.rs:780
+#: src/app/components/shell/command_palette/widget.rs
 msgid "Pause playback after"
 msgstr ""
 
-#: src/app/components/shell/command_palette/widget.rs:781
+#: src/app/components/shell/command_palette/widget.rs
 msgid "minutes"
 msgstr ""
 
 #. Translators: Color theme option: follows Omarchy, matugen/pywal/wallust, or the native desktop theme live.
-#: src/app/components/shell/command_palette/widget.rs:795
-#: src/app/components/pages/settings/settings.blp:24
-#: src/app/components/pages/settings/settings.blp:39
+#: src/app/components/shell/command_palette/widget.rs
+#: src/app/components/pages/settings/settings.blp
 #, fuzzy
 msgid "Follow System"
 msgstr "Järjestelmä"
 
-#: src/app/components/shell/command_palette/widget.rs:796
+#: src/app/components/shell/command_palette/widget.rs
 msgid "Neutral"
 msgstr ""
 
 #. Translators: Color theme option, a dark theme with green accents.
-#: src/app/components/shell/command_palette/widget.rs:797
-#: src/app/components/pages/settings/settings.blp:42
+#: src/app/components/shell/command_palette/widget.rs
+#: src/app/components/pages/settings/settings.blp
 msgid "Green"
 msgstr ""
 
-#: src/app/components/shell/command_palette/widget.rs:798
-#: src/app/components/pages/settings/settings.blp:43
+#: src/app/components/shell/command_palette/widget.rs
+#: src/app/components/pages/settings/settings.blp
 #, fuzzy
 msgid "OLED Dark"
 msgstr "Tumma"
 
-#: src/app/components/shell/command_palette/widget.rs:799
-#: src/app/components/pages/settings/settings.blp:44
+#: src/app/components/shell/command_palette/widget.rs
+#: src/app/components/pages/settings/settings.blp
 msgid "Warm Vinyl"
 msgstr ""
 
-#: src/app/components/shell/command_palette/widget.rs:800
-#: src/app/components/pages/settings/settings.blp:45
+#: src/app/components/shell/command_palette/widget.rs
+#: src/app/components/pages/settings/settings.blp
 msgid "Purple Night"
 msgstr ""
 
-#: src/app/components/shell/command_palette/widget.rs:805
+#: src/app/components/shell/command_palette/widget.rs
 msgid "Active theme"
 msgstr ""
 
-#: src/app/components/shell/command_palette/widget.rs:807
+#: src/app/components/shell/command_palette/widget.rs
 msgid "Switch theme live"
 msgstr ""
 
-#: src/app/components/shell/command_palette/widget.rs:831
-#: src/app/components/shell/device_selector/widget.rs:144
-#: src/app/components/shell/device_selector/device_selector.blp:71
+#: src/app/components/shell/command_palette/widget.rs
+#: src/app/components/shell/device_selector/widget.rs
+#: src/app/components/shell/device_selector/device_selector.blp
 msgid "This Device"
 msgstr ""
 
-#: src/app/components/shell/command_palette/widget.rs:833
+#: src/app/components/shell/command_palette/widget.rs
 msgid "Active playback device"
 msgstr ""
 
-#: src/app/components/shell/command_palette/widget.rs:835
+#: src/app/components/shell/command_palette/widget.rs
 msgid "Transfer playback locally"
 msgstr ""
 
-#: src/app/components/shell/command_palette/widget.rs:863
+#: src/app/components/shell/command_palette/widget.rs
 msgid "Active Connect device"
 msgstr ""
 
-#: src/app/components/shell/command_palette/widget.rs:865
+#: src/app/components/shell/command_palette/widget.rs
 msgid "Transfer playback to device"
 msgstr ""
 
 #. translators: Row title for disc and track number in the Track Details dialog.
-#: src/app/components/shell/command_palette/widget.rs:879
-#: src/app/components/widgets/track_list/track_details.rs:275
-#: src/app/components/pages/settings/settings.blp:373
+#: src/app/components/shell/command_palette/widget.rs
+#: src/app/components/widgets/track_list/track_details.rs
+#: src/app/components/pages/settings/settings.blp
 #, fuzzy
 msgid "Track"
 msgstr "Kappaleita"
 
-#: src/app/components/shell/command_palette/widget.rs:925
+#: src/app/components/shell/command_palette/widget.rs
 msgid "Open artist page"
 msgstr ""
 
 #. translators: Title of the window with the user's Last.fm listening stats.
-#: src/app/components/shell/stats_dialog.rs:49 src/window.blp:519
+#: src/app/components/shell/stats_dialog.rs src/window.blp
 #, fuzzy
 msgid "Your Stats"
 msgstr "Kirjasto"
 
 #. translators: Stats period: the last 7 days.
-#: src/app/components/shell/stats_dialog.rs:153
+#: src/app/components/shell/stats_dialog.rs
 msgid "Last 7 Days"
 msgstr ""
 
 #. translators: Stats period: the last 30 days.
-#: src/app/components/shell/stats_dialog.rs:155
+#: src/app/components/shell/stats_dialog.rs
 msgid "Last Month"
 msgstr ""
 
 #. translators: Stats period: the last 12 months.
-#: src/app/components/shell/stats_dialog.rs:157
+#: src/app/components/shell/stats_dialog.rs
 msgid "Last Year"
 msgstr ""
 
 #. translators: Stats period: since the account was created.
-#: src/app/components/shell/stats_dialog.rs:159
+#: src/app/components/shell/stats_dialog.rs
 msgid "All Time"
 msgstr ""
 
-#: src/app/components/shell/stats_dialog.rs:174
-#: src/app/components/shell/now_panel/stats.rs:270
+#: src/app/components/shell/stats_dialog.rs
+#: src/app/components/shell/now_panel/stats.rs
 msgid "Link Last.fm to See Your Stats"
 msgstr ""
 
-#: src/app/components/shell/stats_dialog.rs:176
-#: src/app/components/shell/now_panel/stats.rs:271
+#: src/app/components/shell/stats_dialog.rs
+#: src/app/components/shell/now_panel/stats.rs
 msgid "Add your Last.fm username and API key in Preferences → Integrations."
 msgstr ""
 
-#: src/app/components/shell/stats_dialog.rs:198
+#: src/app/components/shell/stats_dialog.rs
 msgid "Couldn't Load Your Stats"
 msgstr ""
 
-#: src/app/components/shell/stats_dialog.rs:200
-#: src/app/components/shell/now_panel/stats.rs:169
+#: src/app/components/shell/stats_dialog.rs
+#: src/app/components/shell/now_panel/stats.rs
 msgid "Last.fm didn't answer. Try again in a moment."
 msgstr ""
 
-#: src/app/components/shell/stats_dialog.rs:217
+#: src/app/components/shell/stats_dialog.rs
 #, fuzzy
 msgid "Nothing Played in This Period"
 msgstr "Nyt toistetaan"
 
 #. translators: Under a number in the stats: how many different artists.
-#: src/app/components/shell/stats_dialog.rs:229
+#: src/app/components/shell/stats_dialog.rs
 #, fuzzy
 msgid "artists"
 msgstr "Esittäjät"
 
 #. translators: Under a number in the stats: how many different tracks.
-#: src/app/components/shell/stats_dialog.rs:231
+#: src/app/components/shell/stats_dialog.rs
 #, fuzzy
 msgid "tracks"
 msgstr "Kappaleita"
 
 #. translators: Under a number in the stats: how many different albums.
-#: src/app/components/shell/stats_dialog.rs:233
+#: src/app/components/shell/stats_dialog.rs
 #, fuzzy
 msgid "albums"
 msgstr "Albumit"
 
 #. translators: Heading of a list in the stats.
-#: src/app/components/shell/stats_dialog.rs:249
+#: src/app/components/shell/stats_dialog.rs
 #, fuzzy
 msgid "Top Artists"
 msgstr "Esittäjät"
 
 #. translators: Heading of a list in the stats.
-#: src/app/components/shell/stats_dialog.rs:253
+#: src/app/components/shell/stats_dialog.rs
 #, fuzzy
 msgid "Top Albums"
 msgstr "Albumit"
 
-#: src/app/components/shell/stats_dialog.rs:332
+#: src/app/components/shell/stats_dialog.rs
 #, rust-format
 msgid "{} plays"
 msgstr ""
 
-#: src/app/components/sleep_timer.rs:33
+#: src/app/components/sleep_timer.rs
 msgid "End"
 msgstr ""
 
-#: src/app/components/sleep_timer.rs:46
+#: src/app/components/sleep_timer.rs
 msgid "Sleep Timer: Pause at end of current track"
 msgstr ""
 
-#: src/app/components/sleep_timer.rs:197
+#: src/app/components/sleep_timer.rs
 msgid "Sleep timer paused playback"
 msgstr ""
 
-#: src/app/components/track_radio.rs:41
+#: src/app/components/track_radio.rs
 msgid "Could not find similar tracks for this song"
 msgstr ""
 
-#: src/app/components/track_radio.rs:54 src/app/components/track_radio.rs:75
-#: src/app/components/track_radio.rs:154
+#: src/app/components/track_radio.rs
 msgid "Radio"
 msgstr ""
 
-#: src/app/components/track_radio.rs:61 src/app/components/track_radio.rs:82
+#: src/app/components/track_radio.rs
 #, fuzzy
 msgid "Started Track Radio"
 msgstr "Tallennetut kappaleet"
 
-#: src/app/components/track_radio.rs:90
+#: src/app/components/track_radio.rs
 msgid "Could not start Track Radio right now"
 msgstr ""
 
-#: src/app/components/track_radio.rs:161
+#: src/app/components/track_radio.rs
 msgid "Playing similar tracks"
 msgstr ""
 
 #. translators: Tooltip of the player bar's device button. {} is where the sound plays, e.g. "This Computer".
-#: src/app/components/shell/device_selector/widget.rs:155
+#: src/app/components/shell/device_selector/widget.rs
 #, rust-format
 msgid "Playing on {}"
 msgstr ""
 
-#: src/app/components/shell/device_selector/widget.rs:221
+#: src/app/components/shell/device_selector/widget.rs
 msgid "This Computer"
 msgstr ""
 
 #. translators: Shown in a toast after closing settings when a changed setting needs an app restart.
-#: src/app/components/shell/notification/mod.rs:93
+#: src/app/components/shell/notification/mod.rs
 msgid "Please restart the app to apply the changes"
 msgstr ""
 
 #. translators: Button in the toast that restarts the app to apply changed settings.
-#: src/app/components/shell/notification/mod.rs:95
+#: src/app/components/shell/notification/mod.rs
 msgid "Restart"
 msgstr ""
 
-#: src/app/components/shell/notification/mod.rs:111
+#: src/app/components/shell/notification/mod.rs
 msgid "Connection lost. Trying to reconnect…"
 msgstr ""
 
 #. translators: Shown in a toast when the user presses Previous but there is no earlier track to play.
-#: src/app/components/shell/notification/mod.rs:137
+#: src/app/components/shell/notification/mod.rs
 msgid "No previous track"
 msgstr ""
 
-#: src/app/components/shell/playback/playback_controls.rs:78
-#: src/app/components/shell/mini_player.rs:713
-#: src/app/components/widgets/details_page/header.rs:322
+#: src/app/components/shell/playback/playback_controls.rs
+#: src/app/components/shell/mini_player.rs
+#: src/app/components/widgets/details_page/header.rs
 msgid "Pause"
 msgstr "Keskeytä"
 
 #. translators: Subtle hint displayed below "No Track Playing" in the bottom player bar
-#: src/app/components/shell/playback/playback_info.rs:134
+#: src/app/components/shell/playback/playback_info.rs
 #, fuzzy
 msgid "Select a track to play"
 msgstr "Tallennetut kappaleet"
 
-#: src/app/components/shell/now_panel/mod.rs:54
-#: src/app/components/shell/now_panel/mod.rs:1267
+#: src/app/components/shell/now_panel/mod.rs
 #, fuzzy
 msgid "Go to Album"
 msgstr "Albumit"
 
 #. translators: Side panel view of the current track, when nothing plays.
-#: src/app/components/shell/now_panel/mod.rs:414
-#: src/app/components/shell/now_panel/info_page.rs:86
-#: src/app/components/shell/mini_player.rs:725
+#: src/app/components/shell/now_panel/mod.rs
+#: src/app/components/shell/now_panel/info_page.rs
+#: src/app/components/shell/mini_player.rs
 #, fuzzy
 msgid "Nothing Playing"
 msgstr "Nyt toistetaan"
 
-#: src/app/components/shell/now_panel/mod.rs:415
-#: src/app/components/shell/now_panel/info_page.rs:87
+#: src/app/components/shell/now_panel/mod.rs
+#: src/app/components/shell/now_panel/info_page.rs
 msgid "Play something and it shows up here."
 msgstr ""
 
 #. Translators: Tooltip on the compact "E" badge for explicit tracks.
-#: src/app/components/shell/now_panel/mod.rs:443
-#: src/app/components/widgets/track_list/track_details.rs:187
-#: src/app/components/widgets/track_list/track_details.rs:279
-#: src/app/components/shell/playback/playback_info.blp:79
-#: src/app/components/widgets/track_list/track_row.blp:134
+#: src/app/components/shell/now_panel/mod.rs
+#: src/app/components/widgets/track_list/track_details.rs
+#: src/app/components/shell/playback/playback_info.blp
+#: src/app/components/widgets/track_list/track_row.blp
 msgid "Explicit"
 msgstr ""
 
 #. translators: Tooltip of the lyrics preview card in the Now Playing panel.
-#: src/app/components/shell/now_panel/mod.rs:470
+#: src/app/components/shell/now_panel/mod.rs
 #, fuzzy
 msgid "Show Lyrics"
 msgstr "Nyt toistetaan"
 
 #. translators: Tooltip of the next track card in the Now Playing panel.
-#: src/app/components/shell/now_panel/mod.rs:500
+#: src/app/components/shell/now_panel/mod.rs
 #, fuzzy
 msgid "Show Queue"
 msgstr "Lisää jonoon"
 
 #. translators: The user's own play count on Last.fm in Track Details.
-#: src/app/components/shell/now_panel/mod.rs:506
-#: src/app/components/shell/now_panel/stats.rs:310
-#: src/app/components/widgets/track_list/track_details.rs:383
+#: src/app/components/shell/now_panel/mod.rs
+#: src/app/components/shell/now_panel/stats.rs
+#: src/app/components/widgets/track_list/track_details.rs
 #, fuzzy
 msgid "Your Plays"
 msgstr "Kirjasto"
 
 #. A click opens the Stats tab, with everything Last.fm knows
 #. translators: Tooltip of the "Your Plays" card in the Now Playing panel: it opens the Stats tab.
-#: src/app/components/shell/now_panel/mod.rs:512
+#: src/app/components/shell/now_panel/mod.rs
 msgid "Show Song Stats"
 msgstr ""
 
-#: src/app/components/shell/now_panel/mod.rs:516
-#: src/app/components/shell/now_panel/about.rs:324
+#: src/app/components/shell/now_panel/mod.rs
+#: src/app/components/shell/now_panel/about.rs
 msgid "Credits"
 msgstr ""
 
 #. A click opens the About tab, with the full credits and the story
 #. translators: Tooltip of the Credits card in the Now Playing panel: it opens the About tab.
-#: src/app/components/shell/now_panel/mod.rs:524
+#: src/app/components/shell/now_panel/mod.rs
 msgid "Show About This Song"
 msgstr ""
 
 #. translators: Credits row in the Now Playing panel: the track's artists.
-#: src/app/components/shell/now_panel/mod.rs:612
-#: src/app/components/shell/now_panel/about.rs:327
+#: src/app/components/shell/now_panel/mod.rs
+#: src/app/components/shell/now_panel/about.rs
 msgid "Performed by"
 msgstr ""
 
-#: src/app/components/shell/now_panel/mod.rs:615
-#: src/app/components/shell/now_panel/about.rs:331
-#: src/app/components/widgets/track_list/track_details.rs:461
+#: src/app/components/shell/now_panel/mod.rs
+#: src/app/components/shell/now_panel/about.rs
+#: src/app/components/widgets/track_list/track_details.rs
 msgid "Producer(s)"
 msgstr ""
 
-#: src/app/components/shell/now_panel/mod.rs:616
-#: src/app/components/shell/now_panel/about.rs:332
-#: src/app/components/widgets/track_list/track_details.rs:465
+#: src/app/components/shell/now_panel/mod.rs
+#: src/app/components/shell/now_panel/about.rs
+#: src/app/components/widgets/track_list/track_details.rs
 msgid "Writer(s)"
 msgstr ""
 
-#: src/app/components/shell/now_panel/mod.rs:626
+#: src/app/components/shell/now_panel/mod.rs
 msgid "No detailed credits were found on Genius for this track."
 msgstr ""
 
-#: src/app/components/shell/now_panel/mod.rs:636
+#: src/app/components/shell/now_panel/mod.rs
 msgid "this song"
 msgstr ""
 
-#: src/app/components/shell/now_panel/mod.rs:637
+#: src/app/components/shell/now_panel/mod.rs
 #, fuzzy
 msgid "this album"
 msgstr "Näytä albumi"
 
-#: src/app/components/shell/now_panel/mod.rs:638
+#: src/app/components/shell/now_panel/mod.rs
 msgid "this artist"
 msgstr ""
 
-#: src/app/components/shell/now_panel/mod.rs:940
+#: src/app/components/shell/now_panel/mod.rs
 msgid "Add a Genius token to see who produced and wrote this track."
 msgstr ""
 
-#: src/app/components/shell/now_panel/mod.rs:942
-#: src/app/components/shell/now_panel/mod.rs:970
-#: src/app/components/shell/now_panel/about.rs:111
-#: src/app/components/shell/now_panel/about.rs:158
+#: src/app/components/shell/now_panel/mod.rs
+#: src/app/components/shell/now_panel/about.rs
 #, fuzzy
 msgid "Set Up Genius"
 msgstr "Etsi Spotifysta."
 
 #. translators: Shown while the credits of the current track load.
-#: src/app/components/shell/now_panel/mod.rs:948
+#: src/app/components/shell/now_panel/mod.rs
 msgid "Loading credits…"
 msgstr ""
 
-#: src/app/components/shell/now_panel/mod.rs:968
-#: src/app/components/shell/now_panel/about.rs:156
+#: src/app/components/shell/now_panel/mod.rs
+#: src/app/components/shell/now_panel/about.rs
 msgid ""
 "Genius didn't accept your token. Paste a new one in Settings to see the "
 "credits again."
 msgstr ""
 
-#: src/app/components/shell/now_panel/mod.rs:975
+#: src/app/components/shell/now_panel/mod.rs
 msgid "Couldn't load the credits from Genius."
 msgstr ""
 
-#: src/app/components/shell/now_panel/mod.rs:977
-#: src/app/components/shell/now_panel/about.rs:146
-#: src/app/components/shell/now_panel/about.rs:171
+#: src/app/components/shell/now_panel/mod.rs
+#: src/app/components/shell/now_panel/about.rs
 #, fuzzy
 msgid "Search on Genius"
 msgstr "Etsi Spotifysta."
 
 #. translators: Title in the About tab when no Genius token was added.
-#: src/app/components/shell/now_panel/about.rs:109
-#: src/app/components/shell/now_panel/about.rs:154
+#: src/app/components/shell/now_panel/about.rs
 msgid "Genius Isn't Set Up"
 msgstr ""
 
-#: src/app/components/shell/now_panel/about.rs:110
+#: src/app/components/shell/now_panel/about.rs
 msgid "Add a Genius token to see who made this song, its story and the artist."
 msgstr ""
 
 #. translators: Title in the About tab when Genius doesn't have the playing song.
-#: src/app/components/shell/now_panel/about.rs:144
+#: src/app/components/shell/now_panel/about.rs
 #, fuzzy
 msgid "Not on Genius"
 msgstr "Etsi Spotifysta."
 
-#: src/app/components/shell/now_panel/about.rs:145
+#: src/app/components/shell/now_panel/about.rs
 msgid "Genius doesn't have a page for this song yet."
 msgstr ""
 
 #. translators: Title in the About tab when Genius can't be reached.
-#: src/app/components/shell/now_panel/about.rs:168
+#: src/app/components/shell/now_panel/about.rs
 msgid "Couldn't Reach Genius"
 msgstr ""
 
-#: src/app/components/shell/now_panel/about.rs:169
+#: src/app/components/shell/now_panel/about.rs
 msgid "Check your connection, then open this tab again."
 msgstr ""
 
 #. translators: About tab: songs this song samples.
-#: src/app/components/shell/now_panel/about.rs:199
+#: src/app/components/shell/now_panel/about.rs
 msgid "Samples"
 msgstr ""
 
 #. translators: About tab: songs that sample this song.
-#: src/app/components/shell/now_panel/about.rs:201
+#: src/app/components/shell/now_panel/about.rs
 msgid "Sampled in"
 msgstr ""
 
-#: src/app/components/shell/now_panel/about.rs:202
+#: src/app/components/shell/now_panel/about.rs
 msgid "Interpolates"
 msgstr ""
 
-#: src/app/components/shell/now_panel/about.rs:203
+#: src/app/components/shell/now_panel/about.rs
 msgid "Interpolated in"
 msgstr ""
 
-#: src/app/components/shell/now_panel/about.rs:204
+#: src/app/components/shell/now_panel/about.rs
 msgid "Cover of"
 msgstr ""
 
-#: src/app/components/shell/now_panel/about.rs:205
+#: src/app/components/shell/now_panel/about.rs
 msgid "Covered by"
 msgstr ""
 
-#: src/app/components/shell/now_panel/about.rs:206
+#: src/app/components/shell/now_panel/about.rs
 msgid "Remix of"
 msgstr ""
 
-#: src/app/components/shell/now_panel/about.rs:207
+#: src/app/components/shell/now_panel/about.rs
 msgid "Remixed by"
 msgstr ""
 
-#: src/app/components/shell/now_panel/about.rs:208
+#: src/app/components/shell/now_panel/about.rs
 msgid "Live version of"
 msgstr ""
 
-#: src/app/components/shell/now_panel/about.rs:209
+#: src/app/components/shell/now_panel/about.rs
 msgid "Performed live as"
 msgstr ""
 
-#: src/app/components/shell/now_panel/about.rs:217
+#: src/app/components/shell/now_panel/about.rs
 msgid "Song bio from Genius · Unreviewed"
 msgstr ""
 
-#: src/app/components/shell/now_panel/about.rs:218
+#: src/app/components/shell/now_panel/about.rs
 msgid "Song bio from Genius · Reviewed by Genius"
 msgstr ""
 
-#: src/app/components/shell/now_panel/about.rs:219
+#: src/app/components/shell/now_panel/about.rs
 msgid "Song bio from Genius · Verified by the artist"
 msgstr ""
 
-#: src/app/components/shell/now_panel/about.rs:220
+#: src/app/components/shell/now_panel/about.rs
 msgid "Song bio from Genius"
 msgstr ""
 
 #. translators: An artist's own website, in the About tab.
-#: src/app/components/shell/now_panel/about.rs:239
+#: src/app/components/shell/now_panel/about.rs
 msgid "Website"
 msgstr ""
 
-#: src/app/components/shell/now_panel/about.rs:330
-#: src/app/components/widgets/track_list/track_details.rs:455
+#: src/app/components/shell/now_panel/about.rs
+#: src/app/components/widgets/track_list/track_details.rs
 #, fuzzy
 msgid "Featured Artists"
 msgstr "Esittäjät"
 
 #. translators: About tab: the studio or place where the song was recorded.
-#: src/app/components/shell/now_panel/about.rs:345
-#: src/app/components/widgets/track_list/track_details.rs:474
+#: src/app/components/shell/now_panel/about.rs
+#: src/app/components/widgets/track_list/track_details.rs
 msgid "Recorded At"
 msgstr ""
 
 #. translators: Heading in the About tab: samples, covers, remixes and live versions of the song.
-#: src/app/components/shell/now_panel/about.rs:361
+#: src/app/components/shell/now_panel/about.rs
 msgid "Samples and Versions"
 msgstr ""
 
-#: src/app/components/shell/now_panel/about.rs:374
+#: src/app/components/shell/now_panel/about.rs
 #, fuzzy
 msgid "Translations"
 msgstr "Normaali"
 
-#: src/app/components/shell/now_panel/about.rs:376
+#: src/app/components/shell/now_panel/about.rs
 msgid "Made by Genius users. They open in your browser."
 msgstr ""
 
 #. translators: Heading of the About tab's card with the song's numbers on Genius and its link.
-#: src/app/components/shell/now_panel/about.rs:390
+#: src/app/components/shell/now_panel/about.rs
 #, fuzzy
 msgid "On Genius"
 msgstr "Etsi Spotifysta."
 
 #. translators: Under a number in the About tab: how many times the song's Genius page was seen.
-#: src/app/components/shell/now_panel/about.rs:393
+#: src/app/components/shell/now_panel/about.rs
 msgid "page views"
 msgstr ""
 
 #. translators: Under a number in the About tab: how many people worked on the song's Genius page.
-#: src/app/components/shell/now_panel/about.rs:395
+#: src/app/components/shell/now_panel/about.rs
 msgid "contributors"
 msgstr ""
 
 #. translators: Under a number in the About tab: reviewed explanations of lyric lines.
-#: src/app/components/shell/now_panel/about.rs:397
+#: src/app/components/shell/now_panel/about.rs
 msgid "annotations"
 msgstr ""
 
-#: src/app/components/shell/now_panel/about.rs:401
-#: src/app/components/widgets/track_list/track_details.rs:505
+#: src/app/components/shell/now_panel/about.rs
+#: src/app/components/widgets/track_list/track_details.rs
 #, fuzzy
 msgid "Open on Genius"
 msgstr "Etsi Spotifysta."
 
 #. translators: About tab, under the artist's name: their other names. {} is the list.
-#: src/app/components/shell/now_panel/about.rs:415
+#: src/app/components/shell/now_panel/about.rs
 #, rust-format
 msgid "Also known as {}"
 msgstr ""
 
 #. translators: About tab, inside the artist card above external links (Instagram, YouTube, etc.).
-#: src/app/components/shell/now_panel/about.rs:429
+#: src/app/components/shell/now_panel/about.rs
 msgid "Links"
 msgstr ""
 
 #. / Renders artist external links as clean circular brand icons (falling back
 #. / to compact text chips only for unknown platforms).
-#: src/app/components/shell/now_panel/about.rs:445
-#: src/app/components/shell/now_panel/info_page.rs:137
-#: src/app/components/shell/now_panel/info_page.rs:147
+#: src/app/components/shell/now_panel/about.rs
+#: src/app/components/shell/now_panel/info_page.rs
 #, fuzzy
 msgid "Opens in your browser"
 msgstr "Tallennetut kappaleet"
 
 #. translators: Title in the Stats tab when Last.fm doesn't know the playing song.
-#: src/app/components/shell/now_panel/stats.rs:153
+#: src/app/components/shell/now_panel/stats.rs
 msgid "Not on Last.fm"
 msgstr ""
 
-#: src/app/components/shell/now_panel/stats.rs:154
+#: src/app/components/shell/now_panel/stats.rs
 msgid "Last.fm doesn't know this song yet."
 msgstr ""
 
 #. translators: Title in the Stats tab when Last.fm can't be reached.
-#: src/app/components/shell/now_panel/stats.rs:168
+#: src/app/components/shell/now_panel/stats.rs
 msgid "Couldn't Reach Last.fm"
 msgstr ""
 
-#: src/app/components/shell/now_panel/stats.rs:272
+#: src/app/components/shell/now_panel/stats.rs
 msgid "Set Up Last.fm"
 msgstr ""
 
 #. translators: Stats tab, the user's Last.fm profile. {count} is a number, {year} like 2019.
-#: src/app/components/shell/now_panel/stats.rs:287
+#: src/app/components/shell/now_panel/stats.rs
 #, rust-format
 msgid "{count} scrobble since {year}"
 msgid_plural "{count} scrobbles since {year}"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/app/components/shell/now_panel/stats.rs:293
+#: src/app/components/shell/now_panel/stats.rs
 #, rust-format
 msgid "{count} scrobble"
 msgid_plural "{count} scrobbles"
@@ -1795,334 +1760,328 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: Stats tab: the user marked the playing song as loved on Last.fm.
-#: src/app/components/shell/now_panel/stats.rs:321
+#: src/app/components/shell/now_panel/stats.rs
 msgid "You loved this song on Last.fm"
 msgstr ""
 
 #. translators: Stats tab button: opens the user's top 10 artists, albums and songs.
-#: src/app/components/shell/now_panel/stats.rs:329
+#: src/app/components/shell/now_panel/stats.rs
 msgid "See Your Top 10"
 msgstr ""
 
 #. translators: Under a number in the Stats tab: people who played the song on Last.fm.
-#: src/app/components/shell/now_panel/stats.rs:338
-#: src/app/components/shell/now_panel/stats.rs:343
+#: src/app/components/shell/now_panel/stats.rs
 msgid "listeners"
 msgstr ""
 
 #. translators: Under a number in the Stats tab: times the song was played on Last.fm.
-#: src/app/components/shell/now_panel/stats.rs:340
-#: src/app/components/shell/now_panel/stats.rs:344
+#: src/app/components/shell/now_panel/stats.rs
 msgid "plays"
 msgstr ""
 
 #. translators: Heading of the Stats tab's card with everyone's plays on Last.fm.
-#: src/app/components/shell/now_panel/stats.rs:349
+#: src/app/components/shell/now_panel/stats.rs
 msgid "On Last.fm"
 msgstr ""
 
 #. translators: Stats tab: over the playing song's numbers.
-#: src/app/components/shell/now_panel/stats.rs:352
+#: src/app/components/shell/now_panel/stats.rs
 msgid "This Song"
 msgstr ""
 
-#: src/app/components/shell/now_panel/stats.rs:361
+#: src/app/components/shell/now_panel/stats.rs
 #, fuzzy
 msgid "Open on Last.fm"
 msgstr "Etsi Spotifysta."
 
 #. translators: Heading of the Stats tab's genre-like tags from Last.fm.
-#: src/app/components/shell/now_panel/stats.rs:369
+#: src/app/components/shell/now_panel/stats.rs
 msgid "Tags"
 msgstr ""
 
 #. translators: Stats tab: over the album's description from Last.fm.
-#: src/app/components/shell/now_panel/stats.rs:383
+#: src/app/components/shell/now_panel/stats.rs
 #, fuzzy
 msgid "About the Album"
 msgstr "Albumit"
 
 #. translators: Stats tab: where the artist's bio comes from.
-#: src/app/components/shell/now_panel/stats.rs:387
+#: src/app/components/shell/now_panel/stats.rs
 msgid "From Last.fm"
 msgstr ""
 
-#: src/app/components/shell/now_panel/stats.rs:389
+#: src/app/components/shell/now_panel/stats.rs
 msgid "Read More on Last.fm"
 msgstr ""
 
 #. translators: Heading in the Stats tab: the artist's most played songs on Last.fm.
-#: src/app/components/shell/now_panel/stats.rs:397
+#: src/app/components/shell/now_panel/stats.rs
 msgid "Most Played Worldwide"
 msgstr ""
 
 #. translators: Heading in the Stats tab: songs like the playing one, from Last.fm.
-#: src/app/components/shell/now_panel/stats.rs:422
+#: src/app/components/shell/now_panel/stats.rs
 msgid "Similar Songs"
 msgstr ""
 
 #. translators: Heading in the Stats tab: artists like the playing one, from Last.fm.
-#: src/app/components/shell/now_panel/stats.rs:446
+#: src/app/components/shell/now_panel/stats.rs
 #, fuzzy
 msgid "Similar Artists"
 msgstr "Esittäjät"
 
 #. translators: Tooltip of a similar artist in the Stats tab: opens the artist's page.
-#: src/app/components/shell/now_panel/stats.rs:456
+#: src/app/components/shell/now_panel/stats.rs
 #, fuzzy
 msgid "Open Artist"
 msgstr "Esittäjät"
 
-#: src/app/components/shell/now_panel/info_page.rs:207
-#: src/app/components/shell/now_panel/info_page.rs:220
+#: src/app/components/shell/now_panel/info_page.rs
 #, fuzzy
 msgid "Show More"
 msgstr "Lisää jonoon"
 
-#: src/app/components/shell/now_panel/info_page.rs:218
+#: src/app/components/shell/now_panel/info_page.rs
 #, fuzzy
 msgid "Show Less"
 msgstr "Nyt toistetaan"
 
 #. translators: Tooltip of the button leaving full-screen lyrics.
-#: src/app/components/shell/fullscreen_lyrics.rs:173
+#: src/app/components/shell/fullscreen_lyrics.rs
 msgid "Exit Full Screen (Esc)"
 msgstr ""
 
 #. translators: Tooltip on the Mini Player lyrics toggle when the live lyric line is enabled.
-#: src/app/components/shell/mini_player.rs:478
+#: src/app/components/shell/mini_player.rs
 #, fuzzy
 msgid "Hide Synced Lyrics"
 msgstr "Nyt toistetaan"
 
 #. translators: Tooltip on the Mini Player lyrics toggle when the live lyric line is hidden.
-#: src/app/components/shell/mini_player.rs:481
+#: src/app/components/shell/mini_player.rs
 #, fuzzy
 msgid "Show Synced Lyrics"
 msgstr "Nyt toistetaan"
 
-#: src/app/components/shell/mini_player.rs:586
-#: src/app/components/shell/playback/playback_controls.blp:30
+#: src/app/components/shell/mini_player.rs
+#: src/app/components/shell/playback/playback_controls.blp
 msgid "Previous"
 msgstr "Edellinen"
 
-#: src/app/components/shell/mini_player.rs:590
-#: src/app/components/shell/playback/playback_controls.blp:56
+#: src/app/components/shell/mini_player.rs
+#: src/app/components/shell/playback/playback_controls.blp
 msgid "Next"
 msgstr "Seuraava"
 
-#: src/app/components/shell/mini_player.rs:615
-#: src/app/components/shell/mini_player.rs:687
+#: src/app/components/shell/mini_player.rs
 msgid "Open Canto"
 msgstr ""
 
 #. translators: Tooltip on the Mini Player's bottom progress bar.
-#: src/app/components/shell/mini_player.rs:660
+#: src/app/components/shell/mini_player.rs
 msgid "Click to seek"
 msgstr ""
 
 #. translators: Library order: what was played most recently first.
-#: src/app/components/shell/navigation_panel/model.rs:73
+#: src/app/components/shell/navigation_panel/model.rs
 msgid "Recents"
 msgstr ""
 
 #. translators: Library order: what was saved most recently first.
 #. Translators: Sort option. Shows items in the order they were saved,
 #. with the most recently added items appearing first.
-#: src/app/components/shell/navigation_panel/model.rs:75
-#: src/app/models/card_enums.rs:55
+#: src/app/components/shell/navigation_panel/model.rs
+#: src/app/models/card_enums.rs
 msgid "Recently Added"
 msgstr ""
 
 #. translators: Library order: by name.
-#: src/app/components/shell/navigation_panel/model.rs:77
+#: src/app/components/shell/navigation_panel/model.rs
 msgid "Alphabetical"
 msgstr ""
 
 #. translators: Library order: by who made it (playlist owner, album artist).
 #. Translators: Sort option. Groups items by their artist or creator name,
 #. sorted alphabetically.
-#: src/app/components/shell/navigation_panel/model.rs:79
-#: src/app/models/card_enums.rs:61
+#: src/app/components/shell/navigation_panel/model.rs
+#: src/app/models/card_enums.rs
 #, fuzzy
 msgid "Creator"
 msgstr "Luo"
 
 #. translators: "View As" option of Your Library: one item per row.
-#: src/app/components/shell/navigation_panel/model.rs:113
+#: src/app/components/shell/navigation_panel/model.rs
 msgid "List"
 msgstr ""
 
 #. translators: "View As" option of Your Library: covers side by side.
-#: src/app/components/shell/navigation_panel/model.rs:115
+#: src/app/components/shell/navigation_panel/model.rs
 msgid "Grid"
 msgstr ""
 
-#: src/app/components/shell/navigation_panel/model.rs:422
+#: src/app/components/shell/navigation_panel/model.rs
 msgid "Song"
 msgstr ""
 
-#: src/app/components/shell/navigation_panel/model.rs:498
+#: src/app/components/shell/navigation_panel/model.rs
 msgid "Unnamed Playlist"
 msgstr "Nimetön soittolista"
 
-#: src/app/components/shell/navigation_panel/model.rs:939
+#: src/app/components/shell/navigation_panel/model.rs
 #, fuzzy
 msgid "Pinned Playlist"
 msgstr "Nimetön soittolista"
 
-#: src/app/components/shell/navigation_panel/model.rs:940
+#: src/app/components/shell/navigation_panel/model.rs
 #, fuzzy
 msgid "Pinned Album"
 msgstr "Näytä albumi"
 
-#: src/app/components/shell/navigation_panel/model.rs:941
+#: src/app/components/shell/navigation_panel/model.rs
 #, fuzzy
 msgid "Pinned Artist"
 msgstr "Esittäjät"
 
-#: src/app/components/shell/navigation_panel/model.rs:942
+#: src/app/components/shell/navigation_panel/model.rs
 #, fuzzy
 msgid "Pinned Track"
 msgstr "Tallennetut kappaleet"
 
-#: src/app/components/shell/navigation_panel/navigation_panel_item.rs:122
+#: src/app/components/shell/navigation_panel/navigation_panel_item.rs
 msgid "All Playlists"
 msgstr "Kaikki soittolistat"
 
-#: src/app/components/shell/navigation_panel/navigation_panel_item.rs:131
+#: src/app/components/shell/navigation_panel/navigation_panel_item.rs
 msgid "Pinned"
 msgstr ""
 
 #. Translators: title of the dialog that creates a new playlist
-#: src/app/components/shell/navigation_panel/navigation_panel.rs:353
-#: src/app/components/shell/navigation_panel/navigation_panel.rs:883
-#: src/app/components/widgets/playlist_dialog/playlist_dialog.blp:7
+#: src/app/components/shell/navigation_panel/navigation_panel.rs
+#: src/app/components/widgets/playlist_dialog/playlist_dialog.blp
 msgid "New Playlist"
 msgstr "Uusi soittolista"
 
 #. translators: Tooltip and placeholder of the search inside Your Library.
-#: src/app/components/shell/navigation_panel/navigation_panel.rs:490
+#: src/app/components/shell/navigation_panel/navigation_panel.rs
 #, fuzzy
 msgid "Search in Your Library"
 msgstr "Kirjasto"
 
 #. translators: Tooltip of the button that picks how Your Library is ordered.
-#: src/app/components/shell/navigation_panel/navigation_panel.rs:547
-#: src/app/components/shell/navigation_panel/navigation_panel.rs:553
-#: src/app/components/widgets/card_list/card_view_menu.blp:57
+#: src/app/components/shell/navigation_panel/navigation_panel.rs
+#: src/app/components/widgets/card_list/card_view_menu.blp
 msgid "Sort By"
 msgstr ""
 
 #. translators: Heading in Your Library's sort menu, above the list and grid buttons.
-#: src/app/components/shell/navigation_panel/navigation_panel.rs:603
+#: src/app/components/shell/navigation_panel/navigation_panel.rs
 #, fuzzy
 msgid "View As"
 msgstr "Näytä"
 
-#: src/app/components/shell/window/close_dialog.rs:12
+#: src/app/components/shell/window/close_dialog.rs
 msgid "Canto is Still Playing"
 msgstr ""
 
-#: src/app/components/shell/window/close_dialog.rs:13
+#: src/app/components/shell/window/close_dialog.rs
 msgid "How should Canto close while audio is playing?"
 msgstr ""
 
-#: src/app/components/shell/window/close_dialog.rs:16
-#: src/app/components/pages/settings/settings.blp:105
+#: src/app/components/shell/window/close_dialog.rs
+#: src/app/components/pages/settings/settings.blp
 #, fuzzy
 msgid "Run in Background"
 msgstr "Äänen taustaosa"
 
-#: src/app/components/shell/window/close_dialog.rs:17
-#: src/app/components/pages/settings/settings.blp:106
-#: src/app/components/pages/shortcuts/shortcuts.blp:133 src/window.blp:553
+#: src/app/components/shell/window/close_dialog.rs
+#: src/app/components/pages/settings/settings.blp
+#: src/app/components/pages/shortcuts/shortcuts.blp src/window.blp
 msgid "Quit"
 msgstr "Lopeta"
 
-#: src/app/components/shell/window/close_dialog.rs:24
+#: src/app/components/shell/window/close_dialog.rs
 msgid "Remember my choice"
 msgstr ""
 
-#: src/app/components/widgets/details_page/artwork_viewer.rs:53
+#: src/app/components/widgets/details_page/artwork_viewer.rs
 #, fuzzy
 msgid "Artwork"
 msgstr "Verkko"
 
 #. translators: Tooltip of the button that reveals the in-page track filter bar.
-#: src/app/components/widgets/details_page/component.rs:94
+#: src/app/components/widgets/details_page/component.rs
 msgid "Filter tracks (Ctrl+F)"
 msgstr ""
 
 #. translators: Track sort option keeping album/playlist original track order.
-#: src/app/components/widgets/details_page/component.rs:109
+#: src/app/components/widgets/details_page/component.rs
 msgid "Original Order"
 msgstr ""
 
 #. translators: Track sort option sorting alphabetically by track title.
-#: src/app/components/widgets/details_page/component.rs:111
+#: src/app/components/widgets/details_page/component.rs
 msgid "Title"
 msgstr ""
 
 #. translators: Track sort option sorting by track duration.
-#: src/app/components/widgets/details_page/component.rs:115
-#: src/app/components/widgets/track_list/track_details.rs:265
+#: src/app/components/widgets/details_page/component.rs
+#: src/app/components/widgets/track_list/track_details.rs
 #, fuzzy
 msgid "Duration"
 msgstr "Normaali"
 
 #. translators: Tooltip of the button sorting tracks in the current playlist, album, or Liked Songs page.
-#: src/app/components/widgets/details_page/component.rs:123
+#: src/app/components/widgets/details_page/component.rs
 #, fuzzy
 msgid "Sort tracks"
 msgstr "Kappaleita"
 
 #. translators: Placeholder in the in-page filter bar for playlists, albums, and Liked Songs.
-#: src/app/components/widgets/details_page/component.rs:148
+#: src/app/components/widgets/details_page/component.rs
 msgid "Filter tracks…"
 msgstr ""
 
 #. translators: Tooltip on an album, playlist, or artist cover in the header.
-#: src/app/components/widgets/details_page/header.rs:194
+#: src/app/components/widgets/details_page/header.rs
 msgid "View artwork in fullscreen"
 msgstr ""
 
-#: src/app/components/widgets/details_page/header.rs:491
-#: src/app/components/widgets/details_page/header.blp:201
+#: src/app/components/widgets/details_page/header.rs
+#: src/app/components/widgets/details_page/header.blp
 #, fuzzy
 msgid "Add to Library"
 msgstr "Tallenna kirjastoon"
 
-#: src/app/components/widgets/details_page/model.rs:379
+#: src/app/components/widgets/details_page/model.rs
 msgid "Link copied to clipboard"
 msgstr ""
 
 #. Translators: Tooltip for the header bar button that navigates back.
-#: src/app/components/widgets/track_list/song_menu.rs:217
-#: src/app/components/shell/headerbar/headerbar.blp:54
+#: src/app/components/widgets/track_list/song_menu.rs
+#: src/app/components/shell/headerbar/headerbar.blp
 msgid "Back"
 msgstr ""
 
 #. translators: Music source label in the Track Details dialog for local audio files.
-#: src/app/components/widgets/track_list/track_details.rs:38
-#: src/app/components/pages/settings/settings.blp:533
+#: src/app/components/widgets/track_list/track_details.rs
+#: src/app/components/pages/settings/settings.blp
 msgid "Local Files"
 msgstr ""
 
 #. translators: Fallback source label in the Track Details dialog when the provider is unknown.
-#: src/app/components/widgets/track_list/track_details.rs:45
+#: src/app/components/widgets/track_list/track_details.rs
 #, fuzzy
 msgid "Unknown"
 msgstr "Esittäjät"
 
 #. translators: Position of a song on a multi-disc album, e.g. "Disc 1 · Track 3".
-#: src/app/components/widgets/track_list/track_details.rs:53
+#: src/app/components/widgets/track_list/track_details.rs
 #, rust-format
 msgid "Disc {} · Track {}"
 msgstr ""
 
 #. translators: Position of a song on an album, e.g. "Track 3".
-#: src/app/components/widgets/track_list/track_details.rs:58
+#: src/app/components/widgets/track_list/track_details.rs
 #, fuzzy, rust-format
 msgid "Track {}"
 msgstr "Kappaleita"
@@ -2130,466 +2089,465 @@ msgstr "Kappaleita"
 #. translators: Disc number when the track number is absent, e.g. "Disc 2".
 #. translators: Header shown above the tracks of disc {} in a
 #. multi-disc album.
-#: src/app/components/widgets/track_list/track_details.rs:63
-#: src/app/components/widgets/track_list/track_list.rs:480
+#: src/app/components/widgets/track_list/track_details.rs
+#: src/app/components/widgets/track_list/track_list.rs
 #, rust-format
 msgid "Disc {}"
 msgstr ""
 
 #. translators: Section title in the Track Details dialog for core track metadata.
-#: src/app/components/widgets/track_list/track_details.rs:258
+#: src/app/components/widgets/track_list/track_details.rs
 #, fuzzy
 msgid "Track Info"
 msgstr "Kappaleita"
 
 #. translators: Row title and value when a song is marked explicit.
-#: src/app/components/widgets/track_list/track_details.rs:279
+#: src/app/components/widgets/track_list/track_details.rs
 msgid "Content"
 msgstr ""
 
 #. Translators: Sort option. Orders items by their popularity score, with
 #. the most popular items appearing first.
-#: src/app/components/widgets/track_list/track_details.rs:285
-#: src/app/components/widgets/track_list/track_details.rs:324
-#: src/app/models/card_enums.rs:67
+#: src/app/components/widgets/track_list/track_details.rs
+#: src/app/models/card_enums.rs
 msgid "Popularity"
 msgstr ""
 
-#: src/app/components/widgets/track_list/track_details.rs:295
+#: src/app/components/widgets/track_list/track_details.rs
 msgid "Source"
 msgstr ""
 
 #. translators: Section title in the Track Details dialog for global plays and views.
-#: src/app/components/widgets/track_list/track_details.rs:348
+#: src/app/components/widgets/track_list/track_details.rs
 msgid "Plays & Reach"
 msgstr ""
 
 #. translators: Global scrobble play count from Last.fm in Track Details.
-#: src/app/components/widgets/track_list/track_details.rs:369
+#: src/app/components/widgets/track_list/track_details.rs
 msgid "Last.fm Plays"
 msgstr ""
 
-#: src/app/components/widgets/track_list/track_details.rs:376
+#: src/app/components/widgets/track_list/track_details.rs
 msgid "Last.fm Listeners"
 msgstr ""
 
 #. translators: Section title in the Track Details dialog for Genius credits and song bio.
-#: src/app/components/widgets/track_list/track_details.rs:397
+#: src/app/components/widgets/track_list/track_details.rs
 msgid "Credits & Story"
 msgstr ""
 
 #. translators: Song page view count from Genius in Track Details.
-#: src/app/components/widgets/track_list/track_details.rs:440
+#: src/app/components/widgets/track_list/track_details.rs
 msgid "Genius Views"
 msgstr ""
 
 #. translators: Release date row in the Track Details dialog.
-#: src/app/components/widgets/track_list/track_details.rs:448
+#: src/app/components/widgets/track_list/track_details.rs
 #, fuzzy
 msgid "Release Date"
 msgstr "Julkaisut"
 
-#: src/app/components/widgets/track_list/track_row.rs:384
+#: src/app/components/widgets/track_list/track_row.rs
 msgid "Explicit Content is Disabled"
 msgstr ""
 
-#: src/app/components/widgets/track_list/track_row.rs:386
+#: src/app/components/widgets/track_list/track_row.rs
 msgid "Not Available in Your Region"
 msgstr ""
 
-#: src/app/components/widgets/selection/component.rs:58
+#: src/app/components/widgets/selection/component.rs
 msgid "Tracks saved!"
 msgstr "Kappaleet tallennettu!"
 
 #. translators: Title of the dialog asking to confirm clearing the play queue, from its trash button.
-#: src/app/components/widgets/queue_list/model.rs:306
+#: src/app/components/widgets/queue_list/model.rs
 msgid "Clear the Queue?"
 msgstr ""
 
 #. translators: Body of the dialog asking to confirm clearing the play queue.
-#: src/app/components/widgets/queue_list/model.rs:308
+#: src/app/components/widgets/queue_list/model.rs
 msgid "All tracks added to the queue will be removed."
 msgstr ""
 
 #. translators: Button of the dialog asking to confirm clearing the play queue: clears it.
 #. Translators: Label for the button that clears the cache
-#: src/app/components/widgets/queue_list/model.rs:313
-#: src/app/components/pages/settings/settings.blp:239
+#: src/app/components/widgets/queue_list/model.rs
+#: src/app/components/pages/settings/settings.blp
 msgid "Clear"
 msgstr ""
 
 #. Translators: Sort option. Orders items alphabetically by their title
 #. (A-Z, case-insensitive).
-#: src/app/models/card_enums.rs:58
+#: src/app/models/card_enums.rs
 msgid "Alphabetic"
 msgstr ""
 
 #. Translators: Sort option. Orders items by their release date, with the
 #. newest releases appearing first.
-#: src/app/models/card_enums.rs:64
+#: src/app/models/card_enums.rs
 #, fuzzy
 msgid "Date Released"
 msgstr "Julkaistu"
 
 #. Translators: Sort option. Shows items in a shuffled order; a button
 #. next to the menu shuffles them again.
-#: src/app/models/card_enums.rs:70
+#: src/app/models/card_enums.rs
 msgid "Random"
 msgstr ""
 
-#: src/app/models/card_enums.rs:181
+#: src/app/models/card_enums.rs
 msgid "Singles"
 msgstr ""
 
-#: src/app/models/card_enums.rs:182
+#: src/app/models/card_enums.rs
 msgid "EPs"
 msgstr ""
 
-#: src/app/models/card_enums.rs:183
+#: src/app/models/card_enums.rs
 msgid "Compilations"
 msgstr ""
 
-#: src/app/mod.rs:316
+#: src/app/mod.rs
 #, fuzzy
 msgid "No track is currently playing"
 msgstr "Nyt toistetaan"
 
-#: src/connect/player.rs:135
+#: src/connect/player.rs
 msgid "Connection to device lost!"
 msgstr ""
 
-#: src/connect/player.rs:805 src/connect/player.rs:1180
+#: src/connect/player.rs
 msgid "Starting Spotify in the background…"
 msgstr ""
 
-#: src/connect/player.rs:812
+#: src/connect/player.rs
 msgid "Could not start the Spotify app. Is it installed?"
 msgstr ""
 
-#: src/connect/player.rs:824
+#: src/connect/player.rs
 msgid "The Spotify app did not show up as a device. Try again in a moment."
 msgstr ""
 
-#: src/connect/player.rs:871
+#: src/connect/player.rs
 msgid "Getting the current Spotify Soloist…"
 msgstr ""
 
-#: src/connect/player.rs:885
+#: src/connect/player.rs
 msgid ""
 "Spotify Soloist requires manual installation on this architecture; using the "
 "Spotify app instead."
 msgstr ""
 
 #. translators: Shown while a sleeping Spotify Connect speaker (an Alexa) wakes up.
-#: src/connect/player.rs:1221
+#: src/connect/player.rs
 msgid "Waking up the speaker…"
 msgstr ""
 
 #. translators: Shown when a Spotify Connect speaker is asleep or unreachable.
-#: src/connect/player.rs:1305 src/connect/player.rs:1367
+#: src/connect/player.rs
 msgid ""
 "Spotify Connect device is asleep or inactive. Start playback on the device "
 "first."
 msgstr ""
 
-#: src/connect/soloist.rs:629
+#: src/connect/soloist.rs
 msgid "Not installed yet: Canto gets it from Spotify when you press play"
 msgstr ""
 
-#: src/connect/soloist.rs:632
+#: src/connect/soloist.rs
 msgid ""
 "Not installed. Canto plays through the Spotify app hidden in the background."
 msgstr ""
 
-#: src/connect/soloist.rs:635
+#: src/connect/soloist.rs
 msgid ""
 "Not installed. Automatic download is only available on x86_64; install "
 "Soloist manually or set CANTO_SOLOIST_CMD."
 msgstr ""
 
-#: src/connect/soloist.rs:638
+#: src/connect/soloist.rs
 msgid ""
 "Not installed. Automatic download is only available on x86_64; install "
 "Soloist manually, or Canto uses the hidden Spotify app."
 msgstr ""
 
-#: src/connect/soloist.rs:641
+#: src/connect/soloist.rs
 msgid "Not found at the path set in CANTO_SOLOIST_CMD."
 msgstr ""
 
-#: src/connect/soloist.rs:645
+#: src/connect/soloist.rs
 msgid "Installed, waiting for a key"
 msgstr ""
 
-#: src/connect/soloist.rs:647
+#: src/connect/soloist.rs
 msgid "Ready. It starts when you press play."
 msgstr ""
 
-#: src/connect/soloist.rs:649
+#: src/connect/soloist.rs
 msgid ""
 "Running, not logged in yet: in Spotify on your phone, pick “Canto” in the "
 "device list once"
 msgstr ""
 
-#: src/connect/soloist.rs:651
+#: src/connect/soloist.rs
 msgid "Running and playing through Canto"
 msgstr ""
 
-#: src/connect/soloist.rs:653
+#: src/connect/soloist.rs
 msgid "Running and logged in"
 msgstr ""
 
-#: src/connect/soloist.rs:660
+#: src/connect/soloist.rs
 msgid ""
 "This Soloist build has expired; Canto gets the new one when you press play"
 msgstr ""
 
-#: src/connect/soloist.rs:663
+#: src/connect/soloist.rs
 msgid ""
 "This Soloist build has expired; automatic updates are only available on "
 "x86_64, so update Soloist manually"
 msgstr ""
 
-#: src/connect/soloist.rs:666
+#: src/connect/soloist.rs
 msgid ""
 "This Soloist build has expired; update the binary configured in "
 "CANTO_SOLOIST_CMD"
 msgstr ""
 
-#: src/connect/soloist.rs:673
+#: src/connect/soloist.rs
 #, rust-format
 msgid "This Soloist build stops working in {days} days"
 msgstr ""
 
 #. Translators: Reason shown to the session manager for keeping
 #. the device awake while music plays.
-#: src/inhibitor.rs:110
+#: src/inhibitor.rs
 msgid "Playing music"
 msgstr ""
 
-#: src/player/mod.rs:147
+#: src/player/mod.rs
 msgid "Playback is Temporarily Unavailable"
 msgstr ""
 
-#: crates/canto-api/src/defaults.rs:40
+#: crates/canto-api/src/defaults.rs
 #, fuzzy
 msgid "Untitled Album"
 msgstr "Näytä albumi"
 
-#: crates/canto-api/src/defaults.rs:44
+#: crates/canto-api/src/defaults.rs
 #, fuzzy
 msgid "Untitled Playlist"
 msgstr "Nimetön soittolista"
 
-#: crates/canto-api/src/defaults.rs:48
+#: crates/canto-api/src/defaults.rs
 msgid "Untitled"
 msgstr ""
 
-#: crates/canto-api/src/defaults.rs:52 crates/canto-api/src/models.rs:151
+#: crates/canto-api/src/defaults.rs crates/canto-api/src/models.rs
 #, fuzzy
 msgid "Unknown Artist"
 msgstr "Esittäjät"
 
-#: crates/canto-api/src/defaults.rs:56
+#: crates/canto-api/src/defaults.rs
 msgid "Unknown User"
 msgstr ""
 
 #. Translators: This refers to a music label
-#: src/app/components/pages/details_album/release_details.blp:34
+#: src/app/components/pages/details_album/release_details.blp
 msgid "Label"
 msgstr "Levy-yhtiö"
 
 #. Translators: This refers to a release date
-#: src/app/components/pages/details_album/release_details.blp:45
+#: src/app/components/pages/details_album/release_details.blp
 msgid "Released"
 msgstr "Julkaistu"
 
-#: src/app/components/pages/details_album/release_details.blp:65
+#: src/app/components/pages/details_album/release_details.blp
 msgid "Copyright"
 msgstr "Tekijänoikeus"
 
-#: src/app/components/pages/login/login.blp:49
+#: src/app/components/pages/login/login.blp
 msgid "Welcome to Canto"
 msgstr ""
 
 #. Translators: Login window subtitle
-#: src/app/components/pages/login/login.blp:56
+#: src/app/components/pages/login/login.blp
 #, fuzzy
 msgid "Log in with your Spotify Account"
 msgstr "Kirjaudu Spotify Premiumiin"
 
 #. Translators: Premium requirement notice shown on the login page.
-#: src/app/components/pages/login/login.blp:86
+#: src/app/components/pages/login/login.blp
 msgid "A Spotify Premium subscription is required."
 msgstr ""
 
 #. Translators: This error is shown when a non-premium account is detected.
-#: src/app/components/pages/login/login.blp:108
+#: src/app/components/pages/login/login.blp
 msgid "Your account does not have a Spotify Premium subscription."
 msgstr ""
 
 #. Translators: This error is shown when login fails. Browser extensions such as ad or privacy blockers can break the login page.
-#: src/app/components/pages/login/login.blp:130
+#: src/app/components/pages/login/login.blp
 msgid ""
 "Login failed. Please check your connection and browser extensions before "
 "trying again."
 msgstr ""
 
 #. Translators: Log in button label
-#: src/app/components/pages/login/login.blp:141
+#: src/app/components/pages/login/login.blp
 msgid "Log in with Spotify…"
 msgstr ""
 
 #. Translators: Login screen option to browse and play a local music folder without Spotify.
-#: src/app/components/pages/login/login.blp:152
+#: src/app/components/pages/login/login.blp
 msgid "Use Local Music Folder…"
 msgstr ""
 
 #. Translators: Login screen toggle revealing fields to connect to a Navidrome or OpenSubsonic server.
-#: src/app/components/pages/login/login.blp:159
+#: src/app/components/pages/login/login.blp
 msgid "Connect Navidrome / Subsonic…"
 msgstr ""
 
 #. Translators: Server URL field on Login screen for Navidrome / Subsonic.
-#: src/app/components/pages/login/login.blp:178
-#: src/app/components/pages/settings/settings.blp:560
+#: src/app/components/pages/login/login.blp
+#: src/app/components/pages/settings/settings.blp
 msgid "Server URL"
 msgstr ""
 
 #. Translators: Username field on Login screen for Navidrome / Subsonic.
-#: src/app/components/pages/login/login.blp:183
-#: src/app/components/pages/settings/settings.blp:564
+#: src/app/components/pages/login/login.blp
+#: src/app/components/pages/settings/settings.blp
 msgid "Username"
 msgstr ""
 
 #. Translators: Password field on Login screen for Navidrome / Subsonic.
-#: src/app/components/pages/login/login.blp:188
-#: src/app/components/pages/settings/settings.blp:568
+#: src/app/components/pages/login/login.blp
+#: src/app/components/pages/settings/settings.blp
 msgid "Password"
 msgstr ""
 
 #. Translators: Connect button for Navidrome / Subsonic server on Login screen.
-#: src/app/components/pages/login/login.blp:206
+#: src/app/components/pages/login/login.blp
 msgid "Connect"
 msgstr ""
 
 #. Translators: Discreet advanced toggle on the login window that reveals an optional field for using a personal Spotify Developer Client ID.
-#: src/app/components/pages/login/login.blp:221
+#: src/app/components/pages/login/login.blp
 msgid "Use my own Client ID"
 msgstr ""
 
 #. Translators: Title of the optional custom Spotify Client ID entry on the login window.
-#: src/app/components/pages/login/login.blp:240
+#: src/app/components/pages/login/login.blp
 msgid "Spotify Client ID"
 msgstr ""
 
 #. Translators: Title of the row showing the OAuth Redirect URI to register in a personal Spotify Developer app.
-#: src/app/components/pages/login/login.blp:245
+#: src/app/components/pages/login/login.blp
 msgid "Redirect URI"
 msgstr ""
 
 #. Translators: Hint under the optional custom Spotify Client ID field on the login window.
-#: src/app/components/pages/login/login.blp:261
-#: src/app/components/pages/login/login.rs:173
+#: src/app/components/pages/login/login.blp
+#: src/app/components/pages/login/login.rs
 msgid "Optional. Leave empty to use Canto’s built-in Client ID."
 msgstr ""
 
 #. Translators: Shown when fetching song lyrics.
-#: src/app/components/pages/lyrics/lyrics_page.blp:21
+#: src/app/components/pages/lyrics/lyrics_page.blp
 msgid "Loading Lyrics…"
 msgstr ""
 
 #. Translators: Tooltip of the button beside unsynced lyrics: opens the Sync Studio with the current lines pre-filled.
-#: src/app/components/pages/lyrics/lyrics_page.blp:77
+#: src/app/components/pages/lyrics/lyrics_page.blp
 msgid "Sync these lyrics while listening and publish to LRCLIB"
 msgstr ""
 
 #. Translators: Compact button beside "Lyrics: ... · not synced" that opens the Lyrics Sync Studio.
-#: src/app/components/pages/lyrics/lyrics_page.blp:87
+#: src/app/components/pages/lyrics/lyrics_page.blp
 msgid "Sync"
 msgstr ""
 
 #. Translators: Floating button that scrolls the lyrics back to the line being sung.
-#: src/app/components/pages/lyrics/lyrics_page.blp:109
+#: src/app/components/pages/lyrics/lyrics_page.blp
 msgid "Back to Current Line"
 msgstr ""
 
 #. Translators: Button to retry fetching lyrics from LRCLIB.
-#: src/app/components/pages/lyrics/lyrics_page.blp:143
+#: src/app/components/pages/lyrics/lyrics_page.blp
 msgid "Reload Lyrics"
 msgstr ""
 
 #. Translators: Button under "No Lyrics Available", when no lyrics source has the song: searches the web for its lyrics.
-#: src/app/components/pages/lyrics/lyrics_page.blp:154
+#: src/app/components/pages/lyrics/lyrics_page.blp
 #, fuzzy
 msgid "Search the Web"
 msgstr "Etsi Spotifysta."
 
 #. Translators: Tooltip of the lyrics button that shows a translation under each line.
-#: src/app/components/pages/lyrics/lyrics_page.blp:198
+#: src/app/components/pages/lyrics/lyrics_page.blp
 msgid "Translate Lyrics"
 msgstr ""
 
 #. Translators: Tooltip of the button that picks the language lyrics are translated into.
-#: src/app/components/pages/lyrics/lyrics_page.blp:208
+#: src/app/components/pages/lyrics/lyrics_page.blp
 msgid "Translation Language"
 msgstr ""
 
 #. Translators: Tooltip of the lyrics button that opens how lyrics light up, scroll and are timed.
-#: src/app/components/pages/lyrics/lyrics_page.blp:220
+#: src/app/components/pages/lyrics/lyrics_page.blp
 msgid "Lyrics Options"
 msgstr ""
 
 #. Translators: Heading in the lyrics options popover: how the line being sung lights up.
-#: src/app/components/pages/lyrics/lyrics_page.blp:239
+#: src/app/components/pages/lyrics/lyrics_page.blp
 #, fuzzy
 msgid "Highlight"
 msgstr "Korkea"
 
 #. Translators: Lyrics highlight choice: the words light up one by one as they are sung.
-#: src/app/components/pages/lyrics/lyrics_page.blp:253
+#: src/app/components/pages/lyrics/lyrics_page.blp
 msgid "Word by Word"
 msgstr ""
 
 #. Translators: Lyrics highlight choice: the whole line lights up at once.
-#: src/app/components/pages/lyrics/lyrics_page.blp:259
+#: src/app/components/pages/lyrics/lyrics_page.blp
 msgid "Whole Line"
 msgstr ""
 
 #. Translators: Heading in the lyrics options popover: what the lyrics do after you scroll them by hand.
-#: src/app/components/pages/lyrics/lyrics_page.blp:265
+#: src/app/components/pages/lyrics/lyrics_page.blp
 msgid "After You Scroll"
 msgstr ""
 
 #. Translators: Lyrics scroll choice: a few seconds after scrolling by hand, the lyrics go back to the line being sung.
-#: src/app/components/pages/lyrics/lyrics_page.blp:280
+#: src/app/components/pages/lyrics/lyrics_page.blp
 #, fuzzy
 msgid "Follow the Song"
 msgstr "Järjestelmä"
 
 #. Translators: Lyrics scroll choice: after scrolling by hand, the lyrics stay where you left them until you press Back to Current Line.
-#: src/app/components/pages/lyrics/lyrics_page.blp:286
+#: src/app/components/pages/lyrics/lyrics_page.blp
 msgid "Stay Put"
 msgstr ""
 
 #. Translators: Explanation in the lyrics timing popover.
-#: src/app/components/pages/lyrics/lyrics_page.blp:303
+#: src/app/components/pages/lyrics/lyrics_page.blp
 msgid "If the lyrics run ahead of or behind the song, nudge them here."
 msgstr ""
 
-#: src/app/components/pages/lyrics/lyrics_page.blp:324
+#: src/app/components/pages/lyrics/lyrics_page.blp
 msgid "Delay lyrics (-100 ms)"
 msgstr ""
 
-#: src/app/components/pages/lyrics/lyrics_page.blp:333
+#: src/app/components/pages/lyrics/lyrics_page.blp
 msgid "Reset lyrics sync offset"
 msgstr ""
 
-#: src/app/components/pages/lyrics/lyrics_page.blp:343
+#: src/app/components/pages/lyrics/lyrics_page.blp
 msgid "Advance lyrics (+100 ms)"
 msgstr ""
 
-#: src/app/components/pages/lyrics/lyrics_page.blp:356
+#: src/app/components/pages/lyrics/lyrics_page.blp
 msgid "Reload lyrics"
 msgstr ""
 
@@ -2597,581 +2555,577 @@ msgstr ""
 #. translators: Button label. Selects all visible songs.
 #. Translators: Button label. Selects all visible songs.
 #. translators: Button label. Selects all visible songs.
-#: src/app/components/pages/queue/queue_page.blp:34
-#: src/app/components/shell/headerbar/headerbar.blp:131
-#: src/app/components/pages/queue/widget.rs:232
-#: src/app/components/shell/headerbar/widget.rs:782
-#: src/app/components/shell/utility_panel/utility_panel.blp:135
-#: src/app/components/shell/utility_panel/widget.rs:192
+#: src/app/components/pages/queue/queue_page.blp
+#: src/app/components/shell/headerbar/headerbar.blp
+#: src/app/components/pages/queue/widget.rs
+#: src/app/components/shell/headerbar/widget.rs
+#: src/app/components/shell/utility_panel/utility_panel.blp
+#: src/app/components/shell/utility_panel/widget.rs
 msgid "Select All"
 msgstr "Valitse kaikki"
 
 #. Translators: Header above the queue in the side panel; clicking it shows or hides the songs played lately.
-#: src/app/components/pages/queue/queue_page.blp:65
-#: src/app/components/pages/queue/queue_page.blp:94
+#: src/app/components/pages/queue/queue_page.blp
 msgid "Recently Played"
 msgstr ""
 
 #. Translators: Tooltip on the compact "+" icon button on the queue page that saves the current play queue into a new playlist.
 #. translators: Title of the dialog saving the current play queue into a new playlist.
-#: src/app/components/pages/queue/queue_page.blp:82
-#: src/app/components/widgets/playlist_dialog/widget.rs:171
+#: src/app/components/pages/queue/queue_page.blp
+#: src/app/components/widgets/playlist_dialog/widget.rs
 #, fuzzy
 msgid "Save Queue as Playlist"
 msgstr "Uusi soittolista"
 
 #. Translators: Shown in place of the queue when nothing plays or is queued.
-#: src/app/components/pages/queue/queue_page.blp:193
+#: src/app/components/pages/queue/queue_page.blp
 msgid "Nothing Queued"
 msgstr ""
 
-#: src/app/components/pages/search/search.blp:29
+#: src/app/components/pages/search/search.blp
 msgid "Filter"
 msgstr ""
 
-#: src/app/components/pages/search/search.blp:43
+#: src/app/components/pages/search/search.blp
 msgid "Filter by Type"
 msgstr ""
 
-#: src/app/components/pages/search/search.blp:61
+#: src/app/components/pages/search/search.blp
 #, fuzzy
 msgid "_Artist"
 msgstr "Esittäjät"
 
-#: src/app/components/pages/search/search.blp:69
+#: src/app/components/pages/search/search.blp
 #, fuzzy
 msgid "_Albums"
 msgstr "Albumit"
 
-#: src/app/components/pages/search/search.blp:77
+#: src/app/components/pages/search/search.blp
 #, fuzzy
 msgid "_Playlists"
 msgstr "Soittolistat"
 
-#: src/app/components/pages/search/search.blp:85
+#: src/app/components/pages/search/search.blp
 #, fuzzy
 msgid "_Tracks"
 msgstr "Kappaleita"
 
 #. Translators: Title for the empty search page (initial state).
-#: src/app/components/pages/search/search.blp:121
+#: src/app/components/pages/search/search.blp
 msgid "Search Spotify"
 msgstr "Etsi Spotifysta."
 
 #. Translators: Subtitle for the empty search page (initial state).
-#: src/app/components/pages/search/search.blp:125
+#: src/app/components/pages/search/search.blp
 msgid "Type to search"
 msgstr "Kirjoita etsiäksesi."
 
 #. Translators: Item in the player bar's More Options menu that opens the equalizer presets.
-#: src/app/components/pages/settings/equalizer.blp:5
-#: src/app/components/shell/playback/playback_widget.blp:550
-#: src/app/components/shell/playback/playback_widget.blp:640
+#: src/app/components/pages/settings/equalizer.blp
+#: src/app/components/shell/playback/playback_widget.blp
 msgid "Equalizer"
 msgstr ""
 
-#: src/app/components/pages/settings/equalizer.blp:6
+#: src/app/components/pages/settings/equalizer.blp
 msgid "Adjust gain per frequency band (−12 to +12 dB)"
 msgstr ""
 
-#: src/app/components/pages/settings/equalizer.blp:11
+#: src/app/components/pages/settings/equalizer.blp
 msgid "Lock the equalizer bands to prevent accidental changes"
 msgstr ""
 
-#: src/app/components/pages/settings/equalizer.blp:60
+#: src/app/components/pages/settings/equalizer.blp
 msgid "31"
 msgstr ""
 
-#: src/app/components/pages/settings/equalizer.blp:95
+#: src/app/components/pages/settings/equalizer.blp
 msgid "62"
 msgstr ""
 
-#: src/app/components/pages/settings/equalizer.blp:130
+#: src/app/components/pages/settings/equalizer.blp
 msgid "125"
 msgstr ""
 
-#: src/app/components/pages/settings/equalizer.blp:165
+#: src/app/components/pages/settings/equalizer.blp
 msgid "250"
 msgstr ""
 
-#: src/app/components/pages/settings/equalizer.blp:200
+#: src/app/components/pages/settings/equalizer.blp
 msgid "500"
 msgstr ""
 
-#: src/app/components/pages/settings/equalizer.blp:235
+#: src/app/components/pages/settings/equalizer.blp
 msgid "1k"
 msgstr ""
 
-#: src/app/components/pages/settings/equalizer.blp:270
+#: src/app/components/pages/settings/equalizer.blp
 msgid "2k"
 msgstr ""
 
-#: src/app/components/pages/settings/equalizer.blp:305
+#: src/app/components/pages/settings/equalizer.blp
 msgid "4k"
 msgstr ""
 
-#: src/app/components/pages/settings/equalizer.blp:340
+#: src/app/components/pages/settings/equalizer.blp
 msgid "8k"
 msgstr ""
 
-#: src/app/components/pages/settings/equalizer.blp:375
+#: src/app/components/pages/settings/equalizer.blp
 msgid "16k"
 msgstr ""
 
-#: src/app/components/pages/settings/pan.blp:5
+#: src/app/components/pages/settings/pan.blp
 msgid "Stereo Pan"
 msgstr ""
 
-#: src/app/components/pages/settings/pan.blp:6
+#: src/app/components/pages/settings/pan.blp
 msgid "Adjust the balance between the left and right channels"
 msgstr ""
 
-#: src/app/components/pages/settings/pan.blp:11
+#: src/app/components/pages/settings/pan.blp
 msgid "Lock the balance to prevent accidental changes"
 msgstr ""
 
-#: src/app/components/pages/settings/pan.blp:39
+#: src/app/components/pages/settings/pan.blp
 msgid "Left"
 msgstr ""
 
-#: src/app/components/pages/settings/pan.blp:40
+#: src/app/components/pages/settings/pan.blp
 msgid "Center"
 msgstr ""
 
-#: src/app/components/pages/settings/pan.blp:41
+#: src/app/components/pages/settings/pan.blp
 #, fuzzy
 msgid "Right"
 msgstr "Vaalea"
 
-#: src/app/components/pages/settings/pitch.blp:5
+#: src/app/components/pages/settings/pitch.blp
 msgid "Pitch Shift"
 msgstr ""
 
-#: src/app/components/pages/settings/pitch.blp:6
+#: src/app/components/pages/settings/pitch.blp
 msgid "Shift the pitch up or down in cents (1 cent = 1/100 of a semitone)"
 msgstr ""
 
-#: src/app/components/pages/settings/pitch.blp:11
+#: src/app/components/pages/settings/pitch.blp
 msgid "Lock the pitch to prevent accidental changes"
 msgstr ""
 
-#: src/app/components/pages/settings/pitch.blp:39
+#: src/app/components/pages/settings/pitch.blp
 msgid "-100"
 msgstr ""
 
-#: src/app/components/pages/settings/pitch.blp:40
+#: src/app/components/pages/settings/pitch.blp
 msgid "0"
 msgstr ""
 
-#: src/app/components/pages/settings/pitch.blp:41
+#: src/app/components/pages/settings/pitch.blp
 msgid "+100"
 msgstr ""
 
-#: src/app/components/pages/settings/settings.blp:9
-#: src/app/components/pages/shortcuts/shortcuts.blp:115
+#: src/app/components/pages/settings/settings.blp
+#: src/app/components/pages/shortcuts/shortcuts.blp
 msgid "General"
 msgstr ""
 
 #. Translators: Header for a group of preference items regarding the application's appearance
-#: src/app/components/pages/settings/settings.blp:15
+#: src/app/components/pages/settings/settings.blp
 msgid "Appearance"
 msgstr "Ulkoasu"
 
 #. Translators: Title for the interface language preference in settings
-#: src/app/components/pages/settings/settings.blp:19
+#: src/app/components/pages/settings/settings.blp
 msgid "Language"
 msgstr ""
 
 #. Translators: Subtitle explaining when a language change applies
-#: src/app/components/pages/settings/settings.blp:21
+#: src/app/components/pages/settings/settings.blp
 msgid "Requires restarting the app to take effect"
 msgstr ""
 
 #. Translators: Title for the live color theme selector in settings
-#: src/app/components/pages/settings/settings.blp:33
+#: src/app/components/pages/settings/settings.blp
 #, fuzzy
 msgid "Color Theme"
 msgstr "Teema"
 
 #. Translators: Subtitle for the color theme selector. "Follow System" is its first option.
-#: src/app/components/pages/settings/settings.blp:35
+#: src/app/components/pages/settings/settings.blp
 msgid ""
 "Follow System uses Omarchy, matugen, pywal, wallust, or your desktop theme "
 "live"
 msgstr ""
 
-#: src/app/components/pages/settings/settings.blp:40
+#: src/app/components/pages/settings/settings.blp
 msgid "Neutral (Adwaita)"
 msgstr ""
 
 #. Translators: Title for light/dark appearance mode when using the Neutral theme
-#: src/app/components/pages/settings/settings.blp:53
+#: src/app/components/pages/settings/settings.blp
 msgid "Light/Dark Mode"
 msgstr ""
 
-#: src/app/components/pages/settings/settings.blp:56
+#: src/app/components/pages/settings/settings.blp
 msgid "Light"
 msgstr "Vaalea"
 
-#: src/app/components/pages/settings/settings.blp:57
+#: src/app/components/pages/settings/settings.blp
 msgid "Dark"
 msgstr "Tumma"
 
-#: src/app/components/pages/settings/settings.blp:58
+#: src/app/components/pages/settings/settings.blp
 msgid "System"
 msgstr "Järjestelmä"
 
 #. Translators: Title for adaptive album cover tinting preference
-#: src/app/components/pages/settings/settings.blp:65
+#: src/app/components/pages/settings/settings.blp
 msgid "Adaptive Cover Colors"
 msgstr ""
 
 #. Translators: Description for adaptive album cover tinting
-#: src/app/components/pages/settings/settings.blp:67
+#: src/app/components/pages/settings/settings.blp
 msgid "Subtle background tint from the playing album cover"
 msgstr ""
 
 #. Translators: Title for applying the playing album cover color to UI buttons and highlights
-#: src/app/components/pages/settings/settings.blp:72
+#: src/app/components/pages/settings/settings.blp
 msgid "Cover Accent on Controls"
 msgstr ""
 
 #. Translators: Description for applying the playing album cover color to UI buttons and highlights
-#: src/app/components/pages/settings/settings.blp:74
+#: src/app/components/pages/settings/settings.blp
 msgid ""
 "Use the playing album cover's color for buttons, sliders, and highlights"
 msgstr ""
 
 #. Translators: Title for an item in preferences
-#: src/app/components/pages/settings/settings.blp:81
+#: src/app/components/pages/settings/settings.blp
 msgid "Queue Side Panel"
 msgstr ""
 
 #. Translators: Description for the queue side panel preference
-#: src/app/components/pages/settings/settings.blp:85
+#: src/app/components/pages/settings/settings.blp
 msgid "Show the queue in a panel at the side of the window"
 msgstr ""
 
 #. Translators: Header for a group of preference items regarding playback and window behavior
-#: src/app/components/pages/settings/settings.blp:92
-#: src/app/components/pages/shortcuts/shortcuts.blp:7
+#: src/app/components/pages/settings/settings.blp
+#: src/app/components/pages/shortcuts/shortcuts.blp
 #, fuzzy
 msgid "Playback"
 msgstr "Keskeytyksetön toisto"
 
 #. Translators: Title for an item in preferences
-#: src/app/components/pages/settings/settings.blp:97
+#: src/app/components/pages/settings/settings.blp
 msgid "Close Window Behavior"
 msgstr ""
 
 #. Translators: Description for the close window behavior preference
-#: src/app/components/pages/settings/settings.blp:101
+#: src/app/components/pages/settings/settings.blp
 msgid "Canto's behavior when closing the main window"
 msgstr ""
 
-#: src/app/components/pages/settings/settings.blp:104
+#: src/app/components/pages/settings/settings.blp
 msgid "Ask"
 msgstr ""
 
 #. Translators: Title for the keep device awake toggle in preferences
-#: src/app/components/pages/settings/settings.blp:114
+#: src/app/components/pages/settings/settings.blp
 msgid "Keep Device Awake While Playing"
 msgstr ""
 
 #. Translators: Description for the keep device awake toggle
-#: src/app/components/pages/settings/settings.blp:118
+#: src/app/components/pages/settings/settings.blp
 msgid "Prevent the system from automatically suspending while audio is playing"
 msgstr ""
 
 #. Translators: Title for the skip explicit tracks toggle in preferences
-#: src/app/components/pages/settings/settings.blp:124
+#: src/app/components/pages/settings/settings.blp
 msgid "Skip Explicit Tracks"
 msgstr ""
 
 #. Translators: Description for the skip explicit tracks toggle
-#: src/app/components/pages/settings/settings.blp:128
+#: src/app/components/pages/settings/settings.blp
 msgid "Automatically skip tracks marked as explicit"
 msgstr ""
 
 #. Translators: Title for automatic track radio continuation toggle
-#: src/app/components/pages/settings/settings.blp:133
+#: src/app/components/pages/settings/settings.blp
 msgid "Smart Queue Continuation"
 msgstr ""
 
 #. Translators: Description for automatic track radio continuation
-#: src/app/components/pages/settings/settings.blp:135
+#: src/app/components/pages/settings/settings.blp
 msgid "Continue playing similar tracks automatically when your queue finishes"
 msgstr ""
 
 #. Translators: Title for the shuffle separation preference
-#: src/app/components/pages/settings/settings.blp:141
+#: src/app/components/pages/settings/settings.blp
 msgid "Shuffle Separation"
 msgstr ""
 
 #. Translators: Title for the manual synced lyrics offset preference
-#: src/app/components/pages/settings/settings.blp:155
+#: src/app/components/pages/settings/settings.blp
 msgid "Lyrics Sync Offset (ms)"
 msgstr ""
 
 #. Translators: Description explaining positive vs negative lyrics offset
-#: src/app/components/pages/settings/settings.blp:157
+#: src/app/components/pages/settings/settings.blp
 msgid "Positive advances lyrics earlier; negative delays them"
 msgstr ""
 
 #. Translators: Header for a group of preference items regarding data caching
-#: src/app/components/pages/settings/settings.blp:170
+#: src/app/components/pages/settings/settings.blp
 msgid "Caching"
 msgstr ""
 
 #. Translators: Description under the Caching preferences header
-#: src/app/components/pages/settings/settings.blp:174
+#: src/app/components/pages/settings/settings.blp
 msgid "Control how Canto caches data locally."
 msgstr ""
 
 #. Translators: Title for the in-memory cache size preference
-#: src/app/components/pages/settings/settings.blp:179
+#: src/app/components/pages/settings/settings.blp
 msgid "Memory Cache Size (MB)"
 msgstr ""
 
 #. Translators: Description for the in-memory cache size preference
-#: src/app/components/pages/settings/settings.blp:183
+#: src/app/components/pages/settings/settings.blp
 msgid "Maximum memory allocated for caching data while Canto is running."
 msgstr ""
 
 #. Translators: Title for the on-disk image cache size preference
-#: src/app/components/pages/settings/settings.blp:196
+#: src/app/components/pages/settings/settings.blp
 msgid "Disk Cache Size (MB)"
 msgstr ""
 
 #. Translators: Description for the on-disk image cache size preference
-#: src/app/components/pages/settings/settings.blp:200
+#: src/app/components/pages/settings/settings.blp
 msgid "Maximum disk space allocated for caching data between sessions."
 msgstr ""
 
 #. Translators: Title for the disk audio cache size preference
-#: src/app/components/pages/settings/settings.blp:213
+#: src/app/components/pages/settings/settings.blp
 msgid "Audio Cache Size (MB)"
 msgstr ""
 
 #. Translators: Description for the disk audio cache size preference
-#: src/app/components/pages/settings/settings.blp:217
+#: src/app/components/pages/settings/settings.blp
 msgid "Maximum disk space allocated for caching downloaded audio."
 msgstr ""
 
 #. Translators: Title for the clear cache action row
-#: src/app/components/pages/settings/settings.blp:230
+#: src/app/components/pages/settings/settings.blp
 msgid "Clear Cache"
 msgstr ""
 
 #. Translators: Description for the clear cache action row
-#: src/app/components/pages/settings/settings.blp:234
+#: src/app/components/pages/settings/settings.blp
 msgid "Remove all cached data and images stored on disk"
 msgstr ""
 
 #. Translators: Title of the Audio page in Preferences.
 #. Translators: Header for a group of preference items regarding audio
-#: src/app/components/pages/settings/settings.blp:253
-#: src/app/components/pages/settings/settings.blp:259
+#: src/app/components/pages/settings/settings.blp
 msgid "Audio"
 msgstr "Ääni"
 
 #. Translators: Title for an item in preferences
-#: src/app/components/pages/settings/settings.blp:264
+#: src/app/components/pages/settings/settings.blp
 msgid "Audio Backend"
 msgstr "Äänen taustaosa"
 
 #. Translators: Title for an item in preferences
-#: src/app/components/pages/settings/settings.blp:276
+#: src/app/components/pages/settings/settings.blp
 msgid "ALSA Device"
 msgstr "ALSA-laite"
 
 #. Translators: Description for the item (ALSA Device) in preferences
-#: src/app/components/pages/settings/settings.blp:280
+#: src/app/components/pages/settings/settings.blp
 msgid "Applied only if audio backend is ALSA"
 msgstr "Sovelletaan vain jos äänen taustaosa on ALSA"
 
 #. Translators: Title for an item in preferences
-#: src/app/components/pages/settings/settings.blp:290
-#: src/app/components/pages/settings/settings.blp:513
+#: src/app/components/pages/settings/settings.blp
 msgid "Audio Quality"
 msgstr "Äänenlaatu"
 
-#: src/app/components/pages/settings/settings.blp:291
+#: src/app/components/pages/settings/settings.blp
 msgid "Streaming bitrate from Spotify (higher uses more bandwidth)"
 msgstr ""
 
-#: src/app/components/pages/settings/settings.blp:294
+#: src/app/components/pages/settings/settings.blp
 msgid "Normal"
 msgstr "Normaali"
 
-#: src/app/components/pages/settings/settings.blp:295
+#: src/app/components/pages/settings/settings.blp
 msgid "High"
 msgstr "Korkea"
 
-#: src/app/components/pages/settings/settings.blp:296
+#: src/app/components/pages/settings/settings.blp
 msgid "Very High"
 msgstr "Hyvin korkea"
 
-#: src/app/components/pages/settings/settings.blp:297
+#: src/app/components/pages/settings/settings.blp
 msgid "Lossless"
 msgstr ""
 
-#: src/app/components/pages/settings/settings.blp:303
+#: src/app/components/pages/settings/settings.blp
 #, fuzzy
 msgid "Audio Format"
 msgstr "Äänenlaatu"
 
-#: src/app/components/pages/settings/settings.blp:304
+#: src/app/components/pages/settings/settings.blp
 msgid "Sample bit depth for audio output"
 msgstr ""
 
 #. Translators: Title for an item in preferences
-#: src/app/components/pages/settings/settings.blp:320
+#: src/app/components/pages/settings/settings.blp
 msgid "Gapless Playback"
 msgstr "Keskeytyksetön toisto"
 
-#: src/app/components/pages/settings/settings.blp:321
+#: src/app/components/pages/settings/settings.blp
 msgid "Eliminates silence between consecutive tracks"
 msgstr ""
 
 #. Translators: Title for the crossfade duration preference
-#: src/app/components/pages/settings/settings.blp:326
+#: src/app/components/pages/settings/settings.blp
 msgid "Crossfade (seconds)"
 msgstr ""
 
 #. Translators: Subtitle for the crossfade duration preference
-#: src/app/components/pages/settings/settings.blp:328
+#: src/app/components/pages/settings/settings.blp
 msgid "Blend smoothly between consecutive tracks (0 disables)"
 msgstr ""
 
-#: src/app/components/pages/settings/settings.blp:339
+#: src/app/components/pages/settings/settings.blp
 msgid "Volume Curve"
 msgstr ""
 
-#: src/app/components/pages/settings/settings.blp:340
+#: src/app/components/pages/settings/settings.blp
 msgid "Controls how the volume slider responds"
 msgstr ""
 
-#: src/app/components/pages/settings/settings.blp:343
+#: src/app/components/pages/settings/settings.blp
 msgid "Logarithmic"
 msgstr ""
 
-#: src/app/components/pages/settings/settings.blp:344
+#: src/app/components/pages/settings/settings.blp
 msgid "Linear"
 msgstr ""
 
-#: src/app/components/pages/settings/settings.blp:345
+#: src/app/components/pages/settings/settings.blp
 msgid "Cubic"
 msgstr ""
 
-#: src/app/components/pages/settings/settings.blp:351
+#: src/app/components/pages/settings/settings.blp
 #, fuzzy
 msgid "Mono Audio"
 msgstr "Ääni"
 
-#: src/app/components/pages/settings/settings.blp:352
+#: src/app/components/pages/settings/settings.blp
 msgid ""
 "Mix left and right channels together so both speakers play the same audio"
 msgstr ""
 
-#: src/app/components/pages/settings/settings.blp:358
+#: src/app/components/pages/settings/settings.blp
 #, fuzzy
 msgid "Normalisation"
 msgstr "Normaali"
 
-#: src/app/components/pages/settings/settings.blp:359
+#: src/app/components/pages/settings/settings.blp
 msgid "Adjust volume levels between tracks for consistent loudness"
 msgstr ""
 
-#: src/app/components/pages/settings/settings.blp:362
+#: src/app/components/pages/settings/settings.blp
 msgid "Enable Normalisation"
 msgstr ""
 
-#: src/app/components/pages/settings/settings.blp:363
+#: src/app/components/pages/settings/settings.blp
 msgid "Automatically adjust volume between tracks"
 msgstr ""
 
-#: src/app/components/pages/settings/settings.blp:367
+#: src/app/components/pages/settings/settings.blp
 msgid "Normalisation Type"
 msgstr ""
 
-#: src/app/components/pages/settings/settings.blp:368
+#: src/app/components/pages/settings/settings.blp
 msgid "How gain values are selected"
 msgstr ""
 
-#: src/app/components/pages/settings/settings.blp:372
+#: src/app/components/pages/settings/settings.blp
 msgid "Auto"
 msgstr ""
 
-#: src/app/components/pages/settings/settings.blp:380
+#: src/app/components/pages/settings/settings.blp
 msgid "Normalisation Method"
 msgstr ""
 
-#: src/app/components/pages/settings/settings.blp:381
+#: src/app/components/pages/settings/settings.blp
 msgid "Basic clips peaks, Dynamic uses a limiter"
 msgstr ""
 
-#: src/app/components/pages/settings/settings.blp:385
+#: src/app/components/pages/settings/settings.blp
 msgid "Dynamic"
 msgstr ""
 
-#: src/app/components/pages/settings/settings.blp:386
+#: src/app/components/pages/settings/settings.blp
 msgid "Basic"
 msgstr ""
 
-#: src/app/components/pages/settings/settings.blp:392
+#: src/app/components/pages/settings/settings.blp
 msgid "Pre-gain (dB)"
 msgstr ""
 
-#: src/app/components/pages/settings/settings.blp:393
+#: src/app/components/pages/settings/settings.blp
 msgid "Additional gain applied before normalisation"
 msgstr ""
 
-#: src/app/components/pages/settings/settings.blp:405
+#: src/app/components/pages/settings/settings.blp
 msgid "Threshold (dBFS)"
 msgstr ""
 
-#: src/app/components/pages/settings/settings.blp:406
+#: src/app/components/pages/settings/settings.blp
 msgid "Ceiling for dynamic normalisation"
 msgstr ""
 
-#: src/app/components/pages/settings/settings.blp:418
+#: src/app/components/pages/settings/settings.blp
 msgid "Attack (ms)"
 msgstr ""
 
-#: src/app/components/pages/settings/settings.blp:419
+#: src/app/components/pages/settings/settings.blp
 msgid "How quickly the limiter reacts to peaks"
 msgstr ""
 
-#: src/app/components/pages/settings/settings.blp:431
+#: src/app/components/pages/settings/settings.blp
 #, fuzzy
 msgid "Release (ms)"
 msgstr "Julkaisut"
 
-#: src/app/components/pages/settings/settings.blp:432
+#: src/app/components/pages/settings/settings.blp
 msgid "How quickly the limiter recovers after peaks"
 msgstr ""
 
-#: src/app/components/pages/settings/settings.blp:444
+#: src/app/components/pages/settings/settings.blp
 msgid "Knee (dB)"
 msgstr ""
 
-#: src/app/components/pages/settings/settings.blp:445
+#: src/app/components/pages/settings/settings.blp
 msgid "Width of the soft knee for the limiter"
 msgstr ""
 
 #. Translators: Header for a group of preference items regarding network
-#: src/app/components/pages/settings/settings.blp:466
+#: src/app/components/pages/settings/settings.blp
 msgid "Network"
 msgstr "Verkko"
 
 #. Translators: Title for an item in preferences
-#: src/app/components/pages/settings/settings.blp:471
+#: src/app/components/pages/settings/settings.blp
 msgid "Access Point Port"
 msgstr "Access Pointin portti"
 
 #. Translators: Longer description for an item (Access Point Port) in preferences
-#: src/app/components/pages/settings/settings.blp:475
+#: src/app/components/pages/settings/settings.blp
 msgid ""
 "Port used for connections to Spotify’s Access Point. Set to 0 if any port is "
 "fine."
@@ -3179,121 +3133,121 @@ msgstr ""
 "Spotifyn Access Pointiin tuleviin yhteyksiin käytettävä portti. Aseta "
 "arvoksi 0, jos mikä tahansa portti kelpaa."
 
-#: src/app/components/pages/settings/settings.blp:484
+#: src/app/components/pages/settings/settings.blp
 msgid "Spotify Soloist"
 msgstr ""
 
-#: src/app/components/pages/settings/settings.blp:485
+#: src/app/components/pages/settings/settings.blp
 msgid ""
 "Spotify's official player for Linux, with no window. Canto plays through it "
 "when this account can't play inside Canto. It needs a free developer key "
 "from Spotify."
 msgstr ""
 
-#: src/app/components/pages/settings/settings.blp:488
+#: src/app/components/pages/settings/settings.blp
 msgid "How to get a key"
 msgstr ""
 
-#: src/app/components/pages/settings/settings.blp:497
+#: src/app/components/pages/settings/settings.blp
 msgid "Play Through Soloist"
 msgstr ""
 
-#: src/app/components/pages/settings/settings.blp:498
+#: src/app/components/pages/settings/settings.blp
 msgid ""
 "When off, or without a key, Canto uses the Spotify app hidden in the "
 "background"
 msgstr ""
 
-#: src/app/components/pages/settings/settings.blp:507
+#: src/app/components/pages/settings/settings.blp
 #, fuzzy
 msgid "Status"
 msgstr "Kirjasto"
 
-#: src/app/components/pages/settings/settings.blp:508
+#: src/app/components/pages/settings/settings.blp
 msgid "Checking…"
 msgstr ""
 
-#: src/app/components/pages/settings/settings.blp:514
+#: src/app/components/pages/settings/settings.blp
 msgid ""
 "Spotify picks it. To change it, open Spotify on your phone, tap “Canto” in "
 "the device list and choose the quality."
 msgstr ""
 
-#: src/app/components/pages/settings/settings.blp:521
+#: src/app/components/pages/settings/settings.blp
 msgid "Integrations"
 msgstr ""
 
-#: src/app/components/pages/settings/settings.blp:525
+#: src/app/components/pages/settings/settings.blp
 msgid "Music Source"
 msgstr ""
 
-#: src/app/components/pages/settings/settings.blp:526
+#: src/app/components/pages/settings/settings.blp
 msgid ""
 "Switch between Spotify, local audio folders, or a Navidrome / OpenSubsonic "
 "server"
 msgstr ""
 
-#: src/app/components/pages/settings/settings.blp:529
+#: src/app/components/pages/settings/settings.blp
 msgid "Active Source"
 msgstr ""
 
-#: src/app/components/pages/settings/settings.blp:540
+#: src/app/components/pages/settings/settings.blp
 msgid "Local Music Folders"
 msgstr ""
 
-#: src/app/components/pages/settings/settings.blp:548
+#: src/app/components/pages/settings/settings.blp
 msgid "Choose Folder…"
 msgstr ""
 
-#: src/app/components/pages/settings/settings.blp:553
+#: src/app/components/pages/settings/settings.blp
 msgid "Rescan local library"
 msgstr ""
 
-#: src/app/components/pages/settings/settings.blp:572
+#: src/app/components/pages/settings/settings.blp
 msgid "Subsonic Connection"
 msgstr ""
 
-#: src/app/components/pages/settings/settings.blp:573
+#: src/app/components/pages/settings/settings.blp
 msgid "Not tested yet"
 msgstr ""
 
-#: src/app/components/pages/settings/settings.blp:576
+#: src/app/components/pages/settings/settings.blp
 msgid "Test Connection"
 msgstr ""
 
-#: src/app/components/pages/settings/settings.blp:583
+#: src/app/components/pages/settings/settings.blp
 msgid "Genius (Credits and Liner Notes)"
 msgstr ""
 
-#: src/app/components/pages/settings/settings.blp:584
+#: src/app/components/pages/settings/settings.blp
 msgid ""
 "Optional Client Access Token to show producers, writers and featured artists "
 "in the Now Playing panel."
 msgstr ""
 
-#: src/app/components/pages/settings/settings.blp:587
+#: src/app/components/pages/settings/settings.blp
 msgid "How to get token"
 msgstr ""
 
-#: src/app/components/pages/settings/settings.blp:596
+#: src/app/components/pages/settings/settings.blp
 msgid "Client Access Token"
 msgstr ""
 
 #. Translators: Switch in Preferences > Integrations > Lyrics: when LRCLIB (the synced lyrics site) has no lyrics for a song, Canto shows Genius's.
-#: src/app/components/pages/settings/settings.blp:607
+#: src/app/components/pages/settings/settings.blp
 msgid "Lyrics When LRCLIB Has None"
 msgstr ""
 
 #. Translators: Subtitle of the "Lyrics When LRCLIB Has None" switch. Genius lyrics have no timing: they don't follow the song.
-#: src/app/components/pages/settings/settings.blp:609
+#: src/app/components/pages/settings/settings.blp
 msgid "Shows the lyrics from Genius, without timing"
 msgstr ""
 
-#: src/app/components/pages/settings/settings.blp:614
+#: src/app/components/pages/settings/settings.blp
 msgid "Lyrics Translation"
 msgstr ""
 
-#: src/app/components/pages/settings/settings.blp:615
+#: src/app/components/pages/settings/settings.blp
 msgid ""
 "Lyrics are translated through Google Translate for free, without a key. That "
 "free route isn't official and may stop working; a Google Cloud API key "
@@ -3301,579 +3255,571 @@ msgid ""
 "reliable."
 msgstr ""
 
-#: src/app/components/pages/settings/settings.blp:618
+#: src/app/components/pages/settings/settings.blp
 msgid "Google Cloud API Key (optional)"
 msgstr ""
 
-#: src/app/components/pages/settings/settings.blp:623
+#: src/app/components/pages/settings/settings.blp
 msgid "Scrobbling (Last.fm and ListenBrainz)"
 msgstr ""
 
-#: src/app/components/pages/settings/settings.blp:624
+#: src/app/components/pages/settings/settings.blp
 msgid ""
 "Track played songs to Last.fm and/or ListenBrainz with automatic offline "
 "retry."
 msgstr ""
 
-#: src/app/components/pages/settings/settings.blp:627
+#: src/app/components/pages/settings/settings.blp
 msgid "How to set up scrobbling"
 msgstr ""
 
-#: src/app/components/pages/settings/settings.blp:636
+#: src/app/components/pages/settings/settings.blp
 msgid "Enable Scrobbling"
 msgstr ""
 
-#: src/app/components/pages/settings/settings.blp:637
+#: src/app/components/pages/settings/settings.blp
 msgid "Send Now Playing updates and scrobble tracks after listening"
 msgstr ""
 
-#: src/app/components/pages/settings/settings.blp:641
+#: src/app/components/pages/settings/settings.blp
 msgid "Scrobble Connect Devices"
 msgstr ""
 
-#: src/app/components/pages/settings/settings.blp:642
+#: src/app/components/pages/settings/settings.blp
 msgid "Also track plays from active Spotify Connect speakers and phones"
 msgstr ""
 
-#: src/app/components/pages/settings/settings.blp:646
+#: src/app/components/pages/settings/settings.blp
 msgid "Last.fm API Key"
 msgstr ""
 
-#: src/app/components/pages/settings/settings.blp:650
+#: src/app/components/pages/settings/settings.blp
 msgid "Last.fm API Secret"
 msgstr ""
 
-#: src/app/components/pages/settings/settings.blp:654
+#: src/app/components/pages/settings/settings.blp
 msgid "Authorize Last.fm"
 msgstr ""
 
-#: src/app/components/pages/settings/settings.blp:663
+#: src/app/components/pages/settings/settings.blp
 msgid "1. Open Auth"
 msgstr ""
 
-#: src/app/components/pages/settings/settings.blp:667
+#: src/app/components/pages/settings/settings.blp
 msgid "2. Complete"
 msgstr ""
 
-#: src/app/components/pages/settings/settings.blp:672
+#: src/app/components/pages/settings/settings.blp
 msgid "Disconnect"
 msgstr ""
 
 #. Translators: Switch in Preferences > Integrations, shown once Last.fm is connected. "Love" is Last.fm's heart on a song.
-#: src/app/components/pages/settings/settings.blp:684
+#: src/app/components/pages/settings/settings.blp
 msgid "Love on Last.fm When You Like a Song"
 msgstr ""
 
 #. Translators: Subtitle of the "Love on Last.fm When You Like a Song" switch.
-#: src/app/components/pages/settings/settings.blp:686
+#: src/app/components/pages/settings/settings.blp
 msgid "Removing a song from your liked songs unloves it too"
 msgstr ""
 
-#: src/app/components/pages/settings/settings.blp:691
+#: src/app/components/pages/settings/settings.blp
 msgid "ListenBrainz User Token"
 msgstr ""
 
-#: src/app/components/pages/settings/settings.blp:696
+#: src/app/components/pages/settings/settings.blp
 msgid "Visual Bridge"
 msgstr ""
 
-#: src/app/components/pages/settings/settings.blp:697
+#: src/app/components/pages/settings/settings.blp
 msgid ""
 "Opt-in lightweight local state and audio RMS/peak output for status bars, "
 "widgets, and external visualizers."
 msgstr ""
 
-#: src/app/components/pages/settings/settings.blp:700
+#: src/app/components/pages/settings/settings.blp
 msgid "Enable Visual Bridge"
 msgstr ""
 
-#: src/app/components/pages/settings/settings.blp:701
+#: src/app/components/pages/settings/settings.blp
 msgid ""
 "Write active track, synced lyric, theme colors, and audio levels to "
 "$XDG_RUNTIME_DIR/canto/state.json"
 msgstr ""
 
-#: src/app/components/pages/shortcuts/shortcuts.blp:10
+#: src/app/components/pages/shortcuts/shortcuts.blp
 #, fuzzy
 msgid "Play/Pause"
 msgstr "Keskeytä"
 
-#: src/app/components/pages/shortcuts/shortcuts.blp:15
+#: src/app/components/pages/shortcuts/shortcuts.blp
 #, fuzzy
 msgid "Previous Track"
 msgstr "Edellinen"
 
-#: src/app/components/pages/shortcuts/shortcuts.blp:20
+#: src/app/components/pages/shortcuts/shortcuts.blp
 #, fuzzy
 msgid "Next Track"
 msgstr "Kappaleita"
 
-#: src/app/components/pages/shortcuts/shortcuts.blp:25
+#: src/app/components/pages/shortcuts/shortcuts.blp
 msgid "Seek Backward"
 msgstr ""
 
-#: src/app/components/pages/shortcuts/shortcuts.blp:30
+#: src/app/components/pages/shortcuts/shortcuts.blp
 msgid "Seek Forward"
 msgstr ""
 
-#: src/app/components/pages/shortcuts/shortcuts.blp:35
+#: src/app/components/pages/shortcuts/shortcuts.blp
 msgid "Volume Down"
 msgstr ""
 
-#: src/app/components/pages/shortcuts/shortcuts.blp:40
+#: src/app/components/pages/shortcuts/shortcuts.blp
 msgid "Volume Up"
 msgstr ""
 
-#: src/app/components/pages/shortcuts/shortcuts.blp:45
+#: src/app/components/pages/shortcuts/shortcuts.blp
 msgid "Mute"
 msgstr ""
 
-#: src/app/components/pages/shortcuts/shortcuts.blp:55
-#: src/app/components/shell/playback/playback_controls.blp:67
-#: src/app/components/shell/playback/playback_widget.blp:488
+#: src/app/components/pages/shortcuts/shortcuts.blp
+#: src/app/components/shell/playback/playback_controls.blp
+#: src/app/components/shell/playback/playback_widget.blp
 msgid "Repeat"
 msgstr "Kertaa"
 
-#: src/app/components/pages/shortcuts/shortcuts.blp:64
+#: src/app/components/pages/shortcuts/shortcuts.blp
 msgid "Search / Filter Tracks"
 msgstr ""
 
-#: src/app/components/pages/shortcuts/shortcuts.blp:74
+#: src/app/components/pages/shortcuts/shortcuts.blp
 #, fuzzy
 msgid "Go Back"
 msgstr "Äänen taustaosa"
 
-#: src/app/components/pages/shortcuts/shortcuts.blp:79
+#: src/app/components/pages/shortcuts/shortcuts.blp
 msgid "Go Forward"
 msgstr ""
 
 #. Translators: Tooltip for the button that shows/hides the navigation panel.
-#: src/app/components/pages/shortcuts/shortcuts.blp:109
-#: src/app/components/shell/headerbar/headerbar.blp:36
+#: src/app/components/pages/shortcuts/shortcuts.blp
+#: src/app/components/shell/headerbar/headerbar.blp
 msgid "Toggle Sidebar"
 msgstr ""
 
-#: src/app/components/pages/shortcuts/shortcuts.blp:118 src/window.blp:152
+#: src/app/components/pages/shortcuts/shortcuts.blp src/window.blp
 msgid "Main Menu"
 msgstr ""
 
-#: src/app/components/pages/shortcuts/shortcuts.blp:123 src/window.blp:526
+#: src/app/components/pages/shortcuts/shortcuts.blp src/window.blp
 msgid "Preferences"
 msgstr "Asetukset"
 
-#: src/app/components/pages/shortcuts/shortcuts.blp:128 src/window.blp:531
+#: src/app/components/pages/shortcuts/shortcuts.blp src/window.blp
 msgid "Keyboard Shortcuts"
 msgstr ""
 
 #. Translators: Tooltip of the player bar's device button before it knows where the sound plays.
-#: src/app/components/shell/device_selector/device_selector.blp:15
+#: src/app/components/shell/device_selector/device_selector.blp
 msgid "Choose Where to Play"
 msgstr ""
 
-#: src/app/components/shell/device_selector/device_selector.blp:37
+#: src/app/components/shell/device_selector/device_selector.blp
 msgid "Playing On"
 msgstr ""
 
-#: src/app/components/shell/device_selector/device_selector.blp:113
+#: src/app/components/shell/device_selector/device_selector.blp
 msgid "Refresh Devices"
 msgstr ""
 
 #. Translators: Tooltip for the header bar button that navigates forward.
-#: src/app/components/shell/headerbar/headerbar.blp:74
+#: src/app/components/shell/headerbar/headerbar.blp
 msgid "Forward"
 msgstr ""
 
-#: src/app/components/shell/playback/playback_widget.blp:226
-#: src/app/components/shell/playback/playback_widget.blp:783
-#: src/app/components/shell/playback/playback_widget.rs:898
+#: src/app/components/shell/playback/playback_widget.blp
+#: src/app/components/shell/playback/playback_widget.rs
 msgid "Off"
 msgstr ""
 
-#: src/app/components/shell/playback/playback_widget.blp:240
-#: src/app/components/shell/playback/playback_widget.blp:797
+#: src/app/components/shell/playback/playback_widget.blp
 msgid "End of current track"
 msgstr ""
 
-#: src/app/components/shell/playback/playback_widget.blp:254
-#: src/app/components/shell/playback/playback_widget.blp:811
+#: src/app/components/shell/playback/playback_widget.blp
 msgid "15 min"
 msgstr ""
 
-#: src/app/components/shell/playback/playback_widget.blp:268
-#: src/app/components/shell/playback/playback_widget.blp:825
+#: src/app/components/shell/playback/playback_widget.blp
 msgid "30 min"
 msgstr ""
 
-#: src/app/components/shell/playback/playback_widget.blp:282
-#: src/app/components/shell/playback/playback_widget.blp:839
+#: src/app/components/shell/playback/playback_widget.blp
 msgid "45 min"
 msgstr ""
 
-#: src/app/components/shell/playback/playback_widget.blp:296
-#: src/app/components/shell/playback/playback_widget.blp:853
+#: src/app/components/shell/playback/playback_widget.blp
 msgid "60 min"
 msgstr ""
 
-#: src/app/components/shell/playback/playback_widget.blp:325
+#: src/app/components/shell/playback/playback_widget.blp
 msgid "Mute / Unmute"
 msgstr ""
 
-#: src/app/components/shell/playback/playback_widget.blp:360
-#: src/app/components/shell/playback/playback_widget.rs:550
+#: src/app/components/shell/playback/playback_widget.blp
+#: src/app/components/shell/playback/playback_widget.rs
 msgid "Volume"
 msgstr ""
 
 #. Translators: Tooltip of the player bar button that opens the sleep timer, equalizer and audio options.
-#: src/app/components/shell/playback/playback_widget.blp:408
-#: src/app/components/widgets/details_page/header.blp:241
-#: src/app/components/shell/playback/playback_widget.rs:563
+#: src/app/components/shell/playback/playback_widget.blp
+#: src/app/components/widgets/details_page/header.blp
+#: src/app/components/shell/playback/playback_widget.rs
 msgid "More Options"
 msgstr ""
 
 #. Translators: Row of the player bar's More Options menu in a narrow window, with a check mark while songs play in random order (the button's tooltip says "Shuffle" too).
-#: src/app/components/shell/playback/playback_widget.blp:458
+#: src/app/components/shell/playback/playback_widget.blp
 #, fuzzy
 msgctxt "More Options menu"
 msgid "Shuffle"
 msgstr "Sekoita"
 
 #. Translators: Item in the player bar's More Options menu: choose which buttons the bar shows.
-#: src/app/components/shell/playback/playback_widget.blp:591
+#: src/app/components/shell/playback/playback_widget.blp
 msgid "Customize Bar…"
 msgstr ""
 
-#: src/app/components/shell/playback/playback_widget.blp:606
+#: src/app/components/shell/playback/playback_widget.blp
 msgid "Audio Settings…"
 msgstr ""
 
-#: src/app/components/shell/playback/playback_widget.blp:666
+#: src/app/components/shell/playback/playback_widget.blp
 msgid "Flat"
 msgstr ""
 
-#: src/app/components/shell/playback/playback_widget.blp:680
+#: src/app/components/shell/playback/playback_widget.blp
 msgid "Bass Boost"
 msgstr ""
 
-#: src/app/components/shell/playback/playback_widget.blp:694
+#: src/app/components/shell/playback/playback_widget.blp
 msgid "Vocal"
 msgstr ""
 
-#: src/app/components/shell/playback/playback_widget.blp:708
+#: src/app/components/shell/playback/playback_widget.blp
 msgid "Lo-Fi"
 msgstr ""
 
-#: src/app/components/shell/playback/playback_widget.blp:722
+#: src/app/components/shell/playback/playback_widget.blp
 msgid "Acoustic"
 msgstr ""
 
 #. Translators: Tooltip of the player bar button that shows or hides the right side panel (Now Playing, Queue, Lyrics).
-#: src/app/components/shell/playback/playback_widget.blp:870
-#: src/app/components/shell/playback/playback_widget.rs:569
+#: src/app/components/shell/playback/playback_widget.blp
+#: src/app/components/shell/playback/playback_widget.rs
 msgid "Side Panel"
 msgstr ""
 
 #. Translators: tooltip of the button picking the cover image of a new playlist
 #. translators: Title of the dialog picking a playlist's cover.
-#: src/app/components/widgets/playlist_dialog/playlist_dialog.blp:30
-#: src/app/components/widgets/playlist_dialog/widget.rs:250
+#: src/app/components/widgets/playlist_dialog/playlist_dialog.blp
+#: src/app/components/widgets/playlist_dialog/widget.rs
 msgid "Choose Cover"
 msgstr ""
 
 #. Translators: label for the entry containing the name of a new playlist
-#: src/app/components/widgets/playlist_dialog/playlist_dialog.blp:67
+#: src/app/components/widgets/playlist_dialog/playlist_dialog.blp
 msgid "Name"
 msgstr "Nimi"
 
 #. Translators: placeholder of the description of a new playlist
-#: src/app/components/widgets/playlist_dialog/playlist_dialog.blp:92
+#: src/app/components/widgets/playlist_dialog/playlist_dialog.blp
 msgid "Add an optional description"
 msgstr ""
 
 #. Translators: shown in the dialog creating a new playlist when creating it failed
-#: src/app/components/widgets/playlist_dialog/playlist_dialog.blp:112
-#: src/app/components/widgets/playlist_dialog/widget.rs:174
+#: src/app/components/widgets/playlist_dialog/playlist_dialog.blp
+#: src/app/components/widgets/playlist_dialog/widget.rs
 #, fuzzy
 msgid "The playlist could not be created."
 msgstr "Uusi soittolista luotu."
 
 #. Translators: label of the switch making a new playlist public
-#: src/app/components/widgets/playlist_dialog/playlist_dialog.blp:132
+#: src/app/components/widgets/playlist_dialog/playlist_dialog.blp
 msgid "Make public"
 msgstr ""
 
 #. Translators: Button that creates a new playlist
-#: src/app/components/widgets/playlist_dialog/playlist_dialog.blp:148
-#: src/app/components/widgets/playlist_dialog/widget.rs:172
+#: src/app/components/widgets/playlist_dialog/playlist_dialog.blp
+#: src/app/components/widgets/playlist_dialog/widget.rs
 msgid "Create"
 msgstr "Luo"
 
 #. Translators: placeholder of the search entry of the list of playlists a track can be added to
-#: src/app/components/widgets/playlist_picker/playlist_picker.blp:16
+#: src/app/components/widgets/playlist_picker/playlist_picker.blp
 #, fuzzy
 msgid "Find a playlist"
 msgstr "Lisää soittolistaan..."
 
 #. Translators: shown in the list of playlists a track can be added to when the search matches none
-#: src/app/components/widgets/playlist_picker/playlist_picker.blp:26
+#: src/app/components/widgets/playlist_picker/playlist_picker.blp
 #, fuzzy
 msgid "No playlists found"
 msgstr "Uusi soittolista luotu."
 
-#: src/app/components/widgets/card_list/card_view_menu.blp:17
+#: src/app/components/widgets/card_list/card_view_menu.blp
 msgid "Icon Size"
 msgstr ""
 
-#: src/app/components/widgets/card_list/card_view_menu.blp:28
+#: src/app/components/widgets/card_list/card_view_menu.blp
 msgid "Decrease Icon Size"
 msgstr ""
 
-#: src/app/components/widgets/card_list/card_view_menu.blp:38
+#: src/app/components/widgets/card_list/card_view_menu.blp
 msgid "Increase Icon Size"
 msgstr ""
 
-#: src/app/components/widgets/card_list/card_view_menu.blp:83
+#: src/app/components/widgets/card_list/card_view_menu.blp
 msgid "Filters"
 msgstr ""
 
 #. Translators: Tooltip of the button next to the view menu, shown
 #. when the "Random" sort is on. Each click shuffles the items again.
-#: src/app/components/widgets/card_list/card_view_menu.rs:117
-#: src/app/components/widgets/card_list/card_view_menu.rs:121
+#: src/app/components/widgets/card_list/card_view_menu.rs
 #, fuzzy
 msgid "Shuffle Again"
 msgstr "Sekoita"
 
-#: src/app/components/widgets/selection/selection_toolbar.blp:61
+#: src/app/components/widgets/selection/selection_toolbar.blp
 msgid "Remove"
 msgstr "Poista"
 
 #. Translators: Tooltip of the top bar button that opens the home page.
-#: src/window.blp:174
+#: src/window.blp
 msgid "Home"
 msgstr ""
 
 #. Translators: Placeholder of the search field in the top bar.
-#: src/window.blp:213
+#: src/window.blp
 msgid "What do you want to play?"
 msgstr ""
 
 #. Translators: Contextual banner shown when the user's Spotify account requires Soloist for headless playback and no Soloist API key has been configured yet.
-#: src/window.blp:287
+#: src/window.blp
 msgid ""
 "This account needs Spotify Soloist for headless playback. Add a free API key "
 "so Canto doesn’t need the Spotify desktop app."
 msgstr ""
 
 #. Translators: Button in the Soloist setup banner that opens the Soloist setup guide.
-#: src/window.blp:302
+#: src/window.blp
 msgid "Set Up Soloist"
 msgstr ""
 
 #. Translators: Tooltip of the button that dismisses the Soloist setup banner for the current session.
-#: src/window.blp:318
+#: src/window.blp
 msgid "Dismiss"
 msgstr ""
 
-#: src/window.blp:388
+#: src/window.blp
 #, fuzzy
 msgid "Expand Your Library"
 msgstr "Kirjasto"
 
 #. Translators: Title of the left panel, which lists the user's playlists, albums and artists.
-#: src/window.blp:410
+#: src/window.blp
 #, fuzzy
 msgid "Your Library"
 msgstr "Kirjasto"
 
-#: src/window.blp:421
+#: src/window.blp
 msgid "Collapse Sidebar"
 msgstr ""
 
 #. Translators: One line under the app name in the About window.
-#: src/window.blp:500
+#: src/window.blp
 msgid ""
 "Your music services in one calm player, with synced lyrics, translations and "
 "listening stats."
 msgstr ""
 
-#: src/window.blp:536
+#: src/window.blp
 msgid "Report Issue"
 msgstr ""
 
-#: src/window.blp:541
+#: src/window.blp
 #, fuzzy
 msgid "About Canto"
 msgstr "Tietoja"
 
-#: src/window.blp:548
+#: src/window.blp
 msgid "Log Out"
 msgstr "Kirjaudu ulos"
 
-#: src/app/components/pages/details_album/widget.rs:34
+#: src/app/components/pages/details_album/widget.rs
 msgid "Details"
 msgstr ""
 
 #. translators: Button label. Deselects all songs, once they are all selected.
-#: src/app/components/pages/queue/widget.rs:229
-#: src/app/components/shell/headerbar/widget.rs:779
-#: src/app/components/shell/utility_panel/widget.rs:189
+#: src/app/components/pages/queue/widget.rs
+#: src/app/components/shell/headerbar/widget.rs
+#: src/app/components/shell/utility_panel/widget.rs
 #, fuzzy
 msgid "Deselect All"
 msgstr "Valitse kaikki"
 
-#: src/app/components/pages/settings/settings_model.rs:40
+#: src/app/components/pages/settings/settings_model.rs
 msgid "Choose a local music folder to browse your library"
 msgstr ""
 
-#: src/app/components/pages/settings/settings_model.rs:48
-#: src/app/components/pages/settings/settings_model.rs:99
-#: src/app/components/pages/login/login_model.rs:59
+#: src/app/components/pages/settings/settings_model.rs
+#: src/app/components/pages/login/login_model.rs
 #, fuzzy
 msgid "Local Library"
 msgstr "Kirjasto"
 
-#: src/app/components/pages/settings/settings_model.rs:49
+#: src/app/components/pages/settings/settings_model.rs
 msgid "Switched to Local Music Library"
 msgstr ""
 
-#: src/app/components/pages/settings/settings_model.rs:60
+#: src/app/components/pages/settings/settings_model.rs
 msgid ""
 "Enter server URL, username, and password to connect Navidrome / Subsonic"
 msgstr ""
 
-#: src/app/components/pages/settings/settings_model.rs:69
+#: src/app/components/pages/settings/settings_model.rs
 msgid "Connected to Navidrome / Subsonic"
 msgstr ""
 
-#: src/app/components/pages/settings/settings_model.rs:80
+#: src/app/components/pages/settings/settings_model.rs
 #, fuzzy
 msgid "Switched to Spotify"
 msgstr "Etsi Spotifysta."
 
-#: src/app/components/pages/settings/settings_model.rs:101
+#: src/app/components/pages/settings/settings_model.rs
 msgid "Local library rescanned"
 msgstr ""
 
 #. Translators: Toast shown after the user clears the cache in settings.
-#: src/app/components/pages/settings/settings_model.rs:147
+#: src/app/components/pages/settings/settings_model.rs
 msgid "Cache cleared"
 msgstr ""
 
 #. Translators: Tab label for what Genius knows about the current song (credits, bio, artist) in utility panel.
-#: src/app/components/shell/utility_panel/utility_panel.blp:81
+#: src/app/components/shell/utility_panel/utility_panel.blp
 #, fuzzy
 msgid "About"
 msgstr "Tietoja"
 
 #. Translators: Tab label for the current song's Last.fm numbers (plays, listeners, tags) in utility panel.
-#: src/app/components/shell/utility_panel/utility_panel.blp:88
+#: src/app/components/shell/utility_panel/utility_panel.blp
 #, fuzzy
 msgid "Stats"
 msgstr "Kirjasto"
 
 #. Translators: Tooltip of the button that hides the right side panel (Now Playing, Queue, Lyrics).
-#: src/app/components/shell/utility_panel/utility_panel.blp:98
+#: src/app/components/shell/utility_panel/utility_panel.blp
 msgid "Hide Side Panel"
 msgstr ""
 
 #. translators: Title of the dialog asking to confirm deleting a playlist.
-#: src/app/components/utils.rs:265
+#: src/app/components/utils.rs
 #, fuzzy
 msgid "Delete Playlist?"
 msgstr "Uusi soittolista"
 
 #. translators: Body of the dialog asking to confirm deleting a playlist.
-#: src/app/components/utils.rs:267
+#: src/app/components/utils.rs
 msgid "The playlist will be removed from your library."
 msgstr ""
 
 #. translators: Button of the dialog asking to confirm deleting a playlist: deletes it.
-#: src/app/components/utils.rs:269
+#: src/app/components/utils.rs
 msgid "Delete"
 msgstr ""
 
 #. translators: Title of the dialog editing the details of a playlist.
-#: src/app/components/widgets/playlist_dialog/widget.rs:152
+#: src/app/components/widgets/playlist_dialog/widget.rs
 #, fuzzy
 msgid "Edit Playlist Details"
 msgstr "Lisää soittolistaan..."
 
 #. translators: Button of the dialog editing the details of a playlist: saves them.
-#: src/app/components/widgets/playlist_dialog/widget.rs:154
+#: src/app/components/widgets/playlist_dialog/widget.rs
 msgid "Save"
 msgstr ""
 
 #. translators: Shown in the dialog editing the details of a playlist when saving them failed.
-#: src/app/components/widgets/playlist_dialog/widget.rs:157
+#: src/app/components/widgets/playlist_dialog/widget.rs
 #, fuzzy
 msgid "The playlist could not be saved."
 msgstr "Uusi soittolista luotu."
 
 #. translators: Name of the file filter of the dialog picking a playlist's cover.
-#: src/app/components/widgets/playlist_dialog/widget.rs:242
+#: src/app/components/widgets/playlist_dialog/widget.rs
 msgid "Images"
 msgstr ""
 
-#: src/app/state/app_state.rs:147
+#: src/app/state/app_state.rs
 msgid "Failed to open link!"
 msgstr "Linkin avaaminen epäonnistui!"
 
-#: src/app/components/pages/about/about.rs:27
+#: src/app/components/pages/about/about.rs
 msgid "Based On"
 msgstr ""
 
 #. translators: Heading in the About window's credits: the people who made Riff and Spot.
-#: src/app/components/pages/about/about.rs:31
+#: src/app/components/pages/about/about.rs
 msgid "Riff and Spot Developers"
 msgstr ""
 
 #. translators: Heading in the About window's credits: the artists who drew for Riff and Spot.
-#: src/app/components/pages/about/about.rs:33
+#: src/app/components/pages/about/about.rs
 msgid "Riff and Spot Artists"
 msgstr ""
 
-#: src/app/components/pages/login/login.rs:164
+#: src/app/components/pages/login/login.rs
 msgid "Using CANTO_SPOTIFY_CLIENT_ID from the environment."
 msgstr ""
 
-#: src/app/components/pages/login/login.rs:274
+#: src/app/components/pages/login/login.rs
 msgid "Enter URL, username, and password."
 msgstr ""
 
-#: src/app/components/pages/login/login.rs:278
+#: src/app/components/pages/login/login.rs
 msgid "Connecting…"
 msgstr ""
 
 #. translators: Heading of the popover that chooses which buttons the player bar shows.
-#: src/app/components/shell/playback/playback_widget.rs:579
+#: src/app/components/shell/playback/playback_widget.rs
 msgid "Show in the Bar"
 msgstr ""
 
 #. translators: Tooltip of the arrow that moves a button earlier in the player bar.
-#: src/app/components/shell/playback/playback_widget.rs:610
+#: src/app/components/shell/playback/playback_widget.rs
 msgid "Move Left"
 msgstr ""
 
 #. translators: Tooltip of the arrow that moves a button later in the player bar.
-#: src/app/components/shell/playback/playback_widget.rs:613
+#: src/app/components/shell/playback/playback_widget.rs
 #, fuzzy
 msgid "Move Right"
 msgstr "Vaalea"
 
 #. translators: What a screen reader says of the Repeat row in the player bar's More Options menu while the whole album or playlist repeats.
-#: src/app/components/shell/playback/playback_widget.rs:895
+#: src/app/components/shell/playback/playback_widget.rs
 #, fuzzy
 msgid "Repeat All"
 msgstr "Kertaa"
 
 #. translators: What a screen reader says of the Repeat row in the player bar's More Options menu while the song playing repeats.
-#: src/app/components/shell/playback/playback_widget.rs:897
+#: src/app/components/shell/playback/playback_widget.rs
 msgid "Repeat This Song"
 msgstr ""
 
 #. / The volume's tooltip: its level, and the keys that change it.
 #. translators: Tooltip of the volume slider. {} is the volume in percent (the % follows it); Ctrl+↑ and Ctrl+↓ are the keys that change it.
-#: src/app/components/shell/playback/playback_widget.rs:914
+#: src/app/components/shell/playback/playback_widget.rs
 #, rust-format
 msgid "Volume {}% · Ctrl+↑ / Ctrl+↓"
 msgstr ""

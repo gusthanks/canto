@@ -182,6 +182,9 @@ case "$COMMAND" in
         fi
         echo "==> Regenerating pot files..."
         ninja canto-pot -C "$BUILD_PATH"
+        # xgettext stamps the time of each run: without that line, two
+        # branches that regenerate do not collide on it
+        sed -i '/^"POT-Creation-Date: /d' "$REPO_ROOT/po/canto.pot"
         ;;
     update-po)
         if [[ ! -d "$BUILD_PATH" ]]; then
@@ -189,6 +192,7 @@ case "$COMMAND" in
         fi
         echo "==> Updating .po files..."
         ninja canto-update-po -C "$BUILD_PATH"
+        sed -i '/^"POT-Creation-Date: /d' "$REPO_ROOT"/po/*.po
         ;;
     cargo-src)
         if [[ ! -d "$BUILD_PATH" ]]; then

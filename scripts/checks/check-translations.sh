@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Checks that po/POTFILES, po/canto.pot and the .po files are up to date.
+# Checks that po/POTFILES, po/canto.pot and the .po files are up to date, and
+# that they carry no line numbers or creation date.
 
 REPO_ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 cd "$REPO_ROOT"
@@ -69,6 +70,29 @@ while read -r lang; do
     fi
 done < <(grep -vE '^(#|\s*$)' po/LINGUAS | tr ' ' '\n' | grep -v '^$')
 if [[ "$PO_FAILED" -ne 0 ]]; then
+    echo "FAIL"
+    FAILED=1
+else
+    echo "PASS"
+fi
+
+echo ""
+echo "=== No line numbers, no creation date ==="
+# A line number in a "#:" reference, or the POT-Creation-Date stamp, changes on
+# every regeneration: each code change then rewrites every language file, and
+# two branches collide in all of them. po/meson.build (--add-location=file)
+# and scripts/build.sh keep both out.
+NUMBERED=$(grep -lE '^#:.* [^ ]+:[0-9]+( |$)' po/canto.pot po/*.po || true)
+STAMPED=$(grep -l '^"POT-Creation-Date: ' po/canto.pot po/*.po || true)
+if [[ -n "$NUMBERED" ]]; then
+    echo "Line numbers in the \"#:\" references of:"
+    while read -r f; do echo "  $f"; done <<< "$NUMBERED"
+fi
+if [[ -n "$STAMPED" ]]; then
+    echo "A POT-Creation-Date line in the header of:"
+    while read -r f; do echo "  $f"; done <<< "$STAMPED"
+fi
+if [[ -n "$NUMBERED$STAMPED" ]]; then
     echo "FAIL"
     FAILED=1
 else
