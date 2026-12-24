@@ -85,7 +85,7 @@ impl UpdatableState for LoginState {
 
     // The login state has a lot of actions that just translate to events
     fn update_with(&mut self, action: Cow<Self::Action>) -> Vec<Self::Event> {
-        info!("update_with({:?})", action);
+        info!("update_with({})", crate::session_log::short(&action));
         match action.into_owned() {
             LoginAction::OpenLoginUrl(url) => {
                 vec![LoginEvent::LoginStarted(LoginStartedEvent::OpenUrl(url)).into()]

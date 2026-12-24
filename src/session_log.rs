@@ -106,9 +106,55 @@ impl Write for SessionLog {
     }
 }
 
+/// Enough for an action's name and its first fields.
+const SHORT_CHARS: usize = 200;
+
+/// Takes text up to `SHORT_CHARS` bytes, then fails, which stops the formatting.
+struct Short(String);
+
+impl std::fmt::Write for Short {
+    fn write_str(&mut self, s: &str) -> std::fmt::Result {
+        let room = SHORT_CHARS.saturating_sub(self.0.len());
+        if s.len() <= room {
+            self.0.push_str(s);
+            return Ok(());
+        }
+        let mut end = room;
+        while !s.is_char_boundary(end) {
+            end -= 1;
+        }
+        self.0.push_str(&s[..end]);
+        Err(std::fmt::Error)
+    }
+}
+
+/// `value` as `{:?}`, cut short. An action can carry a whole page of tracks:
+/// written out in full on every load, it cost time on the main thread and
+/// megabytes of log. What comes after the cut is never formatted.
+pub fn short(value: &impl std::fmt::Debug) -> String {
+    let mut out = Short(String::new());
+    if std::fmt::write(&mut out, format_args!("{:?}", value)).is_err() {
+        out.0.push('…');
+    }
+    out.0
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn short_cuts_a_long_value_and_keeps_a_short_one() {
+        assert_eq!(short(&("Play", 3)), "(\"Play\", 3)");
+        let page: Vec<String> = (0..500).map(|n| format!("track {}", n)).collect();
+        let cut = short(&("SetAlbumTracks", &page));
+        assert!(cut.starts_with("(\"SetAlbumTracks\", [\"track 0\""));
+        assert!(cut.ends_with('…'));
+        assert!(cut.len() <= SHORT_CHARS + '…'.len_utf8());
+        // Cut inside a character of more than one byte
+        let accents = "é".repeat(SHORT_CHARS);
+        assert!(short(&accents).ends_with('…'));
+    }
 
     fn scratch(name: &str) -> PathBuf {
         let dir =

@@ -517,7 +517,7 @@ impl App {
         // ...and notify every component that we know.
         // They'll be responsible for passing down these events, if they feel like it.
         for event in events.iter() {
-            info!("Event: {event:?}");
+            info!("Event: {}", crate::session_log::short(event));
             for component in self.components.iter_mut() {
                 component.on_event(event);
             }
@@ -545,7 +545,7 @@ impl App {
         let app = &mut self;
         dispatch_loop
             .attach(move |action| {
-                info!("Action: {action:?}");
+                info!("Action: {}", crate::session_log::short(&action));
                 app.handle(action);
             })
             .await;
