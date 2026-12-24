@@ -630,6 +630,8 @@ pub struct Report {
     pub active: bool,
     pub days_left: Option<i64>,
     pub auto_download: AutoDownloadSupport,
+    /// There is no Spotify app to play through instead (never inside a Flatpak).
+    pub no_spotify_app: bool,
 }
 
 /// Reads Soloist's state. Blocks for a moment: call it off the main thread.
@@ -642,6 +644,7 @@ pub fn report() -> Report {
         active: status.active,
         days_left: days_left(),
         auto_download: auto_download_support(),
+        no_spotify_app: !super::official::is_installed(),
     }
 }
 
@@ -652,6 +655,11 @@ pub fn status_text(report: &Report, key_saved: bool) -> String {
             AutoDownloadSupport::Available if key_saved => {
                 gettext("Not installed yet: Canto gets it from Spotify when you press play")
             }
+            // Nothing to play through until there is a key: don't name an
+            // app that is not there
+            AutoDownloadSupport::Available if report.no_spotify_app => gettext(
+                "Not installed. Add a key and Canto gets it from Spotify when you press play.",
+            ),
             AutoDownloadSupport::Available => gettext(
                 "Not installed. Canto plays through the Spotify app hidden in the background.",
             ),
@@ -706,6 +714,24 @@ pub fn status_text(report: &Report, key_saved: bool) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn status_text_does_not_promise_a_spotify_app_that_is_not_there() {
+        let missing = Report::default();
+        assert!(status_text(&missing, false).contains("Spotify app"));
+        let in_a_flatpak = Report {
+            no_spotify_app: true,
+            ..Default::default()
+        };
+        let text = status_text(&in_a_flatpak, false);
+        assert!(!text.contains("Spotify app"), "{}", text);
+        assert!(text.contains("Add a key"), "{}", text);
+        // With a key the line was already right, app or no app
+        assert_eq!(
+            status_text(&in_a_flatpak, true),
+            status_text(&missing, true)
+        );
+    }
 
     #[test]
     fn fetches_a_build_for_both_architectures_canto_ships() {

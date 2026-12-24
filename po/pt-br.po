@@ -2244,6 +2244,13 @@ msgstr ""
 "reprodução nele primeiro."
 
 #: src/connect/soloist.rs
+msgid ""
+"Not installed. Add a key and Canto gets it from Spotify when you press play."
+msgstr ""
+"Não instalado. Adicione uma chave e o Canto baixa do Spotify quando você der "
+"play."
+
+#: src/connect/soloist.rs
 msgid "Not installed yet: Canto gets it from Spotify when you press play"
 msgstr "Ainda não instalado: o Canto baixa do Spotify quando você der play"
 

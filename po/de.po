@@ -2278,6 +2278,11 @@ msgid ""
 msgstr ""
 
 #: src/connect/soloist.rs
+msgid ""
+"Not installed. Add a key and Canto gets it from Spotify when you press play."
+msgstr ""
+
+#: src/connect/soloist.rs
 msgid "Not installed yet: Canto gets it from Spotify when you press play"
 msgstr ""
 
