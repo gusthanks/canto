@@ -53,8 +53,37 @@ fn setup_issue_link(about: &libadwaita::AboutDialog) {
 /// Opens the browser to a pre-filled "new issue" page on the project's
 /// GitHub tracker, with system information and a bug report template.
 pub fn report_issue() {
-    let system_info = gather_system_info();
-    let body = format!(
+    let body = issue_body(&gather_system_info(), &log_file_for_report());
+
+    let url = format!(
+        "https://github.com/gusthanks/canto/issues/new?labels=bug&body={}",
+        percent_encoding::utf8_percent_encode(&body, percent_encoding::NON_ALPHANUMERIC)
+    );
+
+    let _ = open::that(&url);
+}
+
+/// Where this session's log is, as the report says it: the real file (in a
+/// Flatpak it is under `~/.var/app`), with the home folder written as `~` so
+/// the user's name stays out of a public issue.
+fn log_file_for_report() -> String {
+    home_as_tilde(
+        &crate::session_log::log_dir().join("canto.log"),
+        &glib::home_dir(),
+    )
+}
+
+fn home_as_tilde(path: &std::path::Path, home: &std::path::Path) -> String {
+    match path.strip_prefix(home) {
+        Ok(rest) => format!("~/{}", rest.display()),
+        Err(_) => path.display().to_string(),
+    }
+}
+
+/// The text the new issue opens with. Canto logs to a file, not to the
+/// journal (see `session_log`), so the report names that file.
+fn issue_body(system_info: &SystemInfo, log_file: &str) -> String {
+    format!(
         "**Describe the bug**\n\
          A clear and concise description of what the bug is.\n\n\
          **To Reproduce**\n\
@@ -74,10 +103,11 @@ pub fn report_issue() {
          - Display server: {display_server}\n\
          - Device used: \n\n\
          **Logs:**\n\
-         Please paste relevant log output below. You can retrieve logs with:\n\
-         ```sh\n\
-         journalctl --user _COMM=canto --since=\"1 hour ago\" --no-pager\n\
-         ```\n\
+         Canto keeps the log of this session in the file `{log_file}`, and the \
+         session before it in `canto.prev.log` in the same folder. Opening Canto \
+         again starts the file over, so after a crash copy it before you reopen \
+         the app. Please paste the relevant part below. It can name what you \
+         played or searched for: cut what you would rather not post.\n\
          <details><summary>Log output</summary>\n\n\
          ```\n\
          (paste logs here)\n\
@@ -91,14 +121,7 @@ pub fn report_issue() {
         arch = system_info.arch,
         desktop = system_info.desktop,
         display_server = system_info.display_server,
-    );
-
-    let url = format!(
-        "https://github.com/gusthanks/canto/issues/new?labels=bug&body={}",
-        percent_encoding::utf8_percent_encode(&body, percent_encoding::NON_ALPHANUMERIC)
-    );
-
-    let _ = open::that(&url);
+    )
 }
 
 struct SystemInfo {
@@ -143,5 +166,49 @@ fn gather_system_info() -> SystemInfo {
         desktop,
         display_server,
         install_method,
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::path::Path;
+
+    #[test]
+    fn the_report_names_the_log_file_not_the_journal() {
+        let info = SystemInfo {
+            version: "0.0.0".to_string(),
+            distro: "Test Linux".to_string(),
+            arch: "x86_64".to_string(),
+            desktop: "GNOME".to_string(),
+            display_server: "wayland".to_string(),
+            install_method: "Native".to_string(),
+        };
+
+        let body = issue_body(&info, "~/.local/state/canto/canto.log");
+
+        // The app logs to a file (session_log): journalctl shows nothing
+        assert!(body.contains("`~/.local/state/canto/canto.log`"));
+        assert!(body.contains("canto.prev.log"));
+        assert!(!body.contains("journalctl"));
+    }
+
+    #[test]
+    fn the_report_keeps_the_home_folder_out_of_the_log_path() {
+        let home = Path::new("/home/someone");
+
+        assert_eq!(
+            home_as_tilde(
+                Path::new(
+                    "/home/someone/.var/app/io.github.gusthanks.Canto/.local/state/canto/canto.log"
+                ),
+                home
+            ),
+            "~/.var/app/io.github.gusthanks.Canto/.local/state/canto/canto.log"
+        );
+        assert_eq!(
+            home_as_tilde(Path::new("/var/state/canto/canto.log"), home),
+            "/var/state/canto/canto.log"
+        );
     }
 }

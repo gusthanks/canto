@@ -30,10 +30,11 @@ If applicable, add screenshots to help explain your problem.
  - Device used [e.g. desktop, phone]:
 
 **Logs:**
-Please paste relevant log output below. You can retrieve logs with:
-```sh
-journalctl --user _COMM=canto --since="1 hour ago" --no-pager
-```
+Canto keeps its log in a file, not in the system journal:
+- Flatpak: `~/.var/app/io.github.gusthanks.Canto/.local/state/canto/canto.log`
+- built from source or installed from a package: `~/.local/state/canto/canto.log`
+
+The session before it is `canto.prev.log` in the same folder. Opening Canto again starts the file over, so after a crash copy it before you reopen the app. Please paste the relevant part below. It can name what you played or searched for: cut what you would rather not post.
 <details><summary>Log output</summary>
 
 ```
