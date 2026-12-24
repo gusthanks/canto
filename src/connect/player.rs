@@ -935,7 +935,7 @@ impl ConnectPlayer {
                     }
                     soloist::AutoDownloadSupport::UnsupportedArch => {
                         warn!(
-                            "Soloist is missing or expired and automatic download is only available on x86_64"
+                            "Soloist is missing or expired and Canto fetches no build for this architecture"
                         );
                         self.send_actions([AppAction::ShowNotification(gettext(
                             "Spotify Soloist requires manual installation on this architecture; using the Spotify app instead.",

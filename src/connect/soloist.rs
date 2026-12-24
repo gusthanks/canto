@@ -27,8 +27,17 @@ pub const DEVICE_NAME: &str = "Canto";
 /// A Soloist build stops working this long after it was built.
 pub const BUILD_LIFETIME_DAYS: i64 = 90;
 const CTL_TIMEOUT: Duration = Duration::from_secs(3);
-/// Where Spotify publishes the current Soloist build.
-const DOWNLOAD_URL: &str = "https://soloist-builds.spotifycdn.com/soloist_release_x86_64.tar.gz";
+/// Where Spotify publishes the current Soloist build for an architecture
+/// (named as Rust names it), if it publishes one that Canto fetches. Spotify
+/// calls the 64-bit ARM build arm64. The list is on
+/// <https://developer.spotify.com/personal/documentation/soloist/reference/downloads-and-updates>.
+fn download_url_for(arch: &str) -> Option<&'static str> {
+    match arch {
+        "x86_64" => Some("https://soloist-builds.spotifycdn.com/soloist_release_x86_64.tar.gz"),
+        "aarch64" => Some("https://soloist-builds.spotifycdn.com/soloist_release_arm64.tar.gz"),
+        _ => None,
+    }
+}
 /// A new build is fetched once this few days are left.
 pub const UPDATE_WITHIN_DAYS: i64 = 30;
 /// How often the CDN is asked again when it had nothing newer.
@@ -443,7 +452,8 @@ pub fn days_left() -> Option<i64> {
 pub enum AutoDownloadSupport {
     #[default]
     Available,
-    /// Spotify's CDN only publishes Linux x86_64 Soloist builds.
+    /// No build Canto fetches for this architecture (it fetches x86_64 and
+    /// 64-bit ARM). The texts for this case still say x86_64 alone.
     UnsupportedArch,
     /// `CANTO_SOLOIST_CMD` points at a user-managed binary.
     CustomBinary,
@@ -453,7 +463,7 @@ pub enum AutoDownloadSupport {
 pub fn auto_download_support() -> AutoDownloadSupport {
     if custom_cmd().is_some() {
         AutoDownloadSupport::CustomBinary
-    } else if cfg!(target_arch = "x86_64") {
+    } else if download_url_for(std::env::consts::ARCH).is_some() {
         AutoDownloadSupport::Available
     } else {
         AutoDownloadSupport::UnsupportedArch
@@ -471,7 +481,7 @@ pub enum UpdateOutcome {
     NothingNewer,
     /// A newer build is in place; it runs the next time Soloist starts.
     Updated { days_left: i64 },
-    /// Automatic downloads are only published for x86_64 Linux.
+    /// Canto fetches no Soloist build for this architecture.
     UnsupportedArchitecture,
     /// `CANTO_SOLOIST_CMD` is set, so Canto does not replace it.
     ManagedExternally,
@@ -516,16 +526,13 @@ fn run_checked(command: &mut Command, what: &str) -> Result<(), String> {
 /// running Soloist keeps going; the new one is used from its next start.
 /// Blocks for the download: call it off the main thread.
 pub fn update() -> Result<UpdateOutcome, String> {
-    match auto_download_support() {
-        AutoDownloadSupport::Available => {}
-        AutoDownloadSupport::UnsupportedArch => {
-            info!("Automatic Soloist download is only available on x86_64; skipping update");
-            return Ok(UpdateOutcome::UnsupportedArchitecture);
-        }
-        AutoDownloadSupport::CustomBinary => {
-            return Ok(UpdateOutcome::ManagedExternally);
-        }
+    if auto_download_support() == AutoDownloadSupport::CustomBinary {
+        return Ok(UpdateOutcome::ManagedExternally);
     }
+    let Some(url) = download_url_for(std::env::consts::ARCH) else {
+        info!("no Soloist build to fetch for this architecture; skipping update");
+        return Ok(UpdateOutcome::UnsupportedArchitecture);
+    };
     let installed_day = version().as_deref().and_then(parse_build_day);
     let now_secs = (now_ms().ok_or("no clock")? / 1000) as i64;
     let days = installed_day.map(|day| day + BUILD_LIFETIME_DAYS - now_secs / 86_400);
@@ -551,7 +558,7 @@ pub fn update() -> Result<UpdateOutcome, String> {
             .args(["--fail", "--silent", "--show-error", "--location"])
             .args(["--proto", "=https", "--max-time", "600", "--output"])
             .arg(&archive)
-            .arg(DOWNLOAD_URL),
+            .arg(url),
         "downloading Soloist",
     )?;
     run_checked(
@@ -560,9 +567,26 @@ pub fn update() -> Result<UpdateOutcome, String> {
             .arg(&archive)
             .arg("-C")
             .arg(&work)
-            .args(["soloist", "THIRD_PARTY_LICENSES.txt", "CHANGELOG.md"]),
+            .arg("soloist"),
         "unpacking Soloist",
     )?;
+    // The two texts that come with it are kept beside it when the archive
+    // has them; an archive without one is still a Soloist that runs
+    for name in ["THIRD_PARTY_LICENSES.txt", "CHANGELOG.md"] {
+        let extracted = Command::new("tar")
+            .arg("-xzf")
+            .arg(&archive)
+            .arg("-C")
+            .arg(&work)
+            .arg(name)
+            .stdin(Stdio::null())
+            .stdout(Stdio::null())
+            .stderr(Stdio::null())
+            .status();
+        if !extracted.is_ok_and(|status| status.success()) {
+            debug!("the Soloist archive has no {name}");
+        }
+    }
     let candidate = work.join("soloist");
     {
         use std::os::unix::fs::PermissionsExt;
@@ -682,6 +706,19 @@ pub fn status_text(report: &Report, key_saved: bool) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn fetches_a_build_for_both_architectures_canto_ships() {
+        // The Flatpak is built for these two; Spotify names the second arm64
+        assert!(download_url_for("x86_64").is_some_and(|u| u.ends_with("_x86_64.tar.gz")));
+        assert!(download_url_for("aarch64").is_some_and(|u| u.ends_with("_arm64.tar.gz")));
+        for url in ["x86_64", "aarch64"].map(|arch| download_url_for(arch).unwrap()) {
+            assert!(url.starts_with("https://soloist-builds.spotifycdn.com/"));
+        }
+        // Anything else keeps the manual path
+        assert_eq!(download_url_for("riscv64"), None);
+        assert_eq!(download_url_for("arm"), None);
+    }
 
     const NOW: &str = r#"{"type":"playback_state","status":"playing","item":{"uri":"spotify:track:555rmZC4fMJDkVavXReVf7","entity_type":"track","decorations":{"identity":{"name":"NOITE PERFEITA"},"playback":{"duration_ms":169000,"content_ratings":[]}}},"position":{"position_ms":121112,"timestamp_ms":1794928730445,"speed":1},"volume":40,"is_active":true,"options":{"shuffle":true,"repeat":"context","playback_speed":1,"modes":{}}}"#;
 

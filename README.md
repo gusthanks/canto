@@ -181,7 +181,7 @@ Canto works out of the box for browsing your library, LRCLIB synced lyrics, lyri
 
 ### 0. Spotify Soloist (playback)
 
-Some accounts can't play audio inside Canto itself (Spotify's DRM blocks it). For those, Canto plays through **Spotify Soloist**, Spotify's official windowless player for Linux (x86_64 builds are downloaded and updated automatically by Canto; on other architectures such as ARM64, install Soloist manually or point `CANTO_SOLOIST_CMD` at it). Soloist needs a free developer key:
+Some accounts can't play audio inside Canto itself (Spotify's DRM blocks it). For those, Canto plays through **Spotify Soloist**, Spotify's official windowless player for Linux (x86_64 and 64-bit ARM builds are downloaded and updated automatically by Canto; on other architectures, install Soloist manually or point `CANTO_SOLOIST_CMD` at it). Soloist needs a free developer key:
 
 1. Follow Spotify's guide at [developer.spotify.com/documentation/soloist](https://developer.spotify.com/documentation/soloist) to create the key (Premium account).
 2. Paste it into **Preferences -> Audio -> Spotify Soloist -> Soloist API Key** and press **Apply**. **Play Through Soloist** is already on by default.
