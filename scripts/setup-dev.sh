@@ -22,7 +22,7 @@ confirm_install() {
 }
 
 detect_pkg_manager() {
-    for cmd in dnf yum apt-get pacman zypper; do
+    for cmd in dnf yum apt-get pacman; do
         if command -v "$cmd" &>/dev/null; then
             echo "$cmd"
             return
@@ -40,7 +40,7 @@ echo ""
 PKG_MANAGER=$(detect_pkg_manager)
 
 if [[ -z "$PKG_MANAGER" ]]; then
-    echo "Error: No supported package manager found (dnf, yum, apt-get, pacman, zypper)."
+    echo "Error: No supported package manager found (dnf, yum, apt-get, pacman)."
     exit 1
 fi
 
@@ -62,8 +62,6 @@ case "$PKG_MANAGER" in
             openssl-devel
             alsa-lib-devel
             pulseaudio-libs-devel
-            gstreamer1-devel
-            gstreamer1-plugins-base-devel
             gettext-devel
             libcurl-devel
             blueprint-compiler
@@ -82,8 +80,6 @@ case "$PKG_MANAGER" in
             libssl-dev
             libasound2-dev
             libpulse-dev
-            libgstreamer1.0-dev
-            libgstreamer-plugins-base1.0-dev
             gettext
             libcurl4-openssl-dev
             blueprint-compiler
@@ -104,8 +100,6 @@ case "$PKG_MANAGER" in
             openssl
             alsa-lib
             libpulse
-            gstreamer
-            gst-plugins-base
             gettext
             curl
             blueprint-compiler
