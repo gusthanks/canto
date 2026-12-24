@@ -30,7 +30,9 @@ impl SpotifyPlayerSettings {
             _ => None,
         }?;
         let gapless = settings.boolean("gapless-playback");
-        let crossfade_seconds = settings.uint(canto_config::settings::CROSSFADE_SECONDS);
+        let crossfade_seconds = canto_config::settings::effective_crossfade_seconds(
+            settings.uint(canto_config::settings::CROSSFADE_SECONDS),
+        );
 
         let ap_port_val = settings.uint("ap-port");
         // Access points usually use port 80, 443 or 4070. Since gsettings

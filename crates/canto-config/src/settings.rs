@@ -249,11 +249,26 @@ pub const SMART_QUEUE_CONTINUATION: &str = "smart-queue-continuation";
 pub const VISUAL_BRIDGE_ENABLED: &str = "visual-bridge-enabled";
 pub const SPOTIFY_CLIENT_ID: &str = "spotify-client-id";
 pub const CROSSFADE_SECONDS: &str = "crossfade-seconds";
+/// Whether the crossfade is offered. Off until it is rebuilt. While off, the
+/// row is hidden in Preferences and a stored `crossfade-seconds` plays as 0.
+/// The key, the row, the player command and `MixProcessor` all stay, so
+/// turning this back on brings the feature back as it was.
+pub const CROSSFADE_AVAILABLE: bool = false;
 pub const MUSIC_SOURCE: &str = "music-source";
 pub const LOCAL_MUSIC_FOLDERS: &str = "local-music-folders";
 pub const SUBSONIC_URL: &str = "subsonic-url";
 pub const SUBSONIC_USERNAME: &str = "subsonic-username";
 pub const SUBSONIC_PASSWORD: &str = "subsonic-password";
+
+/// The crossfade duration to play with, given the stored one: a duration saved
+/// before the row was hidden must not keep playing with no way to turn it off.
+pub fn effective_crossfade_seconds(stored: u32) -> u32 {
+    if CROSSFADE_AVAILABLE {
+        stored
+    } else {
+        0
+    }
+}
 
 pub fn music_source() -> String {
     gio::Settings::new(SETTINGS)
@@ -725,5 +740,17 @@ mod pinned_playlists_tests {
         let without_title: PinnedObject =
             serde_json::from_str(r#"{"id":"alb1","kind":"album"}"#).unwrap();
         assert_eq!(without_title.title, None);
+    }
+}
+
+#[cfg(test)]
+mod crossfade_tests {
+    use super::*;
+
+    #[test]
+    fn stored_crossfade_plays_only_while_offered() {
+        let expected = if CROSSFADE_AVAILABLE { 5 } else { 0 };
+        assert_eq!(effective_crossfade_seconds(5), expected);
+        assert_eq!(effective_crossfade_seconds(0), 0);
     }
 }

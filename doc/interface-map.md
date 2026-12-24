@@ -400,7 +400,8 @@ Files: `src/app/components/shell/utility_panel/` (tabs and frame) and
   `local-music-folders`, `subsonic-url`, `subsonic-username`, and
   `subsonic-password`, Playback, Caching, Experimental Features), `audio_page`
   (`win.preferences-audio`, holding `soloist_group`, `crossfade_seconds` for
-  `crossfade-seconds` via `MixController`, plus the librespot/audio engine
+  `crossfade-seconds` via `MixController` (hidden, and played as 0, while
+  `CROSSFADE_AVAILABLE` in `canto-config` is false), plus the librespot/audio engine
   normalisation, equalizer, pan, pitch and network controls; Spotify-only sections
   hide on Local/Subsonic), and `integrations_page`
   (`win.preferences-integrations`).

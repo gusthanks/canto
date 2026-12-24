@@ -185,6 +185,15 @@ fn assert_preferences_pages_and_search() {
     gsettings_cf.reset(canto_config::settings::CROSSFADE_SECONDS);
     let crossfade_row = dialog.crossfade_seconds_row();
     check(
+        "Crossfade row shows only while the crossfade is offered",
+        crossfade_row.is_visible() == canto_config::settings::CROSSFADE_AVAILABLE,
+        format!(
+            "visible={}, offered={}",
+            crossfade_row.is_visible(),
+            canto_config::settings::CROSSFADE_AVAILABLE
+        ),
+    );
+    check(
         "Crossfade duration SpinRow starts at 0 seconds and writes live updates",
         crossfade_row.value() as u32 == 0,
         format!("value={}", crossfade_row.value()),

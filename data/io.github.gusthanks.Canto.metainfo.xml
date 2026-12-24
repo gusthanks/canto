@@ -46,7 +46,7 @@
       <li>Queue support on local and Spotify Connect devices, drag reordering, saving the queue as a playlist, and instant Recently Played history</li>
       <li>Command palette (Ctrl+K) with instant local library search, themes, devices, sleep timer, and track radio</li>
       <li>Scrobbling to Last.fm and ListenBrainz plus an optional JSON visual bridge for external bars and desktop widgets</li>
-      <li>Gapless playback with smooth equal-power crossfade (up to 12 s), a 10-band equalizer, stereo pan, mono, and pitch shift</li>
+      <li>Gapless playback, a 10-band equalizer, stereo pan, mono, and pitch shift</li>
       <li>Media keys (MPRIS), keyboard shortcuts, a compact mini player with seek bar and synced lyric strip, and touch gestures</li>
     </ul>
     <p>Canto is a fork of Riff by Diego Augusto and contributors, itself descended from Spot by Alexandre Trendel.</p>

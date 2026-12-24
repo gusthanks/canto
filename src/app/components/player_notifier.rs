@@ -130,7 +130,9 @@ impl PlayerNotifier {
         settings.connect_changed(
             Some(canto_config::settings::CROSSFADE_SECONDS),
             move |settings, _| {
-                let seconds = settings.uint(canto_config::settings::CROSSFADE_SECONDS);
+                let seconds = canto_config::settings::effective_crossfade_seconds(
+                    settings.uint(canto_config::settings::CROSSFADE_SECONDS),
+                );
                 let _ = s.unbounded_send(Command::SetCrossfade { seconds });
             },
         );

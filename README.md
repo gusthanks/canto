@@ -62,7 +62,7 @@ Building from source and the Arch Linux (AUR) packages: see [Building from sourc
 
 **Music Sources**
 - Switch live in **Preferences -> Integrations -> Music Source** (or directly from the welcome screen) between **Spotify**, **Local Files** (FLAC, MP3, OGG and WAV; embedded covers and tags are read from FLAC, MP3 and OGG) and **Navidrome / Subsonic** servers (any OpenSubsonic server).
-- Local audio goes through the same DSP pipeline as Spotify (`symphonia` for FLAC, MP3 and OGG, a built-in reader for WAV -> 10-band EQ, pan, mono, pitch shift, crossfade, and level meter).
+- Local audio goes through the same DSP pipeline as Spotify (`symphonia` for FLAC, MP3 and OGG, a built-in reader for WAV -> 10-band EQ, pan, mono, pitch shift, and level meter).
 
 **Lyrics**
 - Synced lyrics from LRCLIB in the side panel or full screen with a sharp cover over a solid color picked from it. The active line lights up word by word (with real word timing when LRCLIB has it, an estimate otherwise).
@@ -119,7 +119,7 @@ Building from source and the Arch Linux (AUR) packages: see [Building from sourc
 </p>
 
 **Sound** (when Canto plays audio itself)
-- Gapless playback, equal-power **Crossfade** (0 to 12 seconds), a 10-band equalizer with presets, stereo balance, mono and pitch shift.
+- Gapless playback, a 10-band equalizer with presets, stereo balance, mono and pitch shift.
 
 **For tinkerers**
 - Optional visual bridge: a lock-free level meter and an atomic `$XDG_RUNTIME_DIR/canto/state.json` with active track, synced lyric, theme colors, and audio energy for Waybar, Quickshell, Eww, and external visualizers (zero cost when off; see [doc/VisualBridge.md](doc/VisualBridge.md)).

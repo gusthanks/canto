@@ -132,8 +132,8 @@ flowchart LR
 
 The chain (built in `src/player/player.rs`) currently contains a 10-band
 parametric equalizer, a mono downmix, stereo pan, fine pitch shifting, the
-mix stage (the crossfade between tracks), a limiter that keeps EQ boosts from
-clipping, and a level meter for visualizers. New DSP features are added by
+mix stage (the crossfade between tracks, switched off for now), a limiter that
+keeps EQ boosts from clipping, and a level meter for visualizers. New DSP features are added by
 implementing `Processor` and inserting a stage into the chain.
 
 **Live updates without interrupting playback.** Each processor is paired with a

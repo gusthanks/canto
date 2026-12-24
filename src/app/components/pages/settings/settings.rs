@@ -639,6 +639,8 @@ impl SettingsDialog {
             .crossfade_seconds
             .downcast_ref::<libadwaita::SpinRow>()
             .unwrap();
+        // Hidden until the crossfade is rebuilt; everything below stays wired.
+        crossfade_seconds.set_visible(canto_config::settings::CROSSFADE_AVAILABLE);
         let crossfade_adjustment = crossfade_seconds.adjustment();
         crossfade_adjustment
             .set_value(settings.uint(canto_config::settings::CROSSFADE_SECONDS) as f64);
