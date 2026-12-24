@@ -141,6 +141,12 @@ machine's load, so a sleep that passes today fails on a busy machine.
 - After `present()` or a change that needs a new frame, wait for frames
   (`wait_frames`), not for a value to hold still: a value can hold still for
   100 ms simply because no frame came.
+- At rest the app draws nothing, so no frame comes unless something asks
+  for one, and Broadway draws one a second. Work that ends a frame after an
+  animation (the refit when the side panel has slid out) can sit behind
+  readings that hold still for more than a second: wait until the animation's
+  last state shows, then `wait_frames`, as `assert_library_rails_beside_panel`
+  does.
 - When the thing under test moves (a resize, a panel opening), wait for the
   reading to settle and for the expected class or state to show, then measure.
 - `no_animations()` turns animations off, so a check reads each change's end
@@ -195,6 +201,7 @@ as pushed and once merged into its target.
 | App tests, GNOME 50 and GNOME 51 | `scripts/dev/check.sh`, the gresource, `scripts/dev/gtk-tests.sh` with renders, `scripts/dev/tests.sh` | 11 min each |
 | Crate tests | `cargo test` for every crate but the app, with an empty keyring | 4 min |
 | Flatpak | the release manifest, x86_64 (also aarch64 on a pull request to `main`), the sizes, and `scripts/checks/check-flatpak-sandbox.sh` | 8 min |
+| App opens, numbers at rest | `scripts/perf/open-idle.sh` on a release build: the app itself with local music, a minute at rest, seven screenshots | 11 min |
 
 - GNOME 50 (Fedora 44: GTK 4.22, libadwaita 1.9) is the oldest Canto supports
   and what the Flatpak runtime ships. GNOME 51 (Fedora 45) is what a rolling
@@ -207,6 +214,19 @@ as pushed and once merged into its target.
 - Artifacts of a run: the GTK renders (the PNGs) and the test logs of each
   GNOME version, the Flatpak bundle, and the sizes (bundle, binary, resources
   and installed bytes, also in the run's summary).
+- "App opens" is the only job that runs the app itself. The source is a
+  generated folder of local music, the one mode whose window opens with no
+  login. Its numbers (an artifact, and in the run's summary) are the seconds
+  to the window; at rest the processor share, the wakeups a second, memory
+  and threads; and the bytes of the session log and written to disk after a
+  walk through the screens. The main thread's wakeups stand for the frames:
+  about 180 a second was a frame clock that never stopped, and near 0 is one
+  that does. On 24/12 a run measured 0.0 of them, 0.01 % of a processor and
+  about 155 MB. Compare a branch with the last run on `main` before merging
+  anything done for lightness. The screen is virtual and drawn by cairo, so
+  the numbers compare runs and are not what a notebook shows. The seven
+  screenshots are an artifact, and one sheet of them is in the job log in
+  base64.
 - After a failure the job prints the scripts' full logs, so the cause can be
   read from the job log alone: `gh api repos/OWNER/REPO/actions/jobs/ID/logs`.
 - The Flatpak build has one definition, `.github/workflows/canto-flatpak.yml`,
