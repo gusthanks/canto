@@ -1300,6 +1300,21 @@ fn session_cache_usable() -> bool {
     )
 }
 
+/// Whether this start will try to restore a session. The same answer as
+/// `session_cache_usable` for a file that reads, without opening the cache
+/// (which walks the whole audio folder): the window asks on the main thread.
+pub fn has_saved_session() -> bool {
+    let saved = librespot_cache_root()
+        .join("credentials")
+        .join("credentials.json");
+    std::fs::metadata(saved).is_ok_and(|file| file.len() > 0)
+        && minted_the_session_way(
+            std::fs::read_to_string(session_minted_by_path())
+                .ok()
+                .as_deref(),
+        )
+}
+
 fn minted_the_session_way(noted: Option<&str>) -> bool {
     noted.is_some_and(|noted| noted.trim() == SESSION_CLIENT_ID)
 }
