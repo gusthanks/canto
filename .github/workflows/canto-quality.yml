@@ -2,7 +2,7 @@ name: canto-quality
 
 on:
   push:
-    branches: [main, development, "canto/**"]
+    branches: [main, development, "canto/**", "claude/**"]
   pull_request:
     branches: [main, development]
 
