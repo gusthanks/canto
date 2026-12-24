@@ -830,7 +830,6 @@ impl WindowLayout {
                 return glib::ControlFlow::Continue;
             }
             layout.utility_sliding_out.set(false);
-            layout.fit();
             glib::ControlFlow::Break
         });
     }

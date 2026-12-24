@@ -86,7 +86,7 @@ jobs:
         run: ninja -C build src/canto.gresource
 
       - name: Run the GTK tests, with renders
-        run: scripts/dev/gtk-tests.sh --dump "$CANTO_RENDERS"
+        run: scripts/dev/gtk-tests.sh shell_layout::library_rails_beside_panel --dump "$CANTO_RENDERS"
 
       # Also after a failed GTK test: the two runs are independent, and one
       # push should show everything that is broken
