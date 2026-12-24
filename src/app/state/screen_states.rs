@@ -409,7 +409,9 @@ impl UpdatableState for HomeState {
             self.record_liked_statuses(liked_statuses(delivered_tracks(action.as_ref())));
         let mut events = match action.as_ref() {
             BrowserAction::SetLibraryContent(content) => {
-                if !self.albums.eq(content, |a, b| a.id() == b.rri.id) {
+                // An empty library still answers: with no event the page
+                // would wait on its placeholders for good.
+                if content.is_empty() || !self.albums.eq(content, |a, b| a.id() == b.rri.id) {
                     self.albums.replace_all(content.iter().map(|a| a.into()));
                     self.next_albums_page.reset_count(self.albums.len());
                     vec![BrowserEvent::LibraryUpdated]
@@ -449,7 +451,8 @@ impl UpdatableState for HomeState {
                 }
             }
             BrowserAction::SetPlaylistsContent(content) => {
-                if !self.playlists.eq(content, |a, b| a.id() == b.rri.id) {
+                // As for the albums: no playlists is an answer too.
+                if content.is_empty() || !self.playlists.eq(content, |a, b| a.id() == b.rri.id) {
                     self.playlists.replace_all(content.iter().map(|a| a.into()));
                     self.next_playlists_page.reset_count(self.playlists.len());
                     vec![BrowserEvent::SavedPlaylistsUpdated]
@@ -1250,6 +1253,22 @@ mod tests {
         assert!(home.liked_status.contains_key("not-liked"));
         assert!(!home.liked_status.contains_key("unchecked"));
         assert!(matches!(events[..], [BrowserEvent::SavedTracksUpdated]));
+    }
+
+    #[test]
+    fn test_an_empty_library_still_answers() {
+        let mut home = HomeState::default();
+
+        let albums = home.update_with(Cow::Owned(BrowserAction::SetLibraryContent(vec![])));
+        let playlists = home.update_with(Cow::Owned(BrowserAction::SetPlaylistsContent(vec![])));
+
+        // Without these the pages keep their placeholders instead of
+        // showing that the library is empty
+        assert!(matches!(albums[..], [BrowserEvent::LibraryUpdated]));
+        assert!(matches!(
+            playlists[..],
+            [BrowserEvent::SavedPlaylistsUpdated]
+        ));
     }
 
     #[test]
