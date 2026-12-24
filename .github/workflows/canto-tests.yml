@@ -47,8 +47,9 @@ jobs:
     env:
       LANG: C.UTF-8
     steps:
-      # git first, so the checkout is a real clone. The fonts are the ones GNOME
-      # uses, so the renders look like the app.
+      # git first, so the checkout is a real clone. Text renders with the
+      # image's default sans, Noto Sans; the Adwaita fonts are there for
+      # whatever asks for them by name.
       - name: Install the build and test dependencies
         run: |
           dnf install -y \
