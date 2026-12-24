@@ -60,8 +60,13 @@ short_hash() {
     printf '%s' "$1" | sha256sum | cut -c1-16
 }
 
+# An action of the application, with its parameter as GVariant text if it takes one.
+# Over D-Bus: gapplication refuses the names with an underscore.
 app_action() {
-    gapplication action "$APP_ID" "$@"
+    local parameter="[]"
+    [[ $# -gt 1 ]] && parameter="[<$2>]"
+    gdbus call --session --dest "$APP_ID" --object-path "/io/github/gusthanks/Canto" \
+        --method org.gtk.Actions.Activate "$1" "$parameter" '{}' > /dev/null
 }
 
 # A window action, over D-Bus. A page the app no longer has is a note, not a failure.
@@ -109,7 +114,8 @@ inside() {
     wake_before=$(main_thread_wakeups "$pid")
     idle_from=$(date +%s.%N)
     python3 -I "$HERE/measure-resources.py" --compare none -d "$IDLE_SECONDS" \
-        -o "$out/idle.md" --json "$out/idle.json"
+        -o "$out/idle.md" --json "$out/idle.json" 2> /dev/null
+    [[ -s "$out/idle.json" ]] || fail "measure-resources.py gave no numbers"
     idle_to=$(date +%s.%N)
     wake_after=$(main_thread_wakeups "$pid")
     shoot 01-albums 0
@@ -129,7 +135,11 @@ inside() {
     window_action show-queue
     app_action nav_albums
     app_action search
-    shoot 06-search
+    # No window manager here: the keys go to the window that has the X focus
+    xdotool windowfocus "$window" || echo "note: could not focus the window"
+    sleep 1
+    xdotool type --delay 80 "sample album" || echo "note: could not type the search"
+    shoot 06-search 5
     window_action preferences
     shoot 07-preferences
 
