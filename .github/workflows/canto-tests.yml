@@ -44,8 +44,8 @@ jobs:
             git-core meson ninja-build cargo rust gcc pkgconf-pkg-config \
             gtk4-devel libadwaita-devel glib2-devel openssl-devel \
             alsa-lib-devel pulseaudio-libs-devel gettext-devel \
-            blueprint-compiler libxml2 python3 dbus-daemon util-linux \
-            adwaita-sans-fonts adwaita-mono-fonts
+            blueprint-compiler desktop-file-utils libxml2 python3 dbus-daemon \
+            util-linux adwaita-sans-fonts adwaita-mono-fonts
 
       - uses: actions/checkout@v7
 
@@ -120,18 +120,27 @@ jobs:
           dnf install -y \
             git-core cargo rust gcc pkgconf-pkg-config \
             gtk4-devel glib2-devel openssl-devel \
-            alsa-lib-devel pulseaudio-libs-devel gettext-devel dbus-daemon
+            alsa-lib-devel pulseaudio-libs-devel gettext-devel \
+            dbus-daemon gnome-keyring
 
       - uses: actions/checkout@v7
 
       # Every crate but the app (the job above) and the generated Web API
-      # crate, which has no tests. A private D-Bus session, because the
-      # canto-auth tests reach for a keyring.
+      # crate, which has no tests. The canto-auth tests talk to the Secret
+      # Service: they get a private D-Bus session with an empty, unlocked
+      # keyring that lives in a temporary HOME.
       - name: Run the crates' tests
         run: |
           set -o pipefail
-          dbus-run-session -- cargo test --workspace --exclude canto --exclude spotify-api --color never 2>&1 \
-            | tee "$RUNNER_TEMP/crate-tests.log"
+          export CARGO_HOME="${CARGO_HOME:-$HOME/.cargo}"
+          HOME="$(mktemp -d)"
+          export HOME
+          dbus-run-session -- bash -c '
+            set -e
+            printf ci | gnome-keyring-daemon --unlock --components=secrets > /dev/null
+            gdbus wait --session --timeout 30 org.freedesktop.secrets
+            cargo test --workspace --exclude canto --exclude spotify-api --color never
+          ' 2>&1 | tee "$RUNNER_TEMP/crate-tests.log"
 
       - name: Summarize
         if: always()
