@@ -183,16 +183,7 @@ stops the emission, or the run opens a real browser. See the card test in
 reaches only `app.*`, and refuses names with an underscore; call
 `org.gtk.Actions.Activate` over D-Bus with `gdbus` instead.
 
-## 3. Rust (the app crate is edition 2018)
-
-**`array.into_iter()` yields references.** You get "mismatched types" far from
-the call. Use `.iter().copied()`. `src/main.rs` denies `array_into_iter`.
-
-**`"{x}"` in `assert!` or `panic!` prints literally.** Write `"{}", x`. Denied
-by `non_fmt_panics` in `src/main.rs`.
-
-**`TryFrom` is not in the prelude.** `u32::try_from(x)` does not compile in the
-app crate. Check the sign and cast, or import `std::convert::TryFrom`.
+## 3. Rust (every crate is edition 2021)
 
 **A `use` added under `#[cfg(...)]` inherits it.** Inserting a `use` at the top
 of a file right below an attribute makes the attribute apply to the new line:

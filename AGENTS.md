@@ -12,7 +12,7 @@ listeners update widgets from the events (see `doc/Design.md`).
 
 | Path | What lives there |
 | --- | --- |
-| `src/` | The app crate `canto` (edition 2018): UI, playback, D-Bus |
+| `src/` | The app crate `canto`: UI, playback, D-Bus |
 | `src/app/state/` | `AppState`, actions and events |
 | `src/app/components/` | Widgets and their listeners; each `.blp` and `.css` sits next to its `.rs` |
 | `src/app/components/gtk_tests/` | GTK tests, one file per area |
@@ -72,9 +72,7 @@ in the meson dir `build/`). Run everything from the repo root.
 ## 3. Hard rules
 
 Code:
-- The app crate is edition 2018. A lone `"{x}"` in `assert!` or `panic!` prints
-  literally and `array.into_iter()` yields references; `src/main.rs` makes both
-  compile errors. Keep the test build at 0 warnings.
+- Every crate is edition 2021. Keep the test build at 0 warnings.
 - A custom widget wrapper needs
   `@implements gtk::Accessible, gtk::Buildable, gtk::ConstraintTarget`.
 - A new widget made from a template is listed in `composite_templates_build`
@@ -159,7 +157,7 @@ Proof:
 - `CONTRIBUTING.md`: ways to contribute, issues, AI-assisted changes.
 - `doc/Testing.md`: the GTK tests, the headless recipe, renders, measuring,
   waiting, the red proof and what tests cannot see. Read it before writing a check.
-- `doc/Pitfalls.md`: GTK, libadwaita, Rust 2018, translation, icon and Web API
+- `doc/Pitfalls.md`: GTK, libadwaita, Rust, translation, icon and Web API
   traps, each with symptom, cause, fix and file. Read it before touching an area.
 - `doc/Principles.md`: who Canto is for and the design rules that follow.
 - `doc/interface-map.md`: where each part of the window lives, by file and

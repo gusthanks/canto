@@ -924,6 +924,9 @@ fn open_dialog(
         let clock_tick = sync_clock.downgrade();
         let play_tick = play_btn.as_ref().map(|b| b.downgrade());
         glib::timeout_add_local(Duration::from_millis(60), move || {
+            // Hold all of `pb` in the closure, as the 2018 edition did, so its
+            // callbacks are still dropped together.
+            let _ = &pb;
             let Some(_) = dialog_tick.upgrade() else {
                 return glib::ControlFlow::Break;
             };
