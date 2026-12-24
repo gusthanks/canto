@@ -459,10 +459,9 @@ Files: `src/app/components/shell/utility_panel/` (tabs and frame) and
   trough over the content. A global rule in `src/app.css`
   (`scrollbar.overlay-indicator`) keeps it thin and transparent; widgets at
   the row's edge keep a margin from it. Test: `assert_scrollbar_stays_put`.
-- The playing bars are drawn icons (`playback-0-symbolic` to
-  `playback-16-symbolic`, plus `playback-paused-symbolic`) behind
-  `.playback-indicator`; they move with the sound only when it plays through
-  this computer.
+- The playing bars are drawn live (`level_bars.rs`) inside
+  `.playback-indicator`: they follow the sound, or move on their own when the
+  music plays on another device.
 - Spotify links: a copied `open.spotify.com` link is offered when the window
   gains focus (`ClipboardImport`, `src/app/components/shell/clipboard_import/mod.rs`).
   Links from outside (the desktop's `spotify:` handler in `src/main.rs`,

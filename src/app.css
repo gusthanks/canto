@@ -26,10 +26,6 @@
   background-repeat: no-repeat;
 }
 
-.playlist__title-entry--ro {
-  background: none;
-}
-
 .navigation-sidebar > row.navigation-section,
 .navigation-sidebar > row.navigation-section:hover,
 .navigation-sidebar > row.navigation-section:active {
@@ -147,49 +143,6 @@ stack.transitioning scrollbar {
 
 .utility-panel__tabs > button {
   min-width: 44px;
-}
-
-.now-playing__idle,
-.now-playing--idle .now-playing__playing {
-  opacity: 0;
-  -gtk-icon-transform: scale(0.6);
-  transition: opacity 500ms ease-in-out, -gtk-icon-transform 500ms ease-in-out;
-}
-
-.now-playing__playing,
-.now-playing--idle .now-playing__idle {
-  transition: opacity 500ms ease-in-out 200ms, -gtk-icon-transform 500ms ease-in-out 200ms;
-}
-
-.now-playing--idle .now-playing__idle {
-  opacity: 1;
-  -gtk-icon-transform: none;
-}
-
-.now-playing--idle .now-playing__playing {
-  animation: none;
-  background-image: -gtk-icontheme("playback-paused-symbolic");
-}
-
-@keyframes playing {
-  0% { background-image: -gtk-icontheme("playback-0-symbolic"); }
-  5.88% { background-image: -gtk-icontheme("playback-1-symbolic"); }
-  11.76% { background-image: -gtk-icontheme("playback-2-symbolic"); }
-  17.65% { background-image: -gtk-icontheme("playback-3-symbolic"); }
-  23.53% { background-image: -gtk-icontheme("playback-4-symbolic"); }
-  29.41% { background-image: -gtk-icontheme("playback-5-symbolic"); }
-  35.29% { background-image: -gtk-icontheme("playback-6-symbolic"); }
-  41.18% { background-image: -gtk-icontheme("playback-7-symbolic"); }
-  47.06% { background-image: -gtk-icontheme("playback-8-symbolic"); }
-  52.94% { background-image: -gtk-icontheme("playback-9-symbolic"); }
-  58.82% { background-image: -gtk-icontheme("playback-10-symbolic"); }
-  64.71% { background-image: -gtk-icontheme("playback-11-symbolic"); }
-  70.59% { background-image: -gtk-icontheme("playback-12-symbolic"); }
-  76.47% { background-image: -gtk-icontheme("playback-13-symbolic"); }
-  82.35% { background-image: -gtk-icontheme("playback-14-symbolic"); }
-  88.24% { background-image: -gtk-icontheme("playback-15-symbolic"); }
-  94.12% { background-image: -gtk-icontheme("playback-16-symbolic"); }
-  100% { background-image: -gtk-icontheme("playback-0-symbolic"); }
 }
 
 bottom-sheet.bottom-sheet--padded > sheet {
@@ -386,15 +339,6 @@ button.lyrics-sync-plain:hover {
   font-size: 0.82rem;
   font-weight: 600;
   min-width: 68px;
-}
-
-.adaptive-cover-surface {
-  background-image: radial-gradient(
-    ellipse at top,
-    alpha(@canto_cover_accent, 0.18),
-    transparent 70%
-  );
-  transition: background-image 400ms ease;
 }
 
 .sleep-timer-countdown {
