@@ -4,8 +4,7 @@
   "runtime-version": "50",
   "sdk": "org.gnome.Sdk",
   "sdk-extensions": [
-    "org.freedesktop.Sdk.Extension.rust-stable",
-    "org.freedesktop.Sdk.Extension.openjdk25"
+    "org.freedesktop.Sdk.Extension.rust-stable"
   ],
   "command": "canto",
   "finish-args": [
@@ -17,14 +16,22 @@
     "--device=dri",
     "--own-name=org.mpris.MediaPlayer2.canto",
     "--own-name=org.mpris.MediaPlayer2.io.github.gusthanks.Canto",
-    "--talk-name=org.freedesktop.secrets"
+    "--talk-name=org.freedesktop.secrets",
+    "--filesystem=xdg-run/canto:create",
+    "--filesystem=~/.local/state/omarchy/current:ro",
+    "--filesystem=xdg-cache/matugen:ro",
+    "--filesystem=xdg-config/matugen:ro",
+    "--filesystem=xdg-cache/wal:ro",
+    "--filesystem=xdg-cache/wallust:ro",
+    "--filesystem=xdg-config/wallust:ro"
   ],
   "separate-locales": false,
   "build-options": {
-    "append-path": "/usr/lib/sdk/rust-stable/bin:/usr/lib/sdk/openjdk25/bin",
+    "append-path": "/usr/lib/sdk/rust-stable/bin",
     "env": {
       "CARGO_HOME": "/run/build/canto/cargo",
-      "OPENAPI_GENERATOR_JAR": "/run/build/canto/openapi-generator-cli-7.12.0.jar",
+      "CARGO_PROFILE_RELEASE_CODEGEN_UNITS": "1",
+      "CARGO_PROFILE_RELEASE_LTO": "fat",
       "RUST_BACKTRACE": "full",
       "RUST_LOG": "canto=debug"
     }
@@ -41,11 +48,6 @@
         {
           "type": "dir",
           "path": ".."
-        },
-        {
-          "type": "file",
-          "url": "https://repo1.maven.org/maven2/org/openapitools/openapi-generator-cli/7.12.0/openapi-generator-cli-7.12.0.jar",
-          "sha256": "33e7dfa7a1f04d58405ee12ae19e2c6fc2a91497cf2e56fa68f1875a95cbf220"
         },
         "cargo-sources.json"
       ]
