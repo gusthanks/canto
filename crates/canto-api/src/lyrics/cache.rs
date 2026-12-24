@@ -63,10 +63,6 @@ impl LyricsCache {
         Self { root }
     }
 
-    pub fn root_dir(&self) -> &PathBuf {
-        &self.root
-    }
-
     /// Normalize Spotify track URIs or IDs to a canonical key.
     pub fn normalize_key(key: &str) -> &str {
         key.trim()

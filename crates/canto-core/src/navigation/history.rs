@@ -18,20 +18,8 @@ impl<E> History<E> {
         &self.entries[self.cursor]
     }
 
-    pub fn current_mut(&mut self) -> &mut E {
-        &mut self.entries[self.cursor]
-    }
-
     pub fn cursor(&self) -> usize {
         self.cursor
-    }
-
-    pub fn len(&self) -> usize {
-        self.entries.len()
-    }
-
-    pub fn is_empty(&self) -> bool {
-        false
     }
 
     pub fn entries(&self) -> &[E] {

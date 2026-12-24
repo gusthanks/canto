@@ -92,35 +92,10 @@ impl RetryQueue {
         self.save();
     }
 
-    pub fn pop_front(&mut self) -> Option<PendingScrobble> {
-        let item = self.items.pop_front();
-        if item.is_some() {
-            self.save();
-        }
-        item
-    }
-
-    pub fn push_front_retry(&mut self, mut item: PendingScrobble) {
-        item.attempts = item.attempts.saturating_add(1);
-        if self.items.len() >= MAX_QUEUE_ITEMS {
-            // Keep oldest bounded; drop tail only if already full.
-            self.items.pop_back();
-        }
-        self.items.push_front(item);
-        self.save();
-    }
-
     pub fn take_all(&mut self) -> Vec<PendingScrobble> {
         let drained: Vec<_> = self.items.drain(..).collect();
         self.save();
         drained
-    }
-
-    pub fn replace_all(&mut self, items: Vec<PendingScrobble>) {
-        self.items.clear();
-        let skip = items.len().saturating_sub(MAX_QUEUE_ITEMS);
-        self.items.extend(items.into_iter().skip(skip));
-        self.save();
     }
 
     /// Re-insert unflushed items ahead of any items concurrently enqueued during

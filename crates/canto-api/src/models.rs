@@ -33,14 +33,6 @@ impl ResourceId {
             uri: None,
         }
     }
-
-    pub fn with_uri(provider: Provider, id: impl Into<String>, uri: impl Into<String>) -> Self {
-        Self {
-            provider,
-            id: id.into(),
-            uri: Some(uri.into()),
-        }
-    }
 }
 
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
@@ -268,12 +260,6 @@ pub struct PlaylistItem {
     pub added_at: Option<String>,
     pub added_by: Option<UserRef>,
     pub position: Option<usize>,
-}
-
-#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
-pub struct SavedItem<T> {
-    pub item: T,
-    pub added_at: Option<String>,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]

@@ -98,11 +98,6 @@ impl LocalProvider {
         self.folders.read().unwrap().clone()
     }
 
-    pub fn set_folders(&self, folders: Vec<PathBuf>) {
-        *self.folders.write().unwrap() = folders;
-        self.rebuild_index();
-    }
-
     pub fn rebuild_index(&self) {
         let folders = self.folders.read().unwrap().clone();
         let next_index = scan_folders(&folders, &self.covers_dir);
