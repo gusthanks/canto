@@ -27,12 +27,23 @@ defaults:
 
 jobs:
   app:
-    name: "App tests"
+    name: "App tests, GNOME ${{ matrix.gnome }}"
     runs-on: ubuntu-latest
     timeout-minutes: 60
-    # Fedora 44 ships the GTK 4.22 and libadwaita 1.9 that Canto needs
+    # Fedora 44 has GNOME 50 (GTK 4.22, libadwaita 1.9): the oldest Canto
+    # supports and what the Flatpak runtime ships. Fedora 45 has GNOME 51,
+    # like a rolling distribution. A rule that works on one alone has
+    # already shipped once (see doc/Pitfalls.md, the floating pane's class).
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - gnome: 50
+            fedora: 44
+          - gnome: 51
+            fedora: 45
     container:
-      image: fedora:44
+      image: fedora:${{ matrix.fedora }}
     env:
       LANG: C.UTF-8
     steps:
@@ -96,16 +107,18 @@ jobs:
 
       - name: Summarize
         if: always()
+        env:
+          GNOME: ${{ matrix.gnome }}
         run: |
           {
-            echo "### App tests"
+            echo "### App tests, GNOME $GNOME"
             echo
             echo '```'
             grep -h '^test result' "$CANTO_OUT/gtk-tests.log" "$CANTO_OUT/tests.log" 2>/dev/null \
               || echo "no test ran"
             echo '```'
             echo
-            echo "$(find "$CANTO_RENDERS" -name '*.png' 2>/dev/null | wc -l) PNG renders in the gtk-renders artifact."
+            echo "$(find "$CANTO_RENDERS" -name '*.png' 2>/dev/null | wc -l) PNG renders in the gtk-renders-gnome$GNOME artifact."
           } >> "$GITHUB_STEP_SUMMARY"
           if [ -d "$CANTO_RENDERS" ]; then
             ls -l "$CANTO_RENDERS"
@@ -115,7 +128,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: gtk-renders
+          name: gtk-renders-gnome${{ matrix.gnome }}
           path: ${{ env.CANTO_RENDERS }}
           if-no-files-found: warn
 
@@ -123,7 +136,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: app-test-logs
+          name: app-test-logs-gnome${{ matrix.gnome }}
           path: ${{ env.CANTO_OUT }}
           if-no-files-found: warn
 
