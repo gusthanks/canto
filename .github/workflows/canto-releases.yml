@@ -1,7 +1,8 @@
 name: canto-releases
 
 # A release only when a version is tagged (0.1.5, 0.2...). Run by hand
-# (Actions > Run workflow) it builds both Flatpaks and publishes nothing.
+# (Actions > Run workflow) it builds both Flatpaks and the update repository
+# and publishes nothing.
 # Branches and pull requests are built by canto-tests, from the same manifest.
 on:
   push:
@@ -33,6 +34,105 @@ jobs:
     uses: ./.github/workflows/canto-flatpak.yml
     with:
       manifest: flatpak/io.github.gusthanks.Canto.json
+
+  # Canto's own Flatpak repository: the folder a web server would serve so
+  # that an installed Canto updates by itself. Every run builds it from the
+  # bundles above and keeps it as an artifact of the run, to look at.
+  # Publishing it is the next job, which is off until it is switched on.
+  update-repo:
+    name: "Update Repository (built, not published)"
+    needs: [flatpak]
+    runs-on: ubuntu-latest
+    container:
+      image: ghcr.io/flathub-infra/flatpak-github-actions:gnome-50
+      options: --privileged
+    env:
+      PUBLISHING: ${{ startsWith(github.ref, 'refs/tags/') && vars.CANTO_FLATPAK_REPO == 'on' }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Check the repository script with stand-in bundles
+        run: scripts/checks/check-flatpak-repo.sh
+
+      - name: Download this run's bundles
+        uses: actions/download-artifact@v8
+        with:
+          path: artifacts
+
+      # Only when the repository is really going out, and only if a key was
+      # stored: the site is unsigned otherwise. The key goes from the secret
+      # into a keyring in the runner's temporary folder and is never printed.
+      - name: Load the signing key, when publishing with one
+        if: env.PUBLISHING == 'true'
+        env:
+          SIGNING_KEY: ${{ secrets.CANTO_REPO_GPG_PRIVATE_KEY }}
+        run: |
+          if [ -z "$SIGNING_KEY" ]; then
+            echo "No CANTO_REPO_GPG_PRIVATE_KEY secret: publishing unsigned."
+            exit 0
+          fi
+          GNUPGHOME="$RUNNER_TEMP/gnupg"
+          mkdir -p "$GNUPGHOME"
+          chmod 700 "$GNUPGHOME"
+          export GNUPGHOME
+          printf '%s\n' "$SIGNING_KEY" | gpg --batch --quiet --import
+          fingerprint=$(gpg --batch --with-colons --list-secret-keys | awk -F: '$1 == "fpr" { print $10; exit }')
+          [ -n "$fingerprint" ] || { echo "The secret holds no secret key" >&2; exit 1; }
+          echo "GNUPGHOME=$GNUPGHOME" >> "$GITHUB_ENV"
+          echo "CANTO_REPO_GPG_KEY=$fingerprint" >> "$GITHUB_ENV"
+
+      - name: Build the repository from the bundles
+        run: |
+          mapfile -t bundles < <(find artifacts -type f -name "*.flatpak" | sort)
+          printf 'bundle: %s\n' "${bundles[@]}"
+          scripts/flatpak-repo.sh site "https://${GITHUB_REPOSITORY_OWNER}.github.io/${GITHUB_REPOSITORY#*/}" "${bundles[@]}"
+          echo "--- canto.flatpakref"
+          sed 's/^GPGKey=.*/GPGKey=(public key)/' site/canto.flatpakref
+          {
+            echo "### Update repository"
+            echo
+            echo "Built from this run's bundles: $(du -sh site | cut -f1), $(find site -type f | wc -l) files."
+            echo "Published by this run: $PUBLISHING."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Keep the repository as an artifact of the run
+        uses: actions/upload-artifact@v7
+        with:
+          name: flatpak-repo-site
+          path: site
+          include-hidden-files: true
+          if-no-files-found: error
+
+  # Off by default. It runs only for a version tag AND with the repository
+  # variable CANTO_FLATPAK_REPO set to "on" (Settings > Secrets and variables
+  # > Actions > Variables), and needs GitHub Pages set to deploy from GitHub
+  # Actions. See "Canto's own Flatpak repository" in doc/Release.md.
+  publish-repo:
+    name: "Publish the Update Repository"
+    needs: [update-repo, release]
+    if: startsWith(github.ref, 'refs/tags/') && vars.CANTO_FLATPAK_REPO == 'on'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Download the repository
+        uses: actions/download-artifact@v8
+        with:
+          name: flatpak-repo-site
+          path: site
+
+      - name: Hand it to GitHub Pages
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4
 
   release:
     name: "Create Release"

@@ -14,7 +14,8 @@ Nothing else publishes a release:
 - A push to `main` or to a working branch, and a pull request, run
   `canto-quality` and `canto-tests` (which also builds a Flatpak) and publish
   nothing. See "On GitHub" in [`Testing.md`](Testing.md).
-- Running `canto-releases` by hand builds both Flatpaks and publishes nothing.
+- Running `canto-releases` by hand builds both Flatpaks and the update
+  repository of section 6, and publishes nothing.
 - Running `canto-snapshots` by hand publishes a pre-release named
   `snapshot-N`, never a release.
 
@@ -87,3 +88,67 @@ Python modules `aiohttp` and `toml`.
 
 They are not published yet. When they are, `pkgver` is already set by step 1;
 the checksums and `.SRCINFO` are updated as `packaging/aur/README.md` says.
+
+## 6. Canto's own Flatpak repository (prepared, switched off)
+
+A bundle from a GitHub release installs once and never updates. A Flatpak
+repository does: a user who installs from it gets every later release with
+the rest of their apps (`flatpak update`, GNOME Software, KDE Discover).
+Everything for one is in place and nothing is published:
+
+- `scripts/flatpak-repo.sh` turns the bundles of a release into the folder a
+  web server serves: the OSTree repository, a `canto.flatpakref` users install
+  from, a `canto.flatpakrepo` and a small page. It holds the newest release
+  only, so it stays the size of one release.
+- `scripts/checks/check-flatpak-repo.sh` runs that script on stand-in bundles
+  and asks Flatpak what a user's machine would see, unsigned and signed.
+- The canto-releases workflow builds the repository on every run, by hand
+  too, and keeps it as the artifact `flatpak-repo-site` of the run. Its last
+  job would publish it to GitHub Pages and is off.
+
+To switch it on, on GitHub, in this order:
+
+1. Settings > Pages > Build and deployment > Source: **GitHub Actions**.
+2. Settings > Secrets and variables > Actions > Variables: a repository
+   variable named CANTO_FLATPAK_REPO with the value **on**.
+3. Optional, recommended: a signing key (below).
+4. Push the next version tag. The release is created as always, then the
+   repository goes to `https://gusthanks.github.io/canto/`.
+
+Users then install with one command, or by opening the same file in their app
+store:
+
+```sh
+flatpak install --user https://gusthanks.github.io/canto/canto.flatpakref
+```
+
+To switch it off again, delete the variable: the next tag publishes the
+release alone. What is already on GitHub Pages stays until it is unpublished
+in Settings > Pages.
+
+### The signing key
+
+Unsigned, the repository is protected by HTTPS alone, like the bundles of a
+release. Signed, Flatpak also refuses anything not made with the project's
+key. Whoever installs while it is unsigned keeps getting updates after a key
+is added, but unverified, until they add the remote again. Decide before the
+first publication.
+
+The key is made once, on a trusted machine, and its secret half goes only
+into a GitHub secret named CANTO_REPO_GPG_PRIVATE_KEY (never into the
+repository, an issue or a chat):
+
+```sh
+gpg --quick-generate-key "Canto Flatpak repository" ed25519 sign never
+gpg --armor --export-secret-keys "Canto Flatpak repository" | gh secret set CANTO_REPO_GPG_PRIVATE_KEY --repo gusthanks/canto
+```
+
+Keep a copy of the secret key somewhere safe: without it, a new key means
+every user adds the remote again.
+
+### Not seen yet
+
+The publishing job has never run: it cannot be tried without publishing. The
+first tag with the variable on is its first run. If it fails, the release
+itself is already out and unaffected; fix the job and run it again from the
+tag. Nobody has installed from the published address either.

@@ -233,6 +233,9 @@ as pushed and once merged into its target.
   which canto-tests, canto-releases and canto-snapshots call. canto-releases
   runs on a version tag or by hand (by hand it publishes nothing);
   canto-snapshots only by hand, and it publishes a pre-release.
+- canto-releases also runs `scripts/checks/check-flatpak-repo.sh` and builds
+  Canto's own Flatpak repository from the bundles, as an artifact of the run.
+  Publishing it is switched off: see section 6 of [`Release.md`](Release.md).
 - `scripts/checks/check-flatpak-sandbox.sh` installs the bundle the job just
   built into a throwaway home folder and looks from inside the sandbox: the
   Visual Bridge folder is shared both ways, every palette "Follow System"
