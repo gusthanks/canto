@@ -167,5 +167,5 @@ Proof:
 - `doc/Development.md`: setup, layout, feature flags, translations, debugging.
 - `doc/Design.md`: data flow, the player, the audio engine, components.
 - `doc/Release.md`: cutting a release.
-- `docs/providers-architecture.md`: the provider layer.
+- `doc/Providers.md`: the provider layer.
 - `README.md`: what Canto does, for users.

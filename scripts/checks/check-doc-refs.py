@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Check that the names the docs give in backticks still exist in the code.
 
-Scans AGENTS.md, doc/*.md and docs/*.md (fenced code blocks are skipped) and
+Scans AGENTS.md and doc/*.md (fenced code blocks are skipped) and
 checks every inline code span that is one bare token:
 
   paths      `src/app/theme.rs`, `doc/`, `shell/playback/` (a partial path
@@ -193,7 +193,7 @@ def doc_files(corpus):
     for f in corpus.files:
         if not f.endswith(".md"):
             continue
-        if f == "AGENTS.md" or (f.startswith(("doc/", "docs/")) and f.count("/") == 1):
+        if f == "AGENTS.md" or (f.startswith("doc/") and f.count("/") == 1):
             out.append(f)
     return out
 

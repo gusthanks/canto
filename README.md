@@ -123,7 +123,7 @@ Building from source and the Arch Linux (AUR) packages: see [Building from sourc
 
 **For tinkerers**
 - Optional visual bridge: a lock-free level meter and an atomic `$XDG_RUNTIME_DIR/canto/state.json` with active track, synced lyric, theme colors, and audio energy for Waybar, Quickshell, Eww, and external visualizers (zero cost when off; see [doc/VisualBridge.md](doc/VisualBridge.md)).
-- Music providers sit behind a `MusicProvider` abstraction (see [docs/providers-architecture.md](docs/providers-architecture.md)).
+- Music providers sit behind a `MusicProvider` abstraction (see [doc/Providers.md](doc/Providers.md)).
 
 ## Keyboard Shortcuts
 

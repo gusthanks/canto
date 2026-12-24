@@ -67,7 +67,7 @@ See [`Design.md`](Design.md) for the full data flow explanation.
 | `scripts/perf/` | Resource measurement and scripts that drive a running Canto (browsing, resizing). |
 | `flatpak/` | Flatpak packaging manifests and cargo sources. |
 | `generated/spotify-api/` | The generated Spotify Web API crate (committed; never edit by hand). |
-| `doc/`, `docs/` | Developer documentation. |
+| `doc/` | Developer documentation. |
 | `subprojects/` | Meson subproject wrap files. |
 | `.github/` | GitHub Actions workflows, issue templates, dependabot config. |
 
