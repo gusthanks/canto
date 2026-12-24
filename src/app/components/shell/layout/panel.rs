@@ -4,7 +4,7 @@ use std::cell::Cell;
 
 use gtk::prelude::*;
 
-use super::{NAVIGATION_RAIL_WIDTH, PANEL_COLLAPSE_SLACK};
+use super::{NAVIGATION_CARD_GAPS, NAVIGATION_RAIL_WIDTH, PANEL_COLLAPSE_SLACK};
 
 #[derive(Clone, Copy, Debug)]
 pub struct PanelSize {
@@ -130,7 +130,11 @@ impl Panel {
                 self.contents_min_width.set(min);
             }
         }
-        self.size.min_width.max(self.contents_min_width.get())
+        // The contents' own least width is the card's: its pane's gaps come
+        // on top, as in every other width here
+        self.size
+            .min_width
+            .max(self.contents_min_width.get() + NAVIGATION_CARD_GAPS)
     }
 
     pub fn set_width(&self, width: i32, window_width: i32) {

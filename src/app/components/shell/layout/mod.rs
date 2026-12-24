@@ -628,9 +628,12 @@ impl WindowLayout {
             >= self.content_min_width()
     }
 
+    // The header sits inside the content card: what it needs is the card's
+    // width, and the card's gaps come on top. Without them a library squeezed
+    // to make room for a wide header left the header 12 px short.
     fn content_min_width(&self) -> i32 {
         sp_to_px(CONTENT_PANEL_MIN_WIDTH_SP)
-            .max(self.header.wide_width())
+            .max(self.header.wide_width() + CONTENT_CARD_GAPS)
             .max(HEADER_COMPACT_WIDTH_PX as i32 + 1)
     }
 

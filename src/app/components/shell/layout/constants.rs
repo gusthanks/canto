@@ -24,6 +24,11 @@ pub const DOCKED_CONTENT_MIN_WIDTH_SP: f64 = 656.0;
 /// 4 before the utility panel. The panels' own gaps are inside their widths.
 pub const CONTENT_CARD_GAPS: i32 = 12;
 
+/// What the library's pane takes around its card (`.canto-cards` in
+/// app.css): 8 at the window's edge and 4 before the content. The rail's 72
+/// is its 60 px of covers plus these.
+pub const NAVIGATION_CARD_GAPS: i32 = 12;
+
 /// What the utility panel's drawer leaves uncovered: the rail and a strip
 /// of the content.
 pub const UTILITY_DRAWER_PEEK: i32 = 96;
