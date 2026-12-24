@@ -11,7 +11,7 @@ use crate::app::components::widgets::card_list::card_view_menu::CardViewMenu;
 use crate::app::components::{
     build_song_menu_popover, display_add_css_provider, track_menu, CardLayout, CardList,
     CardListModel, CardSize, CardWidget, Component, DetailsPageModel, EventListener, ImageShape,
-    MenuHooks, PageHeader, SortOrder, TrackList, CLAMP_MAX_SIZE,
+    MenuHooks, PageHeader, SortOrder, TrackList, TrackListModel, CLAMP_MAX_SIZE,
 };
 use crate::app::models::{CardModel, SearchType, Track};
 use crate::app::state::{AppEvent, BrowserEvent};
@@ -23,6 +23,8 @@ use super::{SearchResultsModel, SearchScopeCardsModel, SearchScopeTracksModel};
 const PAGE_ALL: &str = "all";
 const PAGE_CARDS: &str = "cards";
 const PAGE_TRACKS: &str = "tracks";
+/// Shown in place of the three above when a search found nothing.
+const PAGE_EMPTY: &str = "empty";
 
 /// Debounce (ms) between the last keystroke and firing a search.
 const SEARCH_DEBOUNCE_MS: u32 = 600;
@@ -283,7 +285,7 @@ fn make_section_header(text: &str, filter: SearchType, model: &Rc<SearchResultsM
 }
 
 /// Build one section of the combined view (header + row-limited card grid),
-/// append it to `container`, and return the bound card list.
+/// append it to `container`, and return the header with the bound card list.
 fn build_section(
     container: &gtk::Box,
     title: &str,
@@ -292,14 +294,27 @@ fn build_section(
     model: &Rc<SearchResultsModel>,
     layout: CardLayout,
     size: CardSize,
-) -> Rc<CardList> {
-    container.append(&make_section_header(title, filter, model));
+) -> (gtk::Box, Rc<CardList>) {
+    let header = make_section_header(title, filter, model);
+    container.append(&header);
     let card_list = Rc::new(CardList::new());
     container.append(card_list.widget());
     card_list.bind(section, layout, size);
     card_list.set_max_rows(Some(SECTION_MAX_ROWS));
     card_list.widget().set_margin_bottom(SECTION_BOTTOM_MARGIN);
-    card_list
+    (header, card_list)
+}
+
+/// The page a search with no result shows, in place of headers over nothing
+fn build_empty_page() -> libadwaita::StatusPage {
+    libadwaita::StatusPage::builder()
+        .icon_name("system-search-symbolic")
+        // translators: Title of the search page when a search found nothing.
+        .title(gettext("No Results Found"))
+        // translators: Shown under "No Results Found" on the search page.
+        .description(gettext("Check the spelling or try other words."))
+        .vexpand(true)
+        .build()
 }
 
 /// The track at a card, from the section that holds its data
@@ -415,7 +430,10 @@ pub struct SearchResults {
     artist_card_list: Rc<CardList>,
     album_card_list: Rc<CardList>,
     playlist_card_list: Rc<CardList>,
+    /// The headers of the four sections above, in the same order
+    section_headers: [gtk::Box; 4],
     scope_cards_model: Rc<SearchScopeCardsModel>,
+    scope_tracks_model: Rc<SearchScopeTracksModel>,
     scope_card_list: Rc<CardList>,
     content_stack: gtk::Stack,
     view_menu: CardViewMenu,
@@ -488,7 +506,7 @@ impl SearchResults {
             api_service: section_api_service.clone(),
         });
 
-        let track_card_list = build_section(
+        let (track_header, track_card_list) = build_section(
             &all_box,
             &gettext("Tracks"),
             SearchType::Tracks,
@@ -532,7 +550,7 @@ impl SearchResults {
             dispatcher.clone(),
         );
 
-        let artist_card_list = build_section(
+        let (artist_header, artist_card_list) = build_section(
             &all_box,
             &gettext("Artists"),
             SearchType::Artists,
@@ -542,7 +560,7 @@ impl SearchResults {
             size.get(),
         );
 
-        let album_card_list = build_section(
+        let (album_header, album_card_list) = build_section(
             &all_box,
             &gettext("Albums"),
             SearchType::Albums,
@@ -552,7 +570,7 @@ impl SearchResults {
             size.get(),
         );
 
-        let playlist_card_list = build_section(
+        let (playlist_header, playlist_card_list) = build_section(
             &all_box,
             &gettext("Playlists"),
             SearchType::Playlists,
@@ -600,6 +618,7 @@ impl SearchResults {
         content_stack.add_named(&all_clamp, Some(PAGE_ALL));
         content_stack.add_named(scope_card_list.widget(), Some(PAGE_CARDS));
         content_stack.add_named(&tracks_clamp, Some(PAGE_TRACKS));
+        content_stack.add_named(&build_empty_page(), Some(PAGE_EMPTY));
         content_stack.set_visible_child_name(PAGE_ALL);
         widget.imp().results_box.append(&content_stack);
 
@@ -660,7 +679,9 @@ impl SearchResults {
             artist_card_list,
             album_card_list,
             playlist_card_list,
+            section_headers: [track_header, artist_header, album_header, playlist_header],
             scope_cards_model,
+            scope_tracks_model,
             scope_card_list,
             content_stack,
             view_menu,
@@ -672,10 +693,40 @@ impl SearchResults {
         }
     }
 
+    fn section_card_lists(&self) -> [&Rc<CardList>; 4] {
+        [
+            &self.track_card_list,
+            &self.artist_card_list,
+            &self.album_card_list,
+            &self.playlist_card_list,
+        ]
+    }
+
+    /// Shows the sections that have results, without the grey placeholders
+    /// of the others, or the empty page when none has any.
+    fn show_sections(&self, has_results: [bool; 4]) {
+        let sections = self.section_headers.iter().zip(self.section_card_lists());
+        for ((header, list), has) in sections.zip(has_results) {
+            list.remove_placeholders();
+            header.set_visible(has);
+            list.widget().set_visible(has);
+        }
+        if self.model.get_filter().is_none() {
+            let any = has_results.iter().any(|has| *has);
+            self.set_visible_page(if any { PAGE_ALL } else { PAGE_EMPTY });
+        }
+    }
+
     fn update_results(&self) {
         let Some(results) = self.model.get_results() else {
             return;
         };
+        let has_results = [
+            !results.tracks.items.is_empty(),
+            !results.artists.items.is_empty(),
+            !results.albums.items.is_empty(),
+            !results.playlists.items.is_empty(),
+        ];
 
         let tracks: Vec<CardModel> = results
             .tracks
@@ -698,10 +749,18 @@ impl SearchResults {
             .map(CardModel::from)
             .collect();
         replace_store_contents(&self.playlist_section.store, playlists);
+        drop(results);
+
+        self.show_sections(has_results);
     }
 
     /// Clear the combined-view sections and show skeleton placeholders.
     fn show_all_placeholders(&self) {
+        for (header, list) in self.section_headers.iter().zip(self.section_card_lists()) {
+            header.set_visible(true);
+            list.widget().set_visible(true);
+        }
+        self.set_visible_page(PAGE_ALL);
         replace_store_contents(&self.track_section.store, Vec::new());
         replace_store_contents(&self.artist_section.store, Vec::new());
         replace_store_contents(&self.album_section.store, Vec::new());
@@ -717,8 +776,11 @@ impl SearchResults {
     fn trigger_search(&self) {
         match self.model.get_filter() {
             None => self.show_all_placeholders(),
-            Some(SearchType::Tracks) => {}
-            Some(_) => self.scope_card_list.show_placeholders(),
+            Some(SearchType::Tracks) => self.set_visible_page(PAGE_TRACKS),
+            Some(_) => {
+                self.set_visible_page(PAGE_CARDS);
+                self.scope_card_list.show_placeholders();
+            }
         }
         self.debouncer.debounce(
             SEARCH_DEBOUNCE_MS,
@@ -764,9 +826,49 @@ impl SearchResults {
     }
 
     fn on_scope_updated(&self) {
-        if !matches!(self.model.get_filter(), Some(SearchType::Tracks)) {
-            self.scope_card_list.remove_placeholders();
+        match self.model.get_filter() {
+            None => {}
+            Some(SearchType::Tracks) => {
+                let empty = self.scope_tracks_model.song_list_model().partial_len() == 0;
+                self.set_visible_page(if empty { PAGE_EMPTY } else { PAGE_TRACKS });
+            }
+            Some(_) => {
+                self.scope_card_list.remove_placeholders();
+                let empty = !self.scope_cards_model.has_items();
+                self.set_visible_page(if empty { PAGE_EMPTY } else { PAGE_CARDS });
+            }
         }
+    }
+}
+
+#[cfg(test)]
+impl SearchResults {
+    /// Types `query` in the search entry, as the user would.
+    pub fn type_query_for_tests(&self, query: &str) {
+        self.widget.imp().search_entry.set_text(query);
+    }
+
+    /// The combined view as a search in flight shows it: every section, with placeholders.
+    pub fn show_loading_for_tests(&self) {
+        self.show_all_placeholders();
+    }
+
+    /// The name of the page the results show, which of the four sections
+    /// (tracks, artists, albums, playlists) are visible with their header,
+    /// and how many of them still hold placeholders.
+    pub fn shown_for_tests(&self) -> (String, [bool; 4], usize) {
+        let page = self
+            .content_stack
+            .visible_child_name()
+            .map(|name| name.to_string())
+            .unwrap_or_default();
+        let lists = self.section_card_lists();
+        let mut visible = [false; 4];
+        for (i, (header, list)) in self.section_headers.iter().zip(lists).enumerate() {
+            visible[i] = header.is_visible() && list.widget().is_visible();
+        }
+        let placeholders = lists.iter().filter(|l| l.has_placeholders()).count();
+        (page, visible, placeholders)
     }
 }
 

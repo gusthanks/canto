@@ -365,6 +365,13 @@ Files: `src/app/components/shell/utility_panel/` (tabs and frame) and
   `popup_at` (`src/app/components/popup_fit.rs`): below if it fits, above if
   only that fits, else slid up to the window's bottom edge; the song menu
   scrolls past the free height.
+- Search results (`src/app/components/pages/search/search.rs`) sit in
+  `content_stack`: the combined view (`PAGE_ALL`), one kind of card
+  (`PAGE_CARDS`), songs (`PAGE_TRACKS`), or `PAGE_EMPTY` when a search found
+  nothing ("No Results Found", from `build_empty_page`). In the combined view a
+  section with no result hides its title with its cards (`show_sections`); a
+  new search brings the four back with placeholders (`show_all_placeholders`).
+  Test: `assert_empty_search_says_so` (`search.rs`).
 - Tests: `assert_release_filters_are_buttons`,
   `assert_filtered_card_grid_keeps_its_columns`, `assert_card_artist_links`,
   `assert_no_lines_between_songs`, `assert_album_page_fits`,

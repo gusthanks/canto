@@ -32,6 +32,7 @@ mod now_panel;
 mod playback_bar;
 mod queue;
 mod resources_icons;
+mod search;
 mod settings;
 mod shell_layout;
 

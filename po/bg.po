@@ -708,6 +708,16 @@ msgstr ""
 msgid "Show All"
 msgstr ""
 
+#. translators: Title of the search page when a search found nothing.
+#: src/app/components/pages/search/search.rs
+msgid "No Results Found"
+msgstr ""
+
+#. translators: Shown under "No Results Found" on the search page.
+#: src/app/components/pages/search/search.rs
+msgid "Check the spelling or try other words."
+msgstr ""
+
 #. Translators: This refers to a number of tracks
 #: src/app/components/pages/search/search.rs
 #: src/app/components/pages/details_album/release_details.blp
