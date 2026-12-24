@@ -1,54 +1,18 @@
 name: canto-releases
 
-# A release only when a version is tagged (26.11, 26.12...): pushing to main
-# just builds and checks, it doesn't publish anything
+# A release only when a version is tagged (0.1.5, 0.2...). Run by hand
+# (Actions > Run workflow) it builds both Flatpaks and publishes nothing.
+# Branches and pull requests are built by canto-tests, from the same manifest.
 on:
   push:
     tags: ["[0-9]+.[0-9]+*"]
-  pull_request:
-    branches: [main]
   workflow_dispatch:
 
 jobs:
   flatpak:
-    name: "Flatpak ${{ matrix.variant.arch }}"
-    runs-on: ${{ matrix.variant.runner }}
-    container:
-      image: ghcr.io/flathub-infra/flatpak-github-actions:gnome-50
-      options: --privileged
-    strategy:
-      matrix:
-        variant:
-          - arch: x86_64
-            runner: ubuntu-24.04
-          - arch: aarch64
-            runner: ubuntu-24.04-arm
-    steps:
-      - uses: actions/checkout@v7
-
-      # The GNOME SDK comes installed in the image's layers. Updating it moves
-      # files across overlay layers, which fails ("Invalid cross-device link",
-      # then flatpak-builder exits 139). Copying the installation first puts
-      # it all in the container's own layer, where the update works.
-      - name: Put the image's Flatpak installation on one layer
-        run: |
-          for dir in $(flatpak --installations); do
-            df -h "$dir"
-            cp -a "$dir" "$dir.copy"
-            rm -rf "$dir"
-            mv "$dir.copy" "$dir"
-          done
-          flatpak update --noninteractive --assumeyes
-
-      - uses: flatpak/flatpak-github-actions/flatpak-builder@v6
-        with:
-          bundle: canto-${{ matrix.variant.arch }}.flatpak
-          manifest-path: flatpak/io.github.gusthanks.Canto.json
-          # No build cache: one restored from an older build made flatpak-builder
-          # fail to update the GNOME SDK ("Invalid cross-device link", then exit 139)
-          cache: false
-          restore-cache: false
-          arch: ${{ matrix.variant.arch }}
+    uses: ./.github/workflows/canto-flatpak.yml
+    with:
+      manifest: flatpak/io.github.gusthanks.Canto.json
 
   release:
     name: "Create Release"

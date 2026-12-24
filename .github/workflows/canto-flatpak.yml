@@ -1,0 +1,109 @@
+name: canto-flatpak
+
+# The one definition of the Flatpak build. It never starts by itself:
+# canto-tests, canto-releases and canto-snapshots call it.
+on:
+  workflow_call:
+    inputs:
+      manifest:
+        description: "Path of the Flatpak manifest, from the repo root"
+        type: string
+        required: true
+      arches:
+        description: "JSON list of the architectures to build: x86_64, aarch64"
+        type: string
+        default: '["x86_64", "aarch64"]'
+
+jobs:
+  flatpak:
+    name: "Flatpak ${{ matrix.arch }}"
+    runs-on: ${{ matrix.arch == 'aarch64' && 'ubuntu-24.04-arm' || 'ubuntu-24.04' }}
+    container:
+      image: ghcr.io/flathub-infra/flatpak-github-actions:gnome-50
+      options: --privileged
+    strategy:
+      matrix:
+        arch: ${{ fromJSON(inputs.arches) }}
+    steps:
+      - uses: actions/checkout@v7
+
+      # The GNOME SDK comes installed in the image's layers. Updating it moves
+      # files across overlay layers, which fails ("Invalid cross-device link",
+      # then flatpak-builder exits 139). Copying the installation first puts
+      # it all in the container's own layer, where the update works.
+      - name: Put the image's Flatpak installation on one layer
+        run: |
+          for dir in $(flatpak --installations); do
+            df -h "$dir"
+            cp -a "$dir" "$dir.copy"
+            rm -rf "$dir"
+            mv "$dir.copy" "$dir"
+          done
+          flatpak update --noninteractive --assumeyes
+
+      - uses: flatpak/flatpak-github-actions/flatpak-builder@v6
+        with:
+          bundle: canto-${{ matrix.arch }}.flatpak
+          manifest-path: ${{ inputs.manifest }}
+          # No build cache: one restored from an older build made flatpak-builder
+          # fail to update the GNOME SDK ("Invalid cross-device link", then exit 139)
+          cache: false
+          restore-cache: false
+          arch: ${{ matrix.arch }}
+
+      # What a user downloads and what lands on disk, so a change that makes
+      # Canto heavier shows up in the run. The bundle is the file a release
+      # publishes; flatpak_app is the action's build folder. A missing file is
+      # a warning, never a failed build: a release must not stop over a number.
+      - name: Measure the sizes
+        env:
+          ARCH: ${{ matrix.arch }}
+          MANIFEST: ${{ inputs.manifest }}
+        run: |
+          size() {
+            if [ -e "$1" ]; then
+              stat -c %s "$1"
+            else
+              echo "::warning::sizes: $1 not found" >&2
+              echo null
+            fi
+          }
+          mib() {
+            if [ "$1" = null ]; then
+              echo "not found"
+            else
+              awk -v b="$1" 'BEGIN { printf "%.2f MiB", b / 1048576 }'
+            fi
+          }
+          bundle=$(size "canto-$ARCH.flatpak")
+          binary=$(size flatpak_app/files/bin/canto)
+          resources=$(size flatpak_app/files/share/canto/canto.gresource)
+          # Installed files, without the debug symbols that ship separately
+          if [ -d flatpak_app/files ]; then
+            installed=$(du -sb --exclude=debug flatpak_app/files | cut -f1)
+          else
+            echo "::warning::sizes: flatpak_app/files not found"
+            installed=null
+          fi
+          printf '{"commit": "%s", "arch": "%s", "manifest": "%s", "bundle_bytes": %s, "binary_bytes": %s, "resources_bytes": %s, "installed_bytes": %s}\n' \
+            "$GITHUB_SHA" "$ARCH" "$MANIFEST" "$bundle" "$binary" "$resources" "$installed" \
+            | tee "sizes-$ARCH.json"
+          {
+            echo "### Sizes, $ARCH"
+            echo
+            echo "Built from \`$MANIFEST\`."
+            echo
+            echo "| What | Size | Bytes |"
+            echo "| --- | --- | --- |"
+            echo "| Installer (\`canto-$ARCH.flatpak\`) | $(mib "$bundle") | $bundle |"
+            echo "| Program (\`bin/canto\`) | $(mib "$binary") | $binary |"
+            echo "| UI resources (\`canto.gresource\`) | $(mib "$resources") | $resources |"
+            echo "| Installed files, without debug symbols | $(mib "$installed") | $installed |"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload the sizes
+        uses: actions/upload-artifact@v7
+        with:
+          name: sizes-${{ matrix.arch }}
+          path: sizes-${{ matrix.arch }}.json
+          if-no-files-found: warn
