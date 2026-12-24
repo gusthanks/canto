@@ -107,3 +107,14 @@ jobs:
           name: sizes-${{ matrix.arch }}
           path: sizes-${{ matrix.arch }}.json
           if-no-files-found: warn
+
+      # From inside the sandbox: the folders the manifest shares with the
+      # desktop are there (the Visual Bridge, the theme palettes), read-only
+      # where they should be, and the runtime has what the Soloist download
+      # runs. Last, so the sizes are published either way. A tag is not
+      # stopped by it: the same commit was already checked on main.
+      - name: Check what the sandbox reaches
+        continue-on-error: ${{ startsWith(github.ref, 'refs/tags/') }}
+        env:
+          ARCH: ${{ matrix.arch }}
+        run: scripts/checks/check-flatpak-sandbox.sh "canto-$ARCH.flatpak"

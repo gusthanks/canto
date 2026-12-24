@@ -332,7 +332,9 @@ palette, for one) is not under `XDG_CONFIG_HOME` and friends in the sandbox, so
 "Follow System" found no palette in the installer while it worked in a native
 build. A `--filesystem` entry alone does not fix it: Flatpak mounts the folder
 at its host path. Resolve host folders with `desktop_xdg_dir` in
-`src/app/theme.rs`, and give each one an entry in both manifests in `flatpak/`.
+`src/app/theme.rs`, give each one an entry in both manifests in `flatpak/`, and
+add it to `scripts/checks/check-flatpak-sandbox.sh`, which reads them from
+inside the built Flatpak on GitHub.
 
 **A folder that gets replaced cannot be shared by itself.** A `--filesystem`
 entry is a bind mount of the folder as it was when Canto started. Omarchy
@@ -344,4 +346,7 @@ restart.
 an xdg-run entry reaches the host: the Visual Bridge file lives in its own
 `canto` folder for that reason (`runtime_state_path` in
 `src/app/components/visual_bridge.rs`). A new file for another program needs
-its own entry, or goes into that folder.
+its own entry, or goes into that folder. Flatpak shares the folder at its host
+path, and the sandbox always looks under /run/user/UID: on a system whose
+`XDG_RUNTIME_DIR` is somewhere else, a bar widget does not see the file of a
+Canto installed as a Flatpak.

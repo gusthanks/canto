@@ -194,7 +194,7 @@ as pushed and once merged into its target.
 | --- | --- | --- |
 | App tests, GNOME 50 and GNOME 51 | `scripts/dev/check.sh`, the gresource, `scripts/dev/gtk-tests.sh` with renders, `scripts/dev/tests.sh` | 11 min each |
 | Crate tests | `cargo test` for every crate but the app, with an empty keyring | 4 min |
-| Flatpak | the release manifest, x86_64 (also aarch64 on a pull request to `main`), and the sizes | 8 min |
+| Flatpak | the release manifest, x86_64 (also aarch64 on a pull request to `main`), the sizes, and `scripts/checks/check-flatpak-sandbox.sh` | 8 min |
 
 - GNOME 50 (Fedora 44: GTK 4.22, libadwaita 1.9) is the oldest Canto supports
   and what the Flatpak runtime ships. GNOME 51 (Fedora 45) is what a rolling
@@ -213,5 +213,12 @@ as pushed and once merged into its target.
   which canto-tests, canto-releases and canto-snapshots call. canto-releases
   runs on a version tag or by hand (by hand it publishes nothing);
   canto-snapshots only by hand, and it publishes a pre-release.
+- `scripts/checks/check-flatpak-sandbox.sh` installs the bundle the job just
+  built into a throwaway home folder and looks from inside the sandbox: the
+  Visual Bridge folder is shared both ways, every palette "Follow System"
+  reads is visible and read-only, a theme switch that replaces Omarchy's
+  folder still shows, and the runtime has what the Soloist download runs. It
+  does not start Canto: what the app does with those folders is still only
+  seen on a real machine.
 - canto-quality (the gates of `scripts/checks/check-quality.sh`) runs on the
   same branches.
