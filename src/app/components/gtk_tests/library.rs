@@ -23,6 +23,7 @@ gtk_tests! {
         assert_card_artist_links();
     },
     no_lines_between_songs => assert_no_lines_between_songs,
+    page_that_fails_to_load_offers_a_retry => assert_page_that_fails_to_load_offers_a_retry,
     album_page_fits => assert_album_page_fits,
     sidebar_grid => assert_sidebar_grid,
     track_list_filter_and_sort => || {
@@ -1370,5 +1371,103 @@ fn assert_details_page_top_edge_clean() {
             adj.upper() - adj.page_size()
         ),
     );
+    window.destroy();
+}
+
+/// A page whose first read failed says so and offers "Try Again", in place
+/// of placeholders that never fill. Uses the real Liked Songs page, which
+/// reads nothing until the login completes. Renders "page-load-failed".
+fn assert_page_that_fails_to_load_offers_a_retry() {
+    use std::cell::RefCell;
+    use std::collections::HashMap;
+    use std::rc::Rc;
+    use std::sync::Arc;
+
+    use crate::app::components::{
+        AppHeaderBar, Component, EventListener, HeaderRegistrar, PageModel, SavedTracks,
+        SavedTracksModel,
+    };
+    use crate::app::state::{AppState, BrowserAction};
+    use crate::app::{AppModel, Dispatcher};
+
+    force_dark();
+    // "Try Again" reads through tokio, as the app does
+    let runtime = tokio::runtime::Builder::new_current_thread()
+        .build()
+        .expect("a tokio runtime");
+    let _in_runtime = runtime.enter();
+    let token_provider: Arc<dyn canto_api::TokenProvider> = Arc::new(|| None::<String>);
+    let api = Arc::new(canto_api::spotify_service(
+        Arc::clone(&token_provider),
+        token_provider,
+        1024 * 1024,
+        1024 * 1024,
+    ));
+    let app_model = Rc::new(AppModel::new(AppState::new(), api));
+    let (sender, _receiver) = futures::channel::mpsc::unbounded();
+    let dispatcher = Dispatcher::new(sender);
+    let header = HeaderRegistrar::new(AppHeaderBar::new(), Rc::new(RefCell::new(HashMap::new())))
+        .page("saved_tracks");
+    let model = Rc::new(SavedTracksModel::new(Rc::clone(&app_model), dispatcher));
+    let key = model.load_key().unwrap_or_default();
+    let mut page = SavedTracks::new(model, header);
+
+    let window = gtk::Window::new();
+    window.set_default_size(720, 640);
+    window.set_child(Some(page.get_root_widget()));
+    window.present();
+    wait_mapped(page.get_root_widget(), 200);
+
+    let fail = |page: &mut SavedTracks, key: &str| {
+        let events = app_model.update_state(BrowserAction::PageLoadFailed(key.to_string()).into());
+        for event in &events {
+            page.on_event(event);
+        }
+        pump(200);
+    };
+
+    let (failed, _) = page.load_failed_for_tests();
+    check(
+        "a page that is loading shows the page itself",
+        !failed,
+        failed,
+    );
+
+    fail(&mut page, "album:some-other-page");
+    let (failed, _) = page.load_failed_for_tests();
+    check(
+        "another page's failed load leaves this one alone",
+        !failed,
+        failed,
+    );
+
+    fail(&mut page, &key);
+    let (failed, retry) = page.load_failed_for_tests();
+    wait_frames(&retry, 2);
+    check(
+        "its own failed load shows \"Couldn't Load This Page\" with a button on screen",
+        failed && retry.is_mapped() && retry.width() > 0,
+        format!(
+            "failed {failed}, button mapped {}, {} px wide",
+            retry.is_mapped(),
+            retry.width()
+        ),
+    );
+    let colors = distinct_colors(window.upcast_ref(), "page-load-failed");
+    check(
+        "the state draws its icon, text and button",
+        colors > 3,
+        colors,
+    );
+
+    retry.emit_clicked();
+    pump(200);
+    let (failed, _) = page.load_failed_for_tests();
+    check(
+        "\"Try Again\" brings the page back to load",
+        !failed,
+        failed,
+    );
+
     window.destroy();
 }

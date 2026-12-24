@@ -531,6 +531,12 @@ impl<M: PinnedPageModel + 'static> DetailsPageComponent<M> {
             move || m.load_more()
         ));
 
+        self.page.connect_retry(clone!(
+            #[weak(rename_to = m)]
+            self.model,
+            move || m.retry_load()
+        ));
+
         if self.model.supports_pin_button() {
             set_pin_button_state(&*self.model, self.page.header());
         }
@@ -613,6 +619,17 @@ impl<M: PinnedPageModel + 'static> DetailsPageComponent<M> {
         }
     }
 
+    /// The page is being loaded again by its owner: drop "Couldn't Load".
+    pub fn hide_load_failed(&self) {
+        self.page.hide_load_failed();
+    }
+
+    /// The page widget, for what its screen tests read.
+    #[cfg(test)]
+    pub(crate) fn page_for_tests(&self) -> &DetailsPage {
+        &self.page
+    }
+
     /// Standard event handling. Returns true if the event was consumed.
     pub fn handle_event(&self, event: &AppEvent) -> bool {
         match event {
@@ -620,6 +637,12 @@ impl<M: PinnedPageModel + 'static> DetailsPageComponent<M> {
                 if self.model.has_play_button() =>
             {
                 self.model.start_play(id);
+                return true;
+            }
+            AppEvent::BrowserEvent(crate::app::BrowserEvent::PageLoadFailed(page))
+                if self.model.load_key().as_deref() == Some(page.as_str()) =>
+            {
+                self.page.show_load_failed();
                 return true;
             }
             _ => (),

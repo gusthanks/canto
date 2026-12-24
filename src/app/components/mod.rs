@@ -209,13 +209,39 @@ pub fn dispatch_api_read_with_fallback<F, C, OnFail>(
     let load = load::at(LoadPriority::Visible);
     let dispatcher = dispatcher.clone();
     tokio::spawn(async move {
-        let (mut actions, succeeded) = resolve_api_call(move || {
+        let (mut actions, outcome) = resolve_api_call(move || {
             let call = call.clone();
             async move { call(load).await.map(|a| vec![a]) }
         })
         .await;
-        if !succeeded {
+        if outcome != CallOutcome::Done {
             actions.push(on_fail());
+        }
+        dispatcher.dispatch_many(actions);
+    });
+}
+
+/// A page's own first read. When it fails the page is told
+/// ([`BrowserAction::PageLoadFailed`] with `page`, the page's `load_key`), so
+/// it can offer to try again instead of staying on its placeholders.
+///
+/// A read that only waits (no token yet) is not a failure: the page loads
+/// once the login completes.
+pub fn dispatch_page_read<F, C>(dispatcher: &Dispatcher, page: String, call: C)
+where
+    C: 'static + Send + Clone + FnOnce(Load) -> F,
+    F: 'static + Send + Future<Output = Result<AppAction, DomainError>>,
+{
+    let load = load::at(LoadPriority::Visible);
+    let dispatcher = dispatcher.clone();
+    tokio::spawn(async move {
+        let (mut actions, outcome) = resolve_api_call(move || {
+            let call = call.clone();
+            async move { call(load).await.map(|a| vec![a]) }
+        })
+        .await;
+        if outcome == CallOutcome::Failed {
+            actions.push(BrowserAction::PageLoadFailed(page).into());
         }
         dispatcher.dispatch_many(actions);
     });
@@ -232,9 +258,18 @@ where
     });
 }
 
-/// Resolves an api call to the actions it produces, alongside whether the
-/// underlying call ultimately succeeded (after any internal auth retry).
-async fn resolve_api_call<F, C>(call: C) -> (Vec<AppAction>, bool)
+/// How an api call ended, after any internal auth retry.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+enum CallOutcome {
+    Done,
+    /// Not sent: there is no token yet, or the read was shed under load.
+    NotSent,
+    Failed,
+}
+
+/// Resolves an api call to the actions it produces, alongside how the
+/// underlying call ended.
+async fn resolve_api_call<F, C>(call: C) -> (Vec<AppAction>, CallOutcome)
 where
     C: Clone + FnOnce() -> F,
     F: Future<Output = Result<Vec<AppAction>, DomainError>>,
@@ -242,13 +277,17 @@ where
     let first_call = call.clone();
     let result = first_call().await;
     match result {
-        Ok(actions) => (actions, true),
-        Err(DomainError::NoToken) => (vec![], false),
-        Err(DomainError::Shed) => (vec![], false),
+        Ok(actions) => (actions, CallOutcome::Done),
+        Err(DomainError::NoToken) => (vec![], CallOutcome::NotSent),
+        Err(DomainError::Shed) => (vec![], CallOutcome::NotSent),
         Err(DomainError::AuthExpired) => {
             let retried = call().await;
-            let ok = retried.is_ok();
-            (retried.unwrap_or_else(|_| Vec::new()), ok)
+            let outcome = if retried.is_ok() {
+                CallOutcome::Done
+            } else {
+                CallOutcome::Failed
+            };
+            (retried.unwrap_or_default(), outcome)
         }
         Err(DomainError::RateLimited { .. }) => {
             error!("Spotify API error: rate limited");
@@ -257,7 +296,7 @@ where
                     // translators: This notification is shown when Spotify throttles requests.
                     "Rate limited by Spotify. Please wait a moment and try again.",
                 ))],
-                false,
+                CallOutcome::Failed,
             )
         }
         Err(err) => {
@@ -265,7 +304,7 @@ where
             // the connection-lost banner already covers it, so skip the toast.
             #[cfg(debug_assertions)]
             if canto_api::is_simulate_offline() {
-                return (vec![], false);
+                return (vec![], CallOutcome::Failed);
             }
             error!("Spotify API error: {}", err);
             (
@@ -273,7 +312,7 @@ where
                     // translators: This notification is the default message for unhandled errors. Logs refer to console output.
                     "An error occured. Check logs for details!",
                 ))],
-                false,
+                CallOutcome::Failed,
             )
         }
     }

@@ -287,7 +287,12 @@ impl UpdatableState for ArtistState {
             BrowserAction::SetArtistTopTracks(id, top_tracks) if id == &self.id => {
                 let mut top_tracks = top_tracks.clone();
                 top_tracks.truncate(10);
-                self.top_tracks.append(top_tracks).commit();
+                // "Set": a page loaded again (after a failed load) replaces
+                // its top tracks, it does not list them twice.
+                self.top_tracks
+                    .clear()
+                    .and(|s| s.append(top_tracks))
+                    .commit();
                 vec![BrowserEvent::ArtistDetailsUpdated(id.clone())]
             }
             BrowserAction::SetArtistFollowedStatus(id, is_followed) if id == &self.id => {
@@ -1245,6 +1250,23 @@ mod tests {
         assert!(home.liked_status.contains_key("not-liked"));
         assert!(!home.liked_status.contains_key("unchecked"));
         assert!(matches!(events[..], [BrowserEvent::SavedTracksUpdated]));
+    }
+
+    #[test]
+    fn test_artist_top_tracks_loaded_again_are_not_listed_twice() {
+        let mut artist = ArtistState::new("artist".to_string());
+        let load = || {
+            Cow::Owned(BrowserAction::SetArtistTopTracks(
+                "artist".to_string(),
+                vec![make_track("a"), make_track("b")],
+            ))
+        };
+
+        artist.update_with(load());
+        // "Try Again" after a failed load reads the whole page again
+        artist.update_with(load());
+
+        assert_eq!(artist.top_tracks.partial_len(), 2);
     }
 
     #[test]

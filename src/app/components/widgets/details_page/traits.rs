@@ -59,6 +59,16 @@ pub trait PageModel: ProvidesApi {
     fn is_loaded(&self) -> bool {
         false
     }
+    /// The key this page's first reads report when they fail
+    /// (`dispatch_page_read`, `BrowserEvent::PageLoadFailed`). With a key,
+    /// the page offers "Try Again" instead of staying on its placeholders.
+    fn load_key(&self) -> Option<String> {
+        None
+    }
+    /// Load again after a failed load.
+    fn retry_load(&self) {
+        self.load_page_info();
+    }
 
     // The tracks it lists
 

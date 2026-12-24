@@ -79,6 +79,7 @@ src/app/components/widgets/card_list/card_view_menu.blp
 src/app/components/widgets/card_list/card_view_menu.rs
 src/app/components/widgets/details_page/header.blp
 src/app/components/widgets/details_page/details_section.blp
+src/app/components/widgets/details_page/details_page.blp
 src/app/components/widgets/track_list/track_row.blp
 src/app/components/widgets/selection/selection_toolbar.blp
 src/window.blp

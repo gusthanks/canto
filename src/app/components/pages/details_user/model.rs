@@ -8,8 +8,8 @@ use std::rc::Rc;
 
 use crate::app::components::DetailsPageModel;
 use crate::app::components::{
-    dispatch_api_read, playing_card, CardListModel, HasHeaderBarModel, HeaderImageShape,
-    ImageShape, PageModel, PinnedPageModel, PlayingCard, SimpleHeaderBarModel,
+    dispatch_api_read, dispatch_page_read, playing_card, CardListModel, HasHeaderBarModel,
+    HeaderImageShape, ImageShape, PageModel, PinnedPageModel, PlayingCard, SimpleHeaderBarModel,
 };
 use crate::app::models::*;
 use crate::app::state::{BrowserAction, BrowserEvent, CARD_BATCH_SIZE};
@@ -66,7 +66,8 @@ impl PageModel for UserDetailsModel {
         // User info: name and photo for the header.
         let id = self.id.clone();
         let info_api = api.clone();
-        dispatch_api_read(&self.dispatcher, move |tag| async move {
+        let page = self.load_key().unwrap_or_default();
+        dispatch_page_read(&self.dispatcher, page.clone(), move |tag| async move {
             info_api
                 .get_user(&id, tag)
                 .await
@@ -75,7 +76,7 @@ impl PageModel for UserDetailsModel {
 
         // Initial page of the user's public playlists (the card list).
         let id = self.id.clone();
-        dispatch_api_read(&self.dispatcher, move |tag| async move {
+        dispatch_page_read(&self.dispatcher, page, move |tag| async move {
             api.get_user_playlists(&id, 0, CARD_BATCH_SIZE, tag)
                 .await
                 .map(|page| BrowserAction::SetUserPlaylists(id, page.items).into())
@@ -116,6 +117,10 @@ impl PageModel for UserDetailsModel {
         self.app_model
             .map_state_opt(|s| s.browser.user_state(&self.id)?.user.as_ref())
             .is_some()
+    }
+
+    fn load_key(&self) -> Option<String> {
+        Some(format!("user:{}", self.id))
     }
 
     fn should_refresh_details(&self, event: &AppEvent) -> bool {

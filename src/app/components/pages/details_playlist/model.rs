@@ -12,7 +12,7 @@ use tokio::sync::oneshot;
 
 use crate::app::components::DetailsPageModel;
 use crate::app::components::{
-    dispatch_api_call, dispatch_api_call_many, dispatch_api_read, dispatch_api_read_with_fallback,
+    dispatch_api_call, dispatch_api_call_many, dispatch_api_read_with_fallback, dispatch_page_read,
     labels, refresh_playlist_cover, upload_playlist_cover, HasHeaderBarModel, HeaderImageShape,
     PageModel, PinnedPageModel, PlaylistForm, Saved, TrackListModel,
 };
@@ -168,7 +168,8 @@ impl PageModel for PlaylistDetailsModel {
         let api = self.app_model.api();
         let id = self.id.clone();
         let dispatcher = self.dispatcher.clone();
-        dispatch_api_read(&self.dispatcher, move |tag| async move {
+        let page = self.load_key().unwrap_or_default();
+        dispatch_page_read(&self.dispatcher, page, move |tag| async move {
             let (tracks_result, playlist_result) = futures::join!(
                 api.get_playlist_tracks(&id, 0, TRACKS_PAGE, tag),
                 api.get_playlist(&id, tag)
@@ -237,6 +238,10 @@ impl PageModel for PlaylistDetailsModel {
 
     fn is_loaded(&self) -> bool {
         self.get_playlist_info().is_some()
+    }
+
+    fn load_key(&self) -> Option<String> {
+        Some(format!("playlist:{}", self.id))
     }
 
     impl_source_page!();

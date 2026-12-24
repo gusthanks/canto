@@ -4,56 +4,85 @@ using Adw 1;
 // The header scrolls away with the content. maximum-size and
 // tightening-threshold match CLAMP_MAX_SIZE.
 template $DetailsPageWidget : Adw.Bin {
-  child: ScrolledWindow scrolled_window {
-    // 1 px under the card's top edge, which the page bar shares with what
-    // is under it at a fractional scale: songs scrolled up under the bar
-    // showed through that row (widget.rs, keep_top_edge_clean)
-    margin-top: 1;
-    hscrollbar-policy: never;
-    hexpand: true;
-    vexpand: true;
-
-    styles [
-      "details-page-scroll",
-    ]
-
-    child: Box scroll_child {
-      orientation: vertical;
-
-      styles [
-        "details-page",
-        "details-page-content",
-      ]
-
-      // Drags the window from the header
-      WindowHandle header_area {
-        child: Adw.Clamp {
-          maximum-size: 1600;
-          tightening-threshold: 1600;
-
-          styles [
-            "details-header-clamp",
-          ]
-
-          child: $DetailsHeaderWidget header {
-            hexpand: true;
-          };
-        };
-      }
-
-      Adw.Clamp {
-        maximum-size: 1600;
-        tightening-threshold: 1600;
+  child: Stack page_stack {
+    StackPage {
+      name: "page";
+      child: ScrolledWindow scrolled_window {
+        // 1 px under the card's top edge, which the page bar shares with what
+        // is under it at a fractional scale: songs scrolled up under the bar
+        // showed through that row (widget.rs, keep_top_edge_clean)
+        margin-top: 1;
+        hscrollbar-policy: never;
+        hexpand: true;
+        vexpand: true;
 
         styles [
-          "details-content-clamp",
+          "details-page-scroll",
         ]
 
-        child: Box content {
+        child: Box scroll_child {
           orientation: vertical;
-          hexpand: true;
+
+          styles [
+            "details-page",
+            "details-page-content",
+          ]
+
+          // Drags the window from the header
+          WindowHandle header_area {
+            child: Adw.Clamp {
+              maximum-size: 1600;
+              tightening-threshold: 1600;
+
+              styles [
+                "details-header-clamp",
+              ]
+
+              child: $DetailsHeaderWidget header {
+                hexpand: true;
+              };
+            };
+          }
+
+          Adw.Clamp {
+            maximum-size: 1600;
+            tightening-threshold: 1600;
+
+            styles [
+              "details-content-clamp",
+            ]
+
+            child: Box content {
+              orientation: vertical;
+              hexpand: true;
+            };
+          }
         };
-      }
-    };
+      };
+    }
+
+    // The page's first read failed (BrowserEvent::PageLoadFailed): in place
+    // of placeholders that would never fill, it says so and offers to load
+    // again (widget.rs, show_load_failed)
+    StackPage {
+      name: "failed";
+      child: Adw.StatusPage {
+        icon-name: "dialog-warning-symbolic";
+        /* Translators: Title shown in place of a page (an album, an artist, a playlist) that could not be loaded. */
+        title: _("Couldn't Load This Page");
+        /* Translators: Shown under "Couldn't Load This Page", above the "Try Again" button. */
+        description: _("Check your connection and try again.");
+
+        child: Button retry_button {
+          label: _("Try Again");
+          halign: center;
+
+          styles [
+            "pill",
+            "suggested-action",
+          ]
+        };
+      };
+    }
   };
 }

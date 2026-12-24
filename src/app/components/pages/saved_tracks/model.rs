@@ -9,8 +9,8 @@ use std::rc::Rc;
 use crate::{impl_source_page, impl_source_track_list, impl_track_list_model_base};
 
 use crate::app::components::{
-    dispatch_api_read, HasHeaderBarModel, HeaderImageShape, PageModel, PinnedPageModel,
-    TrackListModel,
+    dispatch_api_read, dispatch_page_read, HasHeaderBarModel, HeaderImageShape, PageModel,
+    PinnedPageModel, TrackListModel,
 };
 use crate::app::components::{labels, DetailsPageModel};
 use crate::app::models::*;
@@ -32,6 +32,9 @@ impl Deref for SavedTracksModel {
     }
 }
 
+/// The key a failed first load of Liked Songs reports.
+const LOAD_KEY: &str = "saved_tracks";
+
 impl HasHeaderBarModel for SavedTracksModel {}
 
 impl PinnedPageModel for SavedTracksModel {}
@@ -46,11 +49,15 @@ impl SavedTracksModel {
     /// Called on login to load the initial batch of saved tracks.
     pub fn load_initial(&self) {
         let api = self.app_model.api();
-        dispatch_api_read(&self.dispatcher, move |tag| async move {
-            api.get_saved_tracks(0, 50, tag)
-                .await
-                .map(|song_batch| BrowserAction::SetSavedTracks(Box::new(song_batch)).into())
-        });
+        dispatch_page_read(
+            &self.dispatcher,
+            LOAD_KEY.to_string(),
+            move |tag| async move {
+                api.get_saved_tracks(0, 50, tag)
+                    .await
+                    .map(|song_batch| BrowserAction::SetSavedTracks(Box::new(song_batch)).into())
+            },
+        );
     }
 }
 
@@ -121,6 +128,14 @@ impl PageModel for SavedTracksModel {
 
     fn is_loaded(&self) -> bool {
         true
+    }
+
+    fn load_key(&self) -> Option<String> {
+        Some(LOAD_KEY.to_string())
+    }
+
+    fn retry_load(&self) {
+        self.load_initial();
     }
 
     impl_source_page!();

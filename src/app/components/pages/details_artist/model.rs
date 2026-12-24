@@ -8,8 +8,9 @@ use std::rc::Rc;
 
 use crate::app::components::DetailsPageModel;
 use crate::app::components::{
-    dispatch_api_call, dispatch_api_read, labels, playing_card, CardListModel, HasHeaderBarModel,
-    HeaderImageShape, ImageShape, PageModel, PinnedPageModel, PlayingCard, TrackListModel,
+    dispatch_api_call, dispatch_api_read, dispatch_page_read, labels, playing_card, CardListModel,
+    HasHeaderBarModel, HeaderImageShape, ImageShape, PageModel, PinnedPageModel, PlayingCard,
+    TrackListModel,
 };
 use crate::app::models::*;
 use crate::app::state::Route;
@@ -73,7 +74,8 @@ impl PageModel for ArtistDetailsModel {
 
         let id = self.id.clone();
         let info_api = api.clone();
-        dispatch_api_read(&self.dispatcher, move |tag| async move {
+        let page = self.load_key().unwrap_or_default();
+        dispatch_page_read(&self.dispatcher, page.clone(), move |tag| async move {
             match info_api.get_artist(&id, tag).await {
                 Ok(artist) => Ok(BrowserAction::SetArtistInfo(Box::new(artist)).into()),
                 Err(DomainError::ClientError { status: 400, .. })
@@ -87,7 +89,7 @@ impl PageModel for ArtistDetailsModel {
         // Initial album releases (the card list).
         let id = self.id.clone();
         let releases_api = api.clone();
-        dispatch_api_read(&self.dispatcher, move |tag| async move {
+        dispatch_page_read(&self.dispatcher, page.clone(), move |tag| async move {
             releases_api
                 .get_artist_albums(&id, 0, CARD_BATCH_SIZE, tag)
                 .await
@@ -97,7 +99,7 @@ impl PageModel for ArtistDetailsModel {
         // Top tracks (the playlist).
         let id = self.id.clone();
         let tracks_api = api.clone();
-        dispatch_api_read(&self.dispatcher, move |tag| async move {
+        dispatch_page_read(&self.dispatcher, page, move |tag| async move {
             tracks_api
                 .get_artist_top_tracks(&id, tag)
                 .await
@@ -145,6 +147,10 @@ impl PageModel for ArtistDetailsModel {
         self.app_model
             .map_state_opt(|s| s.browser.artist_state(&self.id)?.artist.as_ref())
             .is_some()
+    }
+
+    fn load_key(&self) -> Option<String> {
+        Some(format!("artist:{}", self.id))
     }
 
     impl_source_page!();

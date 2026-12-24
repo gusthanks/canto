@@ -325,6 +325,15 @@ Files: `src/app/components/shell/utility_panel/` (tabs and frame) and
   `src/app/components/widgets/details_page/artwork_viewer.rs`) with high-res
   artwork over a dark tinted backdrop, closed with `Esc`, backdrop click, or the
   close button.
+- A page whose first read fails says so: its model reads through
+  `dispatch_page_read` with its `load_key`, a failure becomes
+  `BrowserEvent::PageLoadFailed`, and `DetailsPageComponent` switches
+  `page_stack` (`src/app/components/widgets/details_page/details_page.blp`)
+  to "Couldn't Load This Page" with a "Try Again" button (`show_load_failed`,
+  `connect_retry`, which calls the model's `retry_load`). Album, artist,
+  playlist, user and Liked Songs pages have a key; a read that only waits for
+  the login (`NoToken`) is not a failure. Test:
+  `assert_page_that_fails_to_load_offers_a_retry` (`library.rs`).
 - An artist's releases are filtered by buttons under "Releases"
   (`FilterChips` in `src/app/components/widgets/card_list/filter_chips.rs`,
   pills with `library-filter` in a `filter-chips` row, built by

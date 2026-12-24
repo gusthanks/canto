@@ -26,6 +26,14 @@ impl SavedTracks {
     }
 }
 
+#[cfg(test)]
+impl SavedTracks {
+    /// Whether the page shows "Couldn't Load This Page", and its button.
+    pub(crate) fn load_failed_for_tests(&self) -> (bool, gtk::Button) {
+        self.component.page_for_tests().load_failed_for_tests()
+    }
+}
+
 impl Component for SavedTracks {
     fn get_root_widget(&self) -> &gtk::Widget {
         self.component.get_root_widget()
@@ -38,6 +46,7 @@ impl Component for SavedTracks {
 impl EventListener for SavedTracks {
     fn on_event(&mut self, event: &AppEvent) {
         if let AppEvent::LoginEvent(LoginEvent::LoginCompleted) = event {
+            self.component.hide_load_failed();
             self.model.load_initial();
         }
         self.component.handle_event(event);

@@ -22,6 +22,10 @@ mod imp {
     #[template(resource = "/io/github/gusthanks/Canto/components/details_page.ui")]
     pub struct DetailsPageWidget {
         #[template_child]
+        pub page_stack: TemplateChild<gtk::Stack>,
+        #[template_child]
+        pub retry_button: TemplateChild<gtk::Button>,
+        #[template_child]
         pub scrolled_window: TemplateChild<gtk::ScrolledWindow>,
         #[template_child]
         pub scroll_child: TemplateChild<gtk::Box>,
@@ -58,6 +62,10 @@ glib::wrapper! {
         @extends gtk::Widget, libadwaita::Bin,
         @implements gtk::Accessible, gtk::Buildable, gtk::ConstraintTarget;
 }
+
+/// `page_stack`'s pages (`details_page.blp`).
+const PAGE: &str = "page";
+const PAGE_FAILED: &str = "failed";
 
 /// Gives the page's root the scrolling content's tint while the bar over it
 /// is see-through (scrolled less than half the header), none after.
@@ -229,6 +237,43 @@ impl DetailsPage {
             .imp()
             .scroll_child
             .add_css_class("details-page--loaded");
+    }
+
+    // A failed first load
+
+    /// In place of placeholders that would never fill: says the page could
+    /// not be loaded and offers "Try Again".
+    pub fn show_load_failed(&self) {
+        self.widget
+            .imp()
+            .page_stack
+            .set_visible_child_name(PAGE_FAILED);
+    }
+
+    /// Back to the page itself (its placeholders, until the data arrives).
+    pub fn hide_load_failed(&self) {
+        self.widget.imp().page_stack.set_visible_child_name(PAGE);
+    }
+
+    /// "Try Again": shows the page again, then calls `f` to load it.
+    pub fn connect_retry<F: Fn() + 'static>(&self, f: F) {
+        let stack = self.widget.imp().page_stack.downgrade();
+        self.widget.imp().retry_button.connect_clicked(move |_| {
+            if let Some(stack) = stack.upgrade() {
+                stack.set_visible_child_name(PAGE);
+            }
+            f()
+        });
+    }
+
+    /// Whether the page shows its "Couldn't Load" state, and its button.
+    #[cfg(test)]
+    pub(crate) fn load_failed_for_tests(&self) -> (bool, gtk::Button) {
+        let imp = self.widget.imp();
+        (
+            imp.page_stack.visible_child_name().as_deref() == Some(PAGE_FAILED),
+            imp.retry_button.get(),
+        )
     }
 
     // Scroll callbacks

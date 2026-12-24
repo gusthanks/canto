@@ -7,8 +7,8 @@ use std::rc::Rc;
 
 use crate::app::components::DetailsPageModel;
 use crate::app::components::{
-    dispatch_api_call, dispatch_api_read, dispatch_api_read_with_fallback, labels,
-    HasHeaderBarModel, HeaderImageShape, PageModel, PinnedPageModel, TrackListModel,
+    dispatch_api_call, dispatch_api_read, dispatch_api_read_with_fallback, dispatch_page_read,
+    labels, HasHeaderBarModel, HeaderImageShape, PageModel, PinnedPageModel, TrackListModel,
 };
 use crate::app::models::*;
 use crate::app::state::Route;
@@ -86,7 +86,8 @@ impl PageModel for DetailsModel {
         // A 400/404 means the album does not exist, so leave it.
         let id = self.id.clone();
         let info_api = api.clone();
-        dispatch_api_read(&self.dispatcher, move |tag| async move {
+        let page = self.load_key().unwrap_or_default();
+        dispatch_page_read(&self.dispatcher, page.clone(), move |tag| async move {
             match info_api.get_album(&id, tag).await {
                 Ok(album) => Ok(BrowserAction::SetAlbumInfo(Box::new(album)).into()),
                 Err(DomainError::ClientError { status: 400, .. })
@@ -101,7 +102,7 @@ impl PageModel for DetailsModel {
         // album metadata.
         let id = self.id.clone();
         let tracks_api = api.clone();
-        dispatch_api_read(&self.dispatcher, move |tag| async move {
+        dispatch_page_read(&self.dispatcher, page, move |tag| async move {
             tracks_api
                 .get_album_tracks(&id, 0, CARD_BATCH_SIZE, tag)
                 .await
@@ -158,6 +159,10 @@ impl PageModel for DetailsModel {
 
     fn is_loaded(&self) -> bool {
         self.get_album_info().is_some()
+    }
+
+    fn load_key(&self) -> Option<String> {
+        Some(format!("album:{}", self.id))
     }
 
     impl_source_page!();

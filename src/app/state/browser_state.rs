@@ -83,6 +83,8 @@ pub enum BrowserAction {
     UnsavePlaylist(String),
     ConsumeNextPage(PaginationTarget),
     PageRequestFailed(PaginationTarget, usize),
+    /// A page's first read failed: the key is the page's `load_key`.
+    PageLoadFailed(String),
     ChangeCardLayout(CardLayout),
     ChangeCardSize(CardSize),
     ChangeSortOrder(String, SortOrder),
@@ -129,6 +131,8 @@ pub enum BrowserEvent {
     UserDetailsUpdated(String),
     SavedTracksUpdated,
     SavedArtistsUpdated,
+    /// A page could not load: it offers to try again (key: its `load_key`).
+    PageLoadFailed(String),
 }
 
 impl From<BrowserEvent> for AppEvent {
@@ -373,6 +377,9 @@ impl UpdatableState for BrowserState {
             }
             BrowserAction::NotifyPinnedPlaylistsUpdated => {
                 vec![BrowserEvent::PinnedPlaylistsUpdated]
+            }
+            BrowserAction::PageLoadFailed(page) => {
+                vec![BrowserEvent::PageLoadFailed(page.clone())]
             }
             _ => {
                 let mut events = self.record_title(action_ref);

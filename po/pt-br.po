@@ -2423,6 +2423,7 @@ msgstr "Não deu para falar com o Spotify. Seu login continua guardado: confira 
 
 #. Translators: Button that repeats something that just failed for lack of a connection.
 #: src/app/components/pages/login/login.blp
+#: src/app/components/widgets/details_page/details_page.blp
 msgid "Try Again"
 msgstr "Tentar de novo"
 
@@ -3628,6 +3629,16 @@ msgstr "Filtros"
 #: src/app/components/widgets/card_list/card_view_menu.rs
 msgid "Shuffle Again"
 msgstr "Embaralhar de novo"
+
+#. Translators: Title shown in place of a page (an album, an artist, a playlist) that could not be loaded.
+#: src/app/components/widgets/details_page/details_page.blp
+msgid "Couldn't Load This Page"
+msgstr "Não deu para carregar esta página"
+
+#. Translators: Shown under "Couldn't Load This Page", above the "Try Again" button.
+#: src/app/components/widgets/details_page/details_page.blp
+msgid "Check your connection and try again."
+msgstr "Confira a conexão e tente de novo."
 
 #: src/app/components/widgets/selection/selection_toolbar.blp
 msgid "Remove"
