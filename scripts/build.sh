@@ -18,7 +18,7 @@ set -euo pipefail
 #   --prefix PATH     Install prefix (default: $HOME/.local)
 #   --builddir DIR    Build directory name (default: build)
 #   --offline         Build in offline mode (no network fetches)
-#   --reconfigure     Force reconfigure even if build dir exists
+#   --reconfigure     Accepted for old habits: an existing build dir is always reconfigured
 #   --features LIST   Comma-separated list of features to enable
 #   --install         Install after building (dev/release only)
 
@@ -28,7 +28,6 @@ REPO_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 BUILD_DIR="build"
 PREFIX="$HOME/.local"
 OFFLINE="false"
-RECONFIGURE=0
 FEATURES=""
 INSTALL=0
 
@@ -76,7 +75,6 @@ while [[ $# -gt 0 ]]; do
             shift
             ;;
         --reconfigure)
-            RECONFIGURE=1
             shift
             ;;
         --features)
@@ -116,12 +114,10 @@ setup_build() {
         setup_args+=("-Dfeatures=$FEATURES")
     fi
 
+    # An existing build dir is always reconfigured, so a changed build type or
+    # feature list takes effect; --reconfigure is accepted and changes nothing.
     if [[ -d "$BUILD_PATH" ]]; then
-        if [[ "$RECONFIGURE" -eq 1 ]]; then
-            setup_args+=("--reconfigure")
-        else
-            setup_args+=("--reconfigure")
-        fi
+        setup_args+=("--reconfigure")
     fi
 
     echo "==> Configuring ($buildtype)..."
