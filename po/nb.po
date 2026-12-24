@@ -959,9 +959,7 @@ msgid "1. Open the Spotify Soloist Dashboard below and create a free API key."
 msgstr ""
 
 #: src/app/components/pages/settings/settings.rs
-msgid ""
-"2. In Canto, go to Preferences → Audio → Spotify Soloist, paste the key into "
-"Soloist API Key, and press Apply."
+msgid "2. Paste the key below and press Apply."
 msgstr ""
 
 #: src/app/components/pages/settings/settings.rs

@@ -1555,7 +1555,12 @@ impl SettingsDialog {
         let weak_self = self.downgrade();
         imp.soloist_guide_button.connect_clicked(move |_| {
             if let Some(dialog) = weak_self.upgrade() {
-                present_soloist_guide_dialog(&dialog, false);
+                let weak_dialog = dialog.downgrade();
+                present_soloist_guide_dialog(&dialog, false, move || {
+                    if let Some(dialog) = weak_dialog.upgrade() {
+                        dialog.soloist_key_saved();
+                    }
+                });
             }
         });
 
@@ -1576,12 +1581,7 @@ impl SettingsDialog {
                     return;
                 };
                 match stored {
-                    Ok(Ok(())) => {
-                        dialog.refresh_soloist_status();
-                        if let Some(cb) = dialog.imp().soloist_key_changed.0.borrow().as_ref() {
-                            cb();
-                        }
-                    }
+                    Ok(Ok(())) => dialog.soloist_key_saved(),
                     other => {
                         if let Ok(Err(e)) = &other {
                             warn!("couldn't save the Soloist key: {e}");
@@ -1596,6 +1596,15 @@ impl SettingsDialog {
         });
 
         self.refresh_soloist_status();
+    }
+
+    /// After a key was saved or removed, here or in the guide: shows the new
+    /// status and tells the rest of the app.
+    fn soloist_key_saved(&self) {
+        self.refresh_soloist_status();
+        if let Some(cb) = self.imp().soloist_key_changed.0.borrow().as_ref() {
+            cb();
+        }
     }
 
     fn refresh_soloist_status(&self) {
@@ -1949,6 +1958,17 @@ impl Settings {
         self.show_self();
     }
 
+    /// The Soloist guide over the main window, as the banner opens it. A key
+    /// saved there counts like one saved in Preferences.
+    pub fn show_soloist_guide(&self) {
+        let weak_dialog = self.settings_dialog.downgrade();
+        present_soloist_guide_dialog(&self.parent, true, move || {
+            if let Some(dialog) = weak_dialog.upgrade() {
+                dialog.soloist_key_saved();
+            }
+        });
+    }
+
     pub fn show_integrations(&self) {
         self.settings_dialog.set_visible_page_name("integrations");
         self.show_self();
@@ -2181,12 +2201,88 @@ fn present_scrobbling_guide_dialog(parent: &SettingsDialog) {
     dialog.present(Some(parent));
 }
 
+/// The key field of the Soloist guide, with a line under it for a failed save.
+/// The key is saved right here: the guide used to send the user to Preferences
+/// for it, two windows away from the step they were reading.
+fn soloist_guide_key_row(on_key_saved: impl Fn() + 'static) -> gtk::Box {
+    let saved_title = || gettext("Soloist API Key (saved; type a new one to replace it)");
+    let entry = libadwaita::PasswordEntryRow::builder()
+        .title(gettext("Soloist API Key"))
+        .show_apply_button(true)
+        .build();
+    let list = gtk::ListBox::new();
+    list.set_selection_mode(gtk::SelectionMode::None);
+    list.add_css_class("boxed-list");
+    list.append(&entry);
+
+    let status = make_guide_step_label("");
+    status.add_css_class("caption");
+    status.add_css_class("error");
+    status.set_visible(false);
+
+    // A key saved earlier (from Preferences, or the last time the guide was open)
+    let weak_entry = entry.downgrade();
+    glib::spawn_future_local(async move {
+        let saved = gio::spawn_blocking(canto_auth::soloist_key::is_saved_blocking)
+            .await
+            .unwrap_or(false);
+        if let Some(entry) = weak_entry.upgrade().filter(|_| saved) {
+            entry.set_title(&saved_title());
+        }
+    });
+
+    let on_key_saved = Rc::new(on_key_saved);
+    let weak_status = status.downgrade();
+    entry.connect_apply(move |entry| {
+        let key = entry.text().trim().to_string();
+        if key.is_empty() {
+            // Preferences removes the key on an empty Apply; a guide does not
+            return;
+        }
+        entry.set_sensitive(false);
+        let entry = entry.clone();
+        let weak_status = weak_status.clone();
+        let on_key_saved = Rc::clone(&on_key_saved);
+        glib::spawn_future_local(async move {
+            let stored = gio::spawn_blocking(move || {
+                canto_auth::soloist_key::store_blocking(&key).map_err(|e| e.to_string())
+            })
+            .await;
+            entry.set_sensitive(true);
+            let Some(status) = weak_status.upgrade() else {
+                return;
+            };
+            match stored {
+                Ok(Ok(())) => {
+                    entry.set_text("");
+                    entry.set_title(&saved_title());
+                    status.set_visible(false);
+                    on_key_saved();
+                }
+                other => {
+                    if let Ok(Err(e)) = &other {
+                        warn!("couldn't save the Soloist key: {e}");
+                    }
+                    status.set_label(&gettext("Couldn't save the key in the keyring"));
+                    status.set_visible(true);
+                }
+            }
+        });
+    });
+
+    let row = gtk::Box::new(gtk::Orientation::Vertical, 6);
+    row.append(&list);
+    row.append(&status);
+    row
+}
+
 /// The body of the Spotify Soloist setup guide (kept apart from the dialog so
 /// GTK tests can inspect it).
 fn soloist_guide_content(
     auto_download: crate::connect::soloist::AutoDownloadSupport,
     show_open_settings: bool,
     on_open_settings: impl Fn() + 'static,
+    on_key_saved: impl Fn() + 'static,
     on_close: impl Fn() + 'static,
 ) -> gtk::Box {
     let content = gtk::Box::new(gtk::Orientation::Vertical, 12);
@@ -2202,8 +2298,9 @@ fn soloist_guide_content(
         "1. Open the Spotify Soloist Dashboard below and create a free API key.",
     )));
     content.append(&make_guide_step_label(&gettext(
-        "2. In Canto, go to Preferences → Audio → Spotify Soloist, paste the key into Soloist API Key, and press Apply.",
+        "2. Paste the key below and press Apply.",
     )));
+    content.append(&soloist_guide_key_row(on_key_saved));
     let step3 = match auto_download {
         crate::connect::soloist::AutoDownloadSupport::UnsupportedArch => gettext(
             "3. Automatic download is only available on x86_64. Install Soloist manually in PATH or set CANTO_SOLOIST_CMD, then press play and pick “Canto” once in Spotify on your phone to link it.",
@@ -2245,6 +2342,7 @@ fn build_soloist_guide_dialog(
     parent: &impl IsA<gtk::Widget>,
     auto_download: crate::connect::soloist::AutoDownloadSupport,
     show_open_settings: bool,
+    on_key_saved: impl Fn() + 'static,
 ) -> libadwaita::Dialog {
     let dialog = libadwaita::Dialog::builder()
         .title(gettext("Set Up Spotify Soloist"))
@@ -2269,6 +2367,7 @@ fn build_soloist_guide_dialog(
         auto_download,
         show_open_settings,
         on_open_settings,
+        on_key_saved,
         move || {
             if let Some(d) = weak_dialog.upgrade() {
                 d.close();
@@ -2281,11 +2380,17 @@ fn build_soloist_guide_dialog(
 }
 
 /// Opens the step-by-step Spotify Soloist setup guide over `parent`.
-pub fn present_soloist_guide_dialog(parent: &impl IsA<gtk::Widget>, show_open_settings: bool) {
+/// `on_key_saved` runs after the user saves a key in the guide itself.
+pub fn present_soloist_guide_dialog(
+    parent: &impl IsA<gtk::Widget>,
+    show_open_settings: bool,
+    on_key_saved: impl Fn() + 'static,
+) {
     let dialog = build_soloist_guide_dialog(
         parent,
         crate::connect::soloist::auto_download_support(),
         show_open_settings,
+        on_key_saved,
     );
     dialog.present(Some(parent));
 }
@@ -2296,7 +2401,7 @@ pub(crate) fn soloist_guide_dialog_for_tests(
     auto_download: crate::connect::soloist::AutoDownloadSupport,
     show_open_settings: bool,
 ) -> libadwaita::Dialog {
-    build_soloist_guide_dialog(parent, auto_download, show_open_settings)
+    build_soloist_guide_dialog(parent, auto_download, show_open_settings, || {})
 }
 
 #[cfg(test)]
@@ -2304,5 +2409,5 @@ pub(crate) fn soloist_guide_for_tests(
     auto_download: crate::connect::soloist::AutoDownloadSupport,
     show_open_settings: bool,
 ) -> gtk::Widget {
-    soloist_guide_content(auto_download, show_open_settings, || {}, || {}).upcast()
+    soloist_guide_content(auto_download, show_open_settings, || {}, || {}, || {}).upcast()
 }

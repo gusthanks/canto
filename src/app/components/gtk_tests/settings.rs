@@ -420,7 +420,7 @@ fn assert_preferences_pages_and_search() {
 fn assert_soloist_guide_and_banner() {
     use crate::connect::soloist::AutoDownloadSupport;
     use gio::prelude::ActionMapExt;
-    use libadwaita::prelude::AdwDialogExt;
+    use libadwaita::prelude::{AdwDialogExt, EntryRowExt, PreferencesRowExt};
     force_dark();
     no_animations();
 
@@ -473,6 +473,32 @@ fn assert_soloist_guide_and_banner() {
             && x86_buttons.iter().any(|b| b == "Soloist Settings")
             && x86_buttons.iter().any(|b| b == "Open Dashboard"),
         format!("labels={:?}, buttons={:?}", x86_labels, x86_buttons),
+    );
+
+    // The key is typed in the guide itself, not two windows away in Preferences
+    fn find_key_row(root: &gtk::Widget) -> Option<libadwaita::PasswordEntryRow> {
+        let mut stack = vec![root.clone()];
+        while let Some(w) = stack.pop() {
+            if let Some(row) = w.downcast_ref::<libadwaita::PasswordEntryRow>() {
+                return Some(row.clone());
+            }
+            let mut child = w.first_child();
+            while let Some(c) = child {
+                child = c.next_sibling();
+                stack.push(c);
+            }
+        }
+        None
+    }
+    let key_row = find_key_row(&x86_guide);
+    check(
+        "Soloist guide has the key field with an Apply button, and step 2 points to it",
+        key_row
+            .as_ref()
+            .is_some_and(|row| row.shows_apply_button() && row.title().contains("Soloist API Key"))
+            && x86_labels.iter().any(|t| t.contains("Paste the key below"))
+            && !x86_labels.iter().any(|t| t.contains("Preferences → Audio")),
+        format!("key row={}, labels={:?}", key_row.is_some(), x86_labels),
     );
 
     let arm_guide = crate::app::components::soloist_guide_for_tests(

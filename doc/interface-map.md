@@ -409,7 +409,9 @@ Files: `src/app/components/shell/utility_panel/` (tabs and frame) and
   `soloist_banner_revealer` under `top_bar` in `src/window.blp` shows a
   dismissible contextual banner (`should_show_soloist_banner` in
   `src/app/components/shell/window/mod.rs`) whose action (`win.soloist-guide`)
-  opens `present_soloist_guide_dialog`. On non-x86_64 architectures,
+  opens `present_soloist_guide_dialog` through `show_soloist_guide`. The guide
+  carries its own key field (`soloist_guide_key_row`), so the key is saved
+  without a trip to Preferences. On non-x86_64 architectures,
   `status_text` in `src/connect/soloist.rs` notes that automatic downloads are
   unavailable.
 - Login (`src/app/components/pages/login/login.blp`, `login.rs`,

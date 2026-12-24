@@ -65,15 +65,12 @@ impl UserMenu {
             integrations_action
         });
 
+        let settings_guide = Rc::clone(&settings);
         parent.add_action(&{
             let soloist_guide_action = SimpleAction::new("soloist-guide", None);
-            soloist_guide_action.connect_activate(clone!(
-                #[weak]
-                parent,
-                move |_, _| {
-                    crate::app::components::present_soloist_guide_dialog(&parent, true);
-                }
-            ));
+            soloist_guide_action.connect_activate(move |_, _| {
+                settings_guide.show_soloist_guide();
+            });
             soloist_guide_action
         });
 
