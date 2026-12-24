@@ -191,6 +191,81 @@ jobs:
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
 
+  # The real app, installed and opened with a folder of generated music: it
+  # must show its window with no login, stay up and quit when asked. The
+  # numbers at rest and the screenshots are for comparing one run with another.
+  open:
+    name: "App opens, numbers at rest"
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    container:
+      image: fedora:44
+    env:
+      LANG: C.UTF-8
+    steps:
+      - name: Install the build and run dependencies
+        run: |
+          dnf install -y \
+            git-core meson ninja-build cargo rust gcc pkgconf-pkg-config \
+            gtk4-devel libadwaita-devel glib2-devel openssl-devel \
+            alsa-lib-devel pulseaudio-libs-devel gettext-devel \
+            blueprint-compiler desktop-file-utils libxml2 python3 dbus-daemon \
+            util-linux adwaita-sans-fonts adwaita-mono-fonts \
+            xorg-x11-server-Xvfb xdotool ImageMagick sox flac
+
+      - uses: actions/checkout@v7
+
+      - name: Build and install the release
+        run: |
+          meson setup build -Dbuildtype=release -Doffline=false --prefix=/usr/local
+          ninja -C build install
+
+      - name: Open the app, measure it at rest, take screenshots
+        run: scripts/perf/open-idle.sh "$RUNNER_TEMP/app-open"
+
+      - name: Summarize
+        if: always()
+        run: |
+          out="$RUNNER_TEMP/app-open"
+          {
+            echo "### App open, at rest"
+            echo
+            if [ -f "$out/numbers.json" ]; then
+              echo '```json'
+              cat "$out/numbers.json"
+              echo '```'
+              echo
+              echo "Screenshots in the app-open artifact."
+            else
+              echo "The app did not get as far as the numbers."
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+          # The sheet of screenshots as text, for whoever reads the run through
+          # the API and cannot download artifacts: base64 -d gives the JPEG back
+          if [ -f "$out/sheet.jpg" ]; then
+            echo "::group::sheet.jpg in base64"
+            base64 -w 160 "$out/sheet.jpg"
+            echo "::endgroup::"
+          fi
+
+      - name: Show the app's logs after a failure
+        if: failure()
+        run: |
+          for log in "$RUNNER_TEMP"/app-open/*.log; do
+            [ -f "$log" ] || continue
+            echo "::group::$(basename "$log")"
+            tail -n 400 "$log"
+            echo "::endgroup::"
+          done
+
+      - name: Upload the numbers and the screenshots
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: app-open
+          path: ${{ runner.temp }}/app-open
+          if-no-files-found: warn
+
   # The release build, as a user gets it. Both architectures before a merge
   # into main; x86_64 alone on a branch push.
   flatpak:
