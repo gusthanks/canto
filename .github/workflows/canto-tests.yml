@@ -1,0 +1,154 @@
+name: canto-tests
+
+# Compiles Canto and runs its tests on every push to a working branch and on
+# every pull request. canto-quality checks style; this checks that the code
+# builds and behaves, and publishes the test renders and the sizes.
+#
+# A branch with an open pull request runs twice: once for the pushed commit and
+# once for that commit merged into the target branch.
+on:
+  push:
+    branches: [main, development, "canto/**", "claude/**"]
+  pull_request:
+    branches: [main, development]
+  workflow_dispatch:
+
+# A new push to the same branch or pull request replaces the run in progress
+concurrency:
+  group: canto-tests-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  app:
+    name: "App tests"
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    # Fedora 44 ships the GTK 4.22 and libadwaita 1.9 that Canto needs
+    container:
+      image: fedora:44
+    env:
+      LANG: C.UTF-8
+    steps:
+      # git first, so the checkout is a real clone. The fonts are the ones GNOME
+      # uses, so the renders look like the app.
+      - name: Install the build and test dependencies
+        run: |
+          dnf install -y \
+            git-core meson ninja-build cargo rust gcc pkgconf-pkg-config \
+            gtk4-devel libadwaita-devel glib2-devel openssl-devel \
+            alsa-lib-devel pulseaudio-libs-devel gettext-devel \
+            blueprint-compiler libxml2 python3 dbus-daemon util-linux \
+            adwaita-sans-fonts adwaita-mono-fonts
+
+      - uses: actions/checkout@v7
+
+      - name: Set the output folders
+        run: |
+          {
+            echo "CANTO_OUT=$RUNNER_TEMP/canto-out"
+            echo "CANTO_RENDERS=$RUNNER_TEMP/gtk-renders"
+            echo "XDG_RUNTIME_DIR=$RUNNER_TEMP/runtime"
+          } >> "$GITHUB_ENV"
+          mkdir -p -m 700 "$RUNNER_TEMP/runtime"
+          rustc --version
+          pkg-config --modversion gtk4 libadwaita-1
+
+      # Writes src/config.rs and prepares the UI resources' build
+      - name: Configure
+        run: meson setup build -Dbuildtype=debug -Doffline=false
+
+      - name: Compile the app and its tests, no warnings allowed
+        run: scripts/dev/check.sh
+
+      - name: Build the UI resources
+        run: ninja -C build src/canto.gresource
+
+      - name: Run the GTK tests, with renders
+        run: scripts/dev/gtk-tests.sh --dump "$CANTO_RENDERS"
+
+      - name: Run the app test suite
+        run: scripts/dev/tests.sh
+
+      - name: Summarize
+        if: always()
+        run: |
+          {
+            echo "### App tests"
+            echo
+            echo '```'
+            grep -h '^test result' "$CANTO_OUT/gtk-tests.log" "$CANTO_OUT/tests.log" 2>/dev/null \
+              || echo "no test ran"
+            echo '```'
+            echo
+            echo "$(find "$CANTO_RENDERS" -name '*.png' 2>/dev/null | wc -l) PNG renders in the gtk-renders artifact."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload the GTK renders
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: gtk-renders
+          path: ${{ env.CANTO_RENDERS }}
+          if-no-files-found: warn
+
+      - name: Upload the logs
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: app-test-logs
+          path: ${{ env.CANTO_OUT }}
+          if-no-files-found: warn
+
+  crates:
+    name: "Crate tests"
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    container:
+      image: fedora:44
+    env:
+      LANG: C.UTF-8
+    steps:
+      - name: Install the build and test dependencies
+        run: |
+          dnf install -y \
+            git-core cargo rust gcc pkgconf-pkg-config \
+            gtk4-devel glib2-devel openssl-devel \
+            alsa-lib-devel pulseaudio-libs-devel gettext-devel dbus-daemon
+
+      - uses: actions/checkout@v7
+
+      # Every crate but the app (the job above) and the generated Web API
+      # crate, which has no tests. A private D-Bus session, because the
+      # canto-auth tests reach for a keyring.
+      - name: Run the crates' tests
+        run: |
+          set -o pipefail
+          dbus-run-session -- cargo test --workspace --exclude canto --exclude spotify-api --color never 2>&1 \
+            | tee "$RUNNER_TEMP/crate-tests.log"
+
+      - name: Summarize
+        if: always()
+        run: |
+          {
+            echo "### Crate tests"
+            echo
+            echo '```'
+            grep -E '^( +Running|test result)' "$RUNNER_TEMP/crate-tests.log" 2>/dev/null \
+              || echo "no test ran"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  # The release build, as a user gets it. Both architectures before a merge
+  # into main; x86_64 alone on a branch push.
+  flatpak:
+    uses: ./.github/workflows/canto-flatpak.yml
+    with:
+      manifest: flatpak/io.github.gusthanks.Canto.json
+      arches: ${{ github.event_name == 'pull_request' && github.base_ref == 'main' && '["x86_64", "aarch64"]' || '["x86_64"]' }}
