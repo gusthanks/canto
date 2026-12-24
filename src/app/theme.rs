@@ -235,25 +235,61 @@ impl ThemePalette {
     }
 }
 
-fn xdg_state_home() -> PathBuf {
-    std::env::var_os("XDG_STATE_HOME")
-        .filter(|v| !v.is_empty())
+/// Where the desktop's own theme tools (Omarchy, matugen, pywal, wallust) keep
+/// an XDG base directory: `own` is this process's `XDG_*_HOME`, `host` its
+/// `HOST_XDG_*_HOME`, `default` the fallback under `home`.
+///
+/// Inside a Flatpak, `XDG_*_HOME` point into `~/.var/app/<id>/`, where none of
+/// those tools write, so the sandbox's own value is never the answer there.
+/// Flatpak passes the host's value as `HOST_XDG_*_HOME` when the host sets one;
+/// otherwise the host uses the default. The folders themselves only reach the
+/// sandbox through the read-only `--filesystem` entries of the two manifests
+/// in `flatpak/`: a palette path added here needs an entry there.
+fn desktop_xdg_dir(
+    sandboxed: bool,
+    own: Option<std::ffi::OsString>,
+    host: Option<std::ffi::OsString>,
+    home: &Path,
+    default: &str,
+) -> PathBuf {
+    let set = if sandboxed { host } else { own };
+    set.filter(|v| !v.is_empty())
         .map(PathBuf::from)
-        .unwrap_or_else(|| glib::home_dir().join(".local").join("state"))
+        .unwrap_or_else(|| home.join(default))
+}
+
+fn in_flatpak() -> bool {
+    Path::new("/.flatpak-info").exists()
+}
+
+fn xdg_state_home() -> PathBuf {
+    desktop_xdg_dir(
+        in_flatpak(),
+        std::env::var_os("XDG_STATE_HOME"),
+        std::env::var_os("HOST_XDG_STATE_HOME"),
+        &glib::home_dir(),
+        ".local/state",
+    )
 }
 
 fn xdg_cache_home() -> PathBuf {
-    std::env::var_os("XDG_CACHE_HOME")
-        .filter(|v| !v.is_empty())
-        .map(PathBuf::from)
-        .unwrap_or_else(|| glib::home_dir().join(".cache"))
+    desktop_xdg_dir(
+        in_flatpak(),
+        std::env::var_os("XDG_CACHE_HOME"),
+        std::env::var_os("HOST_XDG_CACHE_HOME"),
+        &glib::home_dir(),
+        ".cache",
+    )
 }
 
 fn xdg_config_home() -> PathBuf {
-    std::env::var_os("XDG_CONFIG_HOME")
-        .filter(|v| !v.is_empty())
-        .map(PathBuf::from)
-        .unwrap_or_else(|| glib::home_dir().join(".config"))
+    desktop_xdg_dir(
+        in_flatpak(),
+        std::env::var_os("XDG_CONFIG_HOME"),
+        std::env::var_os("HOST_XDG_CONFIG_HOME"),
+        &glib::home_dir(),
+        ".config",
+    )
 }
 
 pub fn omarchy_colors_path() -> PathBuf {
@@ -1742,6 +1778,47 @@ mod tests {
         ));
         std::fs::create_dir_all(&dir).expect("create test temp dir");
         dir
+    }
+
+    #[test]
+    fn desktop_xdg_dir_is_the_hosts_inside_a_flatpak() {
+        let home = Path::new("/home/u");
+        let dir = |sandboxed: bool, own: Option<&str>, host: Option<&str>| {
+            desktop_xdg_dir(
+                sandboxed,
+                own.map(Into::into),
+                host.map(Into::into),
+                home,
+                ".local/state",
+            )
+        };
+        let sandbox_own = Some("/home/u/.var/app/io.github.gusthanks.Canto/.local/state");
+
+        // Outside a sandbox: the variable when set, else the default
+        assert_eq!(dir(false, Some("/x/state"), None), Path::new("/x/state"));
+        assert_eq!(dir(false, None, None), Path::new("/home/u/.local/state"));
+        assert_eq!(
+            dir(false, Some(""), None),
+            Path::new("/home/u/.local/state")
+        );
+        assert_eq!(
+            dir(false, Some("/x/state"), Some("/host/state")),
+            Path::new("/x/state")
+        );
+
+        // Inside a Flatpak: never the sandbox's own folder under ~/.var/app
+        assert_eq!(
+            dir(true, sandbox_own, None),
+            Path::new("/home/u/.local/state")
+        );
+        assert_eq!(
+            dir(true, sandbox_own, Some("/host/state")),
+            Path::new("/host/state")
+        );
+        assert_eq!(
+            dir(true, sandbox_own, Some("")),
+            Path::new("/home/u/.local/state")
+        );
     }
 
     #[test]

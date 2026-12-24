@@ -323,3 +323,25 @@ comment such as `#   shellcheck    runs on every file`. Start the line with
 another word or a dash. Without `shellcheck` on the machine the local gate
 fails as missing, so run it with `uvx --from shellcheck-py shellcheck` before
 pushing a script. See `scripts/checks/check-quality.sh`.
+
+## 8. Flatpak sandbox
+
+**`XDG_*_HOME` point into `~/.var/app` inside a Flatpak.** A file another
+program keeps under `~/.config`, `~/.cache` or `~/.local/state` (a theme
+palette, for one) is not under `XDG_CONFIG_HOME` and friends in the sandbox, so
+"Follow System" found no palette in the installer while it worked in a native
+build. A `--filesystem` entry alone does not fix it: Flatpak mounts the folder
+at its host path. Resolve host folders with `desktop_xdg_dir` in
+`src/app/theme.rs`, and give each one an entry in both manifests in `flatpak/`.
+
+**A folder that gets replaced cannot be shared by itself.** A `--filesystem`
+entry is a bind mount of the folder as it was when Canto started. Omarchy
+replaces its `theme` folder on every theme switch, so the manifests share the
+folder above it; sharing `theme` alone would show the old colors until a
+restart.
+
+**The runtime folder is private too.** Only a folder the manifests share with
+an xdg-run entry reaches the host: the Visual Bridge file lives in its own
+`canto` folder for that reason (`runtime_state_path` in
+`src/app/components/visual_bridge.rs`). A new file for another program needs
+its own entry, or goes into that folder.
