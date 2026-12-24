@@ -61,15 +61,15 @@ Building from source and the Arch Linux (AUR) packages: see [Building from sourc
 ## What Canto does
 
 **Music Sources**
-- Switch live in **Preferences -> General -> Music Source** (or directly from the welcome screen) between **Spotify**, **Local Music Folders** (FLAC, MP3, OGG, WAV with embedded covers and metadata), and **OpenSubsonic / Navidrome** servers.
-- Local audio streams decode cleanly through the same DSP pipeline (`symphonia` -> 10-band EQ, pan, mono, pitch shift, crossfade, and level meter).
+- Switch live in **Preferences -> Integrations -> Music Source** (or directly from the welcome screen) between **Spotify**, **Local Files** (FLAC, MP3, OGG and WAV; embedded covers and tags are read from FLAC, MP3 and OGG) and **Navidrome / Subsonic** servers (any OpenSubsonic server).
+- Local audio goes through the same DSP pipeline as Spotify (`symphonia` for FLAC, MP3 and OGG, a built-in reader for WAV -> 10-band EQ, pan, mono, pitch shift, crossfade, and level meter).
 
 **Lyrics**
 - Synced lyrics from LRCLIB in the side panel or full screen with a sharp cover over a solid color picked from it. The active line lights up word by word (with real word timing when LRCLIB has it, an estimate otherwise).
 - When LRCLIB doesn't have a song, the lyrics come from **Genius** instead (not synced), and the line above the lyrics says where they came from. You can turn this off in **Preferences -> Integrations**.
 - Click a line to jump there, nudge the timing live, and translate lyrics into your language, shown under each line.
 - **Genius** annotations: tap the mark next to a line to read what it means, right inside the lyrics.
-- When no source has the lyrics: **Search the Web** in your language, or **Add Lyrics** to type/paste them or tap along line-by-line in the 1-button **Lyrics Sync Studio** before publishing LRC timestamps to LRCLIB (only after confirming).
+- When no source has the lyrics: **Search the Web** in your language, or **Add Lyrics** to type/paste them or tap along line by line in **Sync While Listening**, a one-button sync studio, before publishing LRC timestamps to LRCLIB (only after confirming).
 
 <p align="center">
   <img src="data/screenshots/03-lyrics-fullscreen.png" width="49%" alt="Full-screen lyrics beside the album cover over a solid background">
@@ -81,7 +81,7 @@ Building from source and the Arch Linux (AUR) packages: see [Building from sourc
 **Looks that follow your desktop**
 - **Follow System** reads Omarchy, matugen, pywal, or wallust palettes live, and falls back to your native desktop theme and accent color (GNOME, KDE, COSMIC). Built-in themes too: Neutral (Adwaita), Green, OLED Dark, Warm Vinyl and Purple Night.
 - Optional background tint taken from the album cover, plus an opt-in **Cover Accent on Controls** switch to apply a contrast-safe cover accent to buttons, sliders, and highlights.
-- A player bar you can customize: right-click it to pick which buttons show and in what order.
+- A player bar you can customize: right-click the buttons at its end, or open More Options -> **Customize Bar…**, to pick which buttons show and in what order.
 - Built for tiled and narrow windows too: below 1100 sp the side panel floats as a drawer, the library collapses to covers beside it when space gets tight, and the player bar stays on one line while stepping buttons down.
 
 <p align="center">
@@ -130,9 +130,9 @@ Building from source and the Arch Linux (AUR) packages: see [Building from sourc
 | Shortcut | Action |
 | --- | --- |
 | `Ctrl+K` | Command palette |
-| `Ctrl+F` | Search |
+| `Ctrl+F` | Search, or filter the tracks on an album or playlist page |
 | `Space` | Play / Pause |
-| `Ctrl+[` / `Ctrl+]` | Previous / Next track |
+| `Ctrl+[` / `Ctrl+]`, or `Ctrl+Shift+Left` / `Ctrl+Shift+Right` | Previous / Next track |
 | `Ctrl+Left` / `Ctrl+Right` | Seek backward / forward |
 | `Ctrl+Up` / `Ctrl+Down` | Volume up / down |
 | `Ctrl+M` | Mute |
@@ -155,6 +155,8 @@ If you want Canto running silently at login as a ready Spotify Connect receiver 
 windowrule = workspace special:canto silent, match:class ^(io\.github\.gusthanks\.Canto(\.Devel)?)$
 exec-once = [workspace special:canto silent] canto
 ```
+
+With the Flatpak there is no `canto` command: use `flatpak run io.github.gusthanks.Canto` in its place.
 
 Toggle the scratchpad whenever you want to bring Canto forward (for example `bind = SUPER, M, togglespecialworkspace, canto`).
 
@@ -181,9 +183,9 @@ Canto works out of the box for browsing your library, LRCLIB synced lyrics, lyri
 Some accounts can't play audio inside Canto itself (Spotify's DRM blocks it). For those, Canto plays through **Spotify Soloist**, Spotify's official windowless player for Linux (x86_64 builds are downloaded and updated automatically by Canto; on other architectures such as ARM64, install Soloist manually or point `CANTO_SOLOIST_CMD` at it). Soloist needs a free developer key:
 
 1. Follow Spotify's guide at [developer.spotify.com/documentation/soloist](https://developer.spotify.com/documentation/soloist) to create the key (Premium account).
-2. Paste it into **Preferences -> Audio -> Spotify Soloist -> Soloist API Key** and turn on **Play Through Soloist**.
+2. Paste it into **Preferences -> Audio -> Spotify Soloist -> Soloist API Key** and press **Apply**. **Play Through Soloist** is already on by default.
 
-Without a key, Canto shows a setup banner with an in-app guide and falls back to the official Spotify app running hidden in the background (it must be installed).
+Without a key, Canto shows a setup banner with an in-app guide and falls back to the official Spotify app, which it starts in the background (it must be installed; its window is hidden on Hyprland only).
 
 
 ### 1. Spotify OAuth & Connect
@@ -225,7 +227,7 @@ Results are cached locally on disk so revisiting a track requires zero repeated 
 ### 3. Last.fm (Scrobbling)
 
 1. Open [last.fm/api/account/create](https://www.last.fm/api/account/create) and create an API application (a callback URL is optional for desktop auth).
-2. Copy your **API Key** and **Shared Secret** into **Preferences -> Integrations -> Scrobbling**.
+2. Copy your **API Key** and **Shared Secret** into **Last.fm API Key** and **Last.fm API Secret** under **Preferences -> Integrations -> Scrobbling**.
 3. Click **1. Open Auth** to open Last.fm in your browser and approve Canto, then click **2. Complete** back in Canto to save your persistent session key.
 4. Turn on **Enable Scrobbling** (and optionally **Scrobble Connect Devices** if you also want remote Connect speakers/phones tracked).
 
