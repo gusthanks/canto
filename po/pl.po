@@ -772,6 +772,11 @@ msgstr ""
 msgid "No folder selected"
 msgstr "{} wybrana piosenka"
 
+#. Translators: Shown in brackets after a music source in Preferences, as in "Local Files (Experimental)".
+#: src/app/components/pages/settings/settings.rs
+msgid "Experimental"
+msgstr ""
+
 #: src/app/components/pages/settings/settings.rs
 #: src/app/components/pages/login/login.rs
 msgid "Choose Music Folder"

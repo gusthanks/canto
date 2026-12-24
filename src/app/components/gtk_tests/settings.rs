@@ -231,6 +231,25 @@ fn assert_preferences_pages_and_search() {
             soloist_group.parent().is_some()
         ),
     );
+    let source_names: Vec<String> = source_combo
+        .model()
+        .and_downcast::<gtk::StringList>()
+        .map(|names| {
+            (0..names.n_items())
+                .filter_map(|i| names.string(i))
+                .map(|name| name.to_string())
+                .collect()
+        })
+        .unwrap_or_default();
+    check(
+        "Every music source but Spotify is marked experimental, once",
+        source_names.len() == 3
+            && source_names[0] == "Spotify"
+            && source_names[1..]
+                .iter()
+                .all(|name| name.ends_with(')') && name.matches(" (").count() == 1),
+        format!("{:?}", source_names),
+    );
     source_combo.set_selected(1);
     pump(50);
     check(

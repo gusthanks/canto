@@ -62,6 +62,7 @@ Building from source and the Arch Linux (AUR) packages: see [Building from sourc
 
 **Music Sources**
 - Switch live in **Preferences -> Integrations -> Music Source** (or directly from the welcome screen) between **Spotify**, **Local Files** (FLAC, MP3, OGG and WAV; embedded covers and tags are read from FLAC, MP3 and OGG) and **Navidrome / Subsonic** servers (any OpenSubsonic server).
+- Local Files and Navidrome / Subsonic are experimental, and Preferences marks them so: Spotify is the source Canto is tested with day to day.
 - Local audio goes through the same DSP pipeline as Spotify (`symphonia` for FLAC, MP3 and OGG, a built-in reader for WAV -> 10-band EQ, pan, mono, pitch shift, and level meter).
 
 **Lyrics**

@@ -1310,6 +1310,23 @@ impl SettingsDialog {
             .bind(SUBSONIC_PASSWORD, &*imp.settings_subsonic_password, "text")
             .build();
 
+        // Every source but Spotify is experimental: say so where it is picked.
+        // The names stay in the template; only the mark is added here.
+        if let Some(sources) = imp
+            .music_source_combo
+            .model()
+            .and_downcast::<gtk::StringList>()
+        {
+            // Translators: Shown in brackets after a music source in Preferences, as in "Local Files (Experimental)".
+            let experimental = gettext("Experimental");
+            for position in 1..sources.n_items() {
+                if let Some(name) = sources.string(position) {
+                    let marked = format!("{} ({})", name, experimental);
+                    sources.splice(position, 1, &[marked.as_str()]);
+                }
+            }
+        }
+
         imp.syncing_music_source.set(true);
         let idx = match settings.string(MUSIC_SOURCE).as_str() {
             "local" => 1,
