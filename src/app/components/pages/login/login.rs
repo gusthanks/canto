@@ -76,6 +76,9 @@ mod imp {
         #[template_child]
         pub copy_login_link_button: TemplateChild<gtk::Button>,
 
+        #[template_child]
+        pub retry_button: TemplateChild<gtk::Button>,
+
         pub syncing_client_id: Cell<bool>,
 
         /// The login page's address, once the login moved to the browser
@@ -391,6 +394,36 @@ impl LoginWindow {
             .set_visible_child_name(if shown { "error" } else { "notice" });
     }
 
+    /// Runs `on_retry` when "Try Again" is pressed. The button rests until
+    /// the retry's outcome shows a status again.
+    fn connect_retry<F>(&self, on_retry: F)
+    where
+        F: Fn() + 'static,
+    {
+        self.imp().retry_button.connect_clicked(move |button| {
+            button.set_sensitive(false);
+            on_retry();
+        });
+    }
+
+    /// The saved login is fine, but Spotify could not be reached
+    fn show_cannot_connect(&self) {
+        let imp = self.imp();
+        imp.retry_button.set_sensitive(true);
+        imp.status_stack.set_visible_child_name("offline");
+    }
+
+    #[cfg(test)]
+    pub fn show_cannot_connect_for_tests(&self) {
+        self.show_cannot_connect();
+    }
+
+    #[cfg(test)]
+    pub fn connect_retry_for_tests(&self, on_retry: impl Fn() + 'static) -> gtk::Button {
+        self.connect_retry(on_retry);
+        self.imp().retry_button.get()
+    }
+
     fn show_login_error(&self) {
         self.imp()
             .status_stack
@@ -429,6 +462,14 @@ impl Login {
             model,
             move || {
                 model.login_with_spotify();
+            }
+        ));
+
+        login_window.connect_retry(clone!(
+            #[weak]
+            model,
+            move || {
+                model.try_autologin();
             }
         ));
 
@@ -482,6 +523,11 @@ impl Login {
         self.login_window.show_login_error();
     }
 
+    fn reveal_cannot_connect(&self) {
+        self.show_self();
+        self.login_window.show_cannot_connect();
+    }
+
     /// Opens the login page and says so on the window, which until now gave
     /// no sign of it: with no browser to open, nothing happened on screen.
     fn open_login_url(&self, url: Url) {
@@ -518,6 +564,9 @@ impl EventListener for Login {
             }
             AppEvent::LoginEvent(LoginEvent::LoginFailed) => {
                 self.reveal_error();
+            }
+            AppEvent::LoginEvent(LoginEvent::CannotConnect) => {
+                self.reveal_cannot_connect();
             }
             AppEvent::LoginEvent(LoginEvent::LoginStarted(LoginStartedEvent::OpenUrl(url))) => {
                 self.open_login_url(url.clone());

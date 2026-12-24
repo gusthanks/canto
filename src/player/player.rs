@@ -43,6 +43,9 @@ use std::time::{Duration, Instant};
 #[derive(Debug)]
 pub enum SpotifyError {
     LoginFailed,
+    /// The saved login could not be restored because Spotify could not be
+    /// reached: the login itself is not in doubt
+    Unreachable,
     NotPremium,
     LoggedOut,
     PlayerNotReady,
@@ -53,10 +56,43 @@ pub enum SpotifyError {
 
 impl Error for SpotifyError {}
 
+impl SpotifyError {
+    /// What a failed profile check means for a login. While restoring the
+    /// saved login, a failure of the network or of Spotify's servers says
+    /// nothing about the login: reporting it as a failed login showed the
+    /// login screen with an error, as if the account had been signed out.
+    fn from_profile_check(error: &canto_api::DomainError, restoring: bool) -> Self {
+        if restoring && error.is_transient() {
+            Self::Unreachable
+        } else {
+            Self::LoginFailed
+        }
+    }
+
+    /// The same for a failed token refresh during a restore.
+    fn from_restore_token(error: &OAuthError) -> Self {
+        match error {
+            OAuthError::LoggedOut => Self::LoggedOut,
+            OAuthError::RefreshTransient { .. } => Self::Unreachable,
+            _ => Self::LoginFailed,
+        }
+    }
+
+    /// The same for a restore that got as far as connecting the session: no
+    /// access point answered.
+    fn from_restore_login(error: Self) -> Self {
+        match error {
+            Self::TechnicalError => Self::Unreachable,
+            other => other,
+        }
+    }
+}
+
 impl fmt::Display for SpotifyError {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
             Self::LoginFailed => write!(f, "Login failed!"),
+            Self::Unreachable => write!(f, "Spotify could not be reached."),
             Self::NotPremium => write!(f, "A Spotify Premium subscription is required."),
             Self::LoggedOut => write!(f, "You are logged out!"),
             Self::PlayerNotReady => write!(f, "Player is not responding."),
@@ -619,17 +655,16 @@ impl SpotifyPlayer {
                     self.oauth_client.get_valid_token(),
                     self.oauth_client.restore_session_credentials()
                 );
-                let credentials = token_res.map_err(|e| match e {
-                    // Having no stored credentials is the expected first-run
-                    // state, not a failure: just show the login screen.
-                    OAuthError::LoggedOut => {
-                        info!("No stored credentials to restore; showing login");
-                        SpotifyError::LoggedOut
+                let credentials = token_res.map_err(|e| {
+                    match &e {
+                        // Having no stored credentials is the expected first-run
+                        // state, not a failure: just show the login screen.
+                        OAuthError::LoggedOut => {
+                            info!("No stored credentials to restore; showing login")
+                        }
+                        e => error!("Failed to get valid token during restore: {e:?}"),
                     }
-                    e => {
-                        error!("Failed to get valid token during restore: {e:?}");
-                        SpotifyError::LoginFailed
-                    }
+                    SpotifyError::from_restore_token(&e)
                 })?;
 
                 info!(
@@ -640,7 +675,9 @@ impl SpotifyPlayer {
                     info!("No stored session token; showing login");
                     return Err(SpotifyError::LoggedOut);
                 }
-                self.begin_login(credentials, None).await
+                self.begin_login(credentials, None)
+                    .await
+                    .map_err(SpotifyError::from_restore_login)
             }
             Command::InitLogin => {
                 let configured = crate::settings::spotify_client_id();
@@ -846,7 +883,10 @@ impl SpotifyPlayer {
             Err(e) => {
                 shutdown_speculative(cached_session_res);
                 error!("User profile check failed: {e:?}");
-                return Err(SpotifyError::LoginFailed);
+                return Err(SpotifyError::from_profile_check(
+                    &e,
+                    session_credentials.is_none(),
+                ));
             }
         };
 
@@ -1468,6 +1508,60 @@ fn mixer_set_volume(mixer: &mut dyn Mixer, volume: f64) {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// A restore that fails for lack of a connection is "unreachable", never
+    /// a failed login; a fresh login keeps its failure, and so does a restore
+    /// that Spotify refused.
+    #[test]
+    fn a_restore_without_a_connection_is_not_a_failed_login() {
+        use canto_api::DomainError;
+        let network = DomainError::Network("dns error".to_string());
+        let server = DomainError::ServerError {
+            status: 503,
+            message: String::new(),
+        };
+        let refused = DomainError::AuthExpired;
+        assert!(matches!(
+            SpotifyError::from_profile_check(&network, true),
+            SpotifyError::Unreachable
+        ));
+        assert!(matches!(
+            SpotifyError::from_profile_check(&server, true),
+            SpotifyError::Unreachable
+        ));
+        assert!(matches!(
+            SpotifyError::from_profile_check(&refused, true),
+            SpotifyError::LoginFailed
+        ));
+        assert!(matches!(
+            SpotifyError::from_profile_check(&network, false),
+            SpotifyError::LoginFailed
+        ));
+
+        let transient = OAuthError::RefreshTransient { e: String::new() };
+        let rejected = OAuthError::RefreshFailed { e: String::new() };
+        assert!(matches!(
+            SpotifyError::from_restore_token(&transient),
+            SpotifyError::Unreachable
+        ));
+        assert!(matches!(
+            SpotifyError::from_restore_token(&rejected),
+            SpotifyError::LoginFailed
+        ));
+        assert!(matches!(
+            SpotifyError::from_restore_token(&OAuthError::LoggedOut),
+            SpotifyError::LoggedOut
+        ));
+
+        assert!(matches!(
+            SpotifyError::from_restore_login(SpotifyError::TechnicalError),
+            SpotifyError::Unreachable
+        ));
+        assert!(matches!(
+            SpotifyError::from_restore_login(SpotifyError::NotPremium),
+            SpotifyError::NotPremium
+        ));
+    }
 
     #[test]
     fn credentials_from_before_the_split_are_not_reused() {

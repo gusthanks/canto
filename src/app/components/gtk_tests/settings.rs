@@ -10,6 +10,7 @@ gtk_tests! {
     soloist_guide_and_banner => assert_soloist_guide_and_banner,
     login_custom_client_id => assert_login_custom_client_id,
     login_says_the_browser_has_it => assert_login_says_the_browser_has_it,
+    login_without_a_connection_offers_a_retry => assert_login_without_a_connection_offers_a_retry,
     theme_and_cover_accent => assert_theme_and_cover_accent,
     visual_bridge_runtime => assert_visual_bridge_runtime,
 }
@@ -752,6 +753,69 @@ fn assert_login_says_the_browser_has_it() {
     );
     distinct_colors(login.upcast_ref(), "login-browser-failed");
 
+    login.destroy();
+}
+
+/// Starting without a connection shows that Spotify cannot be reached, not
+/// a failed login, with a "Try Again" button that rests while the retry
+/// runs. Renders "login-offline".
+fn assert_login_without_a_connection_offers_a_retry() {
+    use std::cell::Cell;
+    use std::rc::Rc;
+
+    force_dark();
+    no_animations();
+    let login = crate::app::components::LoginWindow::new();
+    let retries = Rc::new(Cell::new(0));
+    let retry = login.connect_retry_for_tests({
+        let retries = Rc::clone(&retries);
+        move || retries.set(retries.get() + 1)
+    });
+    login.present();
+    login.show_cannot_connect_for_tests();
+    wait_mapped(&retry, 300);
+    wait_frames(&login, 2);
+
+    let (page, _, _) = login.browser_status_for_tests();
+    let whole = retry
+        .compute_bounds(&login)
+        .map(|b| {
+            b.x() >= 0.0
+                && b.x() + b.width() <= login.width() as f32
+                && b.y() + b.height() <= login.height() as f32
+        })
+        .unwrap_or(false);
+    check(
+        "without a connection the window shows the offline status, with its button whole",
+        page == "offline" && whole && retry.is_sensitive(),
+        format!(
+            "page {page}, button {:?} in {}x{}",
+            retry.compute_bounds(&login),
+            login.width(),
+            login.height()
+        ),
+    );
+    distinct_colors(login.upcast_ref(), "login-offline");
+
+    retry.emit_clicked();
+    pump(50);
+    check(
+        "Try Again asks for the saved login once more, and rests meanwhile",
+        retries.get() == 1 && !retry.is_sensitive(),
+        format!(
+            "{} retries, sensitive={}",
+            retries.get(),
+            retry.is_sensitive()
+        ),
+    );
+
+    login.show_cannot_connect_for_tests();
+    pump(50);
+    check(
+        "a retry that fails the same way wakes the button again",
+        retry.is_sensitive(),
+        retry.is_sensitive(),
+    );
     login.destroy();
 }
 

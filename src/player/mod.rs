@@ -141,6 +141,7 @@ impl AppPlayerDelegate {
         self.send(match error {
             SpotifyError::NotPremium => LoginAction::SetNotPremium.into(),
             SpotifyError::LoginFailed => LoginAction::SetLoginFailure.into(),
+            SpotifyError::Unreachable => LoginAction::SetCannotConnect.into(),
             SpotifyError::LoggedOut => LoginAction::Logout.into(),
             SpotifyError::PlaybackDrmBlocked => AppAction::UseOfficialClient,
             SpotifyError::PlaybackTemporarilyUnavailable => {

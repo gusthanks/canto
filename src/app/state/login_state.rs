@@ -22,6 +22,8 @@ pub enum LoginAction {
     PrependOwnedPlaylist(PlaylistSummary),
     RemoveUserPlaylist(String),
     SetLoginFailure,
+    /// The saved login could not be restored for lack of a connection
+    SetCannotConnect,
     SetNotPremium,
     TokenRefreshed,
     Logout,
@@ -46,6 +48,7 @@ pub enum LoginEvent {
     LoginCompleted,
     UserPlaylistsLoaded,
     LoginFailed,
+    CannotConnect,
     NotPremium,
     RefreshTokenCompleted,
     LogoutCompleted,
@@ -98,6 +101,7 @@ impl UpdatableState for LoginState {
                 vec![LoginEvent::LoginCompleted.into()]
             }
             LoginAction::SetLoginFailure => vec![LoginEvent::LoginFailed.into()],
+            LoginAction::SetCannotConnect => vec![LoginEvent::CannotConnect.into()],
             LoginAction::SetNotPremium => vec![LoginEvent::NotPremium.into()],
             LoginAction::TokenRefreshed => {
                 vec![LoginEvent::RefreshTokenCompleted.into()]

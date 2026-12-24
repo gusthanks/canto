@@ -2455,6 +2455,18 @@ msgid ""
 "trying again."
 msgstr ""
 
+#. Translators: Shown on the login window when the app starts without a connection: the saved login is fine, Spotify just cannot be reached.
+#: src/app/components/pages/login/login.blp
+msgid ""
+"Can't reach Spotify. Your login is still saved: check your connection and "
+"try again."
+msgstr ""
+
+#. Translators: Button that repeats something that just failed for lack of a connection.
+#: src/app/components/pages/login/login.blp
+msgid "Try Again"
+msgstr ""
+
 #. Translators: Log in button label
 #: src/app/components/pages/login/login.blp
 msgid "Log in with Spotify…"

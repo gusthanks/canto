@@ -433,8 +433,14 @@ Files: `src/app/components/shell/utility_panel/` (tabs and frame) and
   and `browser` once "Log in with Spotify…" handed the login to the browser
   (`show_browser_status`: the text says so, or that no browser could be
   opened, and `copy_login_link_button` copies the login page's link either
-  way). The window has no toast overlay: what it has to say goes in that stack.
-  Test: `assert_login_says_the_browser_has_it` (`settings.rs`).
+  way), and `offline` when the saved login could not be restored for lack of a
+  connection (`LoginEvent::CannotConnect`, from `SpotifyError::Unreachable` in
+  `src/player/player.rs`): "Can't reach Spotify. Your login is still saved…"
+  with `retry_button`, which asks for the saved login again
+  (`TryLoginAction::Restore`). A failed login (`login_error`) is only what
+  Spotify refused. The window has no toast overlay: what it has to say goes in
+  that stack. Tests: `assert_login_says_the_browser_has_it`,
+  `assert_login_without_a_connection_offers_a_retry` (`settings.rs`).
 - "Follow System" (the first option of `app_theme` in
   `src/app/components/pages/settings/settings.blp`) is `ThemeKind::Omarchy` in
   `src/app/theme.rs`: `resolve_system_palette` checks `SystemThemePaths` in

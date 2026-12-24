@@ -137,6 +137,42 @@ template $LoginWindow : Adw.Window {
               };
             }
 
+            /* The saved login could not be restored for lack of a connection: not a failed login, so it says so and offers to try again */
+            StackPage {
+              name: "offline";
+              child: Box {
+                orientation: vertical;
+                spacing: 8;
+
+                Box {
+                  orientation: horizontal;
+                  halign: center;
+                  spacing: 8;
+
+                  Image {
+                    icon-name: "dialog-warning-symbolic";
+                    pixel-size: 16;
+                    valign: center;
+                    styles ["warning"]
+                  }
+
+                  Label {
+                    /* Translators: Shown on the login window when the app starts without a connection: the saved login is fine, Spotify just cannot be reached. */
+                    label: _("Can't reach Spotify. Your login is still saved: check your connection and try again.");
+                    wrap: true;
+                    wrap-mode: word_char;
+                    styles ["caption", "warning"]
+                  }
+                }
+
+                Button retry_button {
+                  /* Translators: Button that repeats something that just failed for lack of a connection. */
+                  label: _("Try Again");
+                  halign: center;
+                }
+              };
+            }
+
             /* After "Log in with Spotify…": the login goes on in the browser, and the link can be copied when no browser opened */
             StackPage {
               name: "browser";
