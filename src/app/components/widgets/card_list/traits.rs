@@ -22,6 +22,12 @@ pub trait CardListPageModel: CardListModel + ProvidesApi {
         None
     }
 
+    /// The key this page's first read reports when it fails
+    /// (`dispatch_page_read`, `BrowserEvent::PageLoadFailed`).
+    fn load_key(&self) -> String {
+        format!("library:{}", self.page_id())
+    }
+
     // Empty state
 
     fn empty_title(&self) -> String;

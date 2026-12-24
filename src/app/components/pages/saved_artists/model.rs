@@ -5,8 +5,8 @@ use std::rc::Rc;
 use gettextrs::gettext;
 
 use crate::app::components::{
-    dispatch_api_read, playing_card, CardLayout, CardListComponent, CardListModel,
-    CardListPageModel, CardSize, ImageShape, PlayingCard, SortOrder,
+    dispatch_api_read, dispatch_page_read, playing_card, CardLayout, CardListComponent,
+    CardListModel, CardListPageModel, CardSize, ImageShape, PlayingCard, SortOrder,
 };
 use crate::app::models::*;
 use crate::app::state::HomeState;
@@ -44,7 +44,7 @@ impl CardListModel for SavedArtistsModel {
 
     fn refresh(&self) {
         let api = self.app_model.api();
-        dispatch_api_read(&self.dispatcher, move |tag| async move {
+        dispatch_page_read(&self.dispatcher, self.load_key(), move |tag| async move {
             let (artists, cursor) = api.get_followed_artists(None, 30, tag).await?;
             Ok(BrowserAction::SetSavedArtists(artists, cursor).into())
         });

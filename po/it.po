@@ -2437,7 +2437,7 @@ msgid ""
 msgstr ""
 
 #. Translators: Button that repeats something that just failed for lack of a connection.
-#: src/app/components/pages/login/login.blp
+#: src/app/components/labels.rs src/app/components/pages/login/login.blp
 #: src/app/components/widgets/details_page/details_page.blp
 msgid "Try Again"
 msgstr ""
@@ -3641,11 +3641,13 @@ msgid "Shuffle Again"
 msgstr "Mescola"
 
 #. Translators: Title shown in place of a page (an album, an artist, a playlist) that could not be loaded.
+#: src/app/components/labels.rs
 #: src/app/components/widgets/details_page/details_page.blp
 msgid "Couldn't Load This Page"
 msgstr ""
 
 #. Translators: Shown under "Couldn't Load This Page", above the "Try Again" button.
+#: src/app/components/labels.rs
 #: src/app/components/widgets/details_page/details_page.blp
 msgid "Check your connection and try again."
 msgstr ""

@@ -24,6 +24,8 @@ gtk_tests! {
     },
     no_lines_between_songs => assert_no_lines_between_songs,
     page_that_fails_to_load_offers_a_retry => assert_page_that_fails_to_load_offers_a_retry,
+    library_page_that_fails_to_load_offers_a_retry =>
+        assert_library_page_that_fails_to_load_offers_a_retry,
     album_page_fits => assert_album_page_fits,
     sidebar_grid => assert_sidebar_grid,
     track_list_filter_and_sort => || {
@@ -1467,6 +1469,112 @@ fn assert_page_that_fails_to_load_offers_a_retry() {
         "\"Try Again\" brings the page back to load",
         !failed,
         failed,
+    );
+
+    window.destroy();
+}
+
+/// A library page (here the followed artists) whose first read failed drops
+/// its placeholder cards for "Couldn't Load This Page" and "Try Again", and
+/// an empty answer shows the page's own empty state, with no button.
+/// Renders "library-load-failed".
+fn assert_library_page_that_fails_to_load_offers_a_retry() {
+    use std::cell::Cell;
+    use std::rc::Rc;
+    use std::sync::Arc;
+
+    use crate::app::components::{
+        make_saved_artists, CardLayout, CardListPageModel, CardSize, Component, EventListener,
+        SavedArtists, SavedArtistsModel,
+    };
+    use crate::app::state::{AppState, BrowserAction};
+    use crate::app::{AppAction, AppModel, Dispatcher};
+
+    force_dark();
+    // "Try Again" reads through tokio, as the app does
+    let runtime = tokio::runtime::Builder::new_current_thread()
+        .build()
+        .expect("a tokio runtime");
+    let _in_runtime = runtime.enter();
+    let token_provider: Arc<dyn canto_api::TokenProvider> = Arc::new(|| None::<String>);
+    let api = Arc::new(canto_api::spotify_service(
+        Arc::clone(&token_provider),
+        token_provider,
+        1024 * 1024,
+        1024 * 1024,
+    ));
+    let app_model = Rc::new(AppModel::new(AppState::new(), api));
+    let (sender, _receiver) = futures::channel::mpsc::unbounded();
+    let dispatcher = Dispatcher::new(sender);
+    let model = SavedArtistsModel::new(Rc::clone(&app_model), dispatcher.clone());
+    let key = model.load_key();
+    let empty_title = model.empty_title();
+    let mut page = make_saved_artists(
+        model,
+        Rc::new(Cell::new(CardLayout::Vertical)),
+        Rc::new(Cell::new(CardSize::Medium)),
+        dispatcher,
+    );
+
+    let window = gtk::Window::new();
+    window.set_default_size(720, 640);
+    window.set_child(Some(page.get_root_widget()));
+    window.present();
+    wait_mapped(page.get_root_widget(), 200);
+
+    let deliver = |page: &mut SavedArtists, action: AppAction| {
+        for event in &app_model.update_state(action) {
+            page.on_event(event);
+        }
+        pump(200);
+    };
+
+    let (status, _, _, placeholders) = page.status_for_tests();
+    check(
+        "a library page that is loading shows placeholder cards",
+        !status && placeholders,
+        format!("status page {status}, placeholders {placeholders}"),
+    );
+
+    deliver(&mut page, BrowserAction::PageLoadFailed(key).into());
+    let (status, title, retry, placeholders) = page.status_for_tests();
+    wait_frames(&retry, 2);
+    check(
+        "its failed load swaps the placeholders for \"Couldn't Load This Page\" and a button",
+        status && !placeholders && title != empty_title && retry.is_mapped() && retry.width() > 0,
+        format!(
+            "status page {status}, title {title:?}, placeholders {placeholders}, button mapped {}",
+            retry.is_mapped()
+        ),
+    );
+    let colors = distinct_colors(window.upcast_ref(), "library-load-failed");
+    check(
+        "the state draws its icon, text and button",
+        colors > 3,
+        colors,
+    );
+
+    retry.emit_clicked();
+    pump(200);
+    let (status, _, _, placeholders) = page.status_for_tests();
+    check(
+        "\"Try Again\" brings the placeholders back to load",
+        !status && placeholders,
+        format!("status page {status}, placeholders {placeholders}"),
+    );
+
+    deliver(
+        &mut page,
+        BrowserAction::SetSavedArtists(vec![], None).into(),
+    );
+    let (status, title, retry, placeholders) = page.status_for_tests();
+    check(
+        "an empty answer shows the page's own empty state, with no button",
+        status && !placeholders && title == empty_title && !retry.is_visible(),
+        format!(
+            "status page {status}, title {title:?}, placeholders {placeholders}, button {}",
+            retry.is_visible()
+        ),
     );
 
     window.destroy();

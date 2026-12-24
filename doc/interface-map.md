@@ -334,6 +334,13 @@ Files: `src/app/components/shell/utility_panel/` (tabs and frame) and
   playlist, user and Liked Songs pages have a key; a read that only waits for
   the login (`NoToken`) is not a failure. Test:
   `assert_page_that_fails_to_load_offers_a_retry` (`library.rs`).
+- The library's card pages (saved albums, followed artists, playlists) do
+  the same on their status page: `CardListComponent` answers
+  `BrowserEvent::PageLoadFailed` for its `load_key` with `set_failed_state`
+  (the placeholders go, "Try Again" shows and calls `refresh`), only while
+  the list has no card yet; `set_empty_state` puts the page's own empty
+  texts back. Test: `assert_library_page_that_fails_to_load_offers_a_retry`
+  (`library.rs`).
 - An artist's releases are filtered by buttons under "Releases"
   (`FilterChips` in `src/app/components/widgets/card_list/filter_chips.rs`,
   pills with `library-filter` in a `filter-chips` row, built by

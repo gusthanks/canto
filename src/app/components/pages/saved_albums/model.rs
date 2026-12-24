@@ -5,8 +5,8 @@ use std::rc::Rc;
 use gettextrs::gettext;
 
 use crate::app::components::{
-    dispatch_api_read, playing_card, CardLayout, CardListComponent, CardListModel,
-    CardListPageModel, CardSize, ImageShape, PlayingCard, SortOrder,
+    dispatch_api_read, dispatch_page_read, playing_card, CardLayout, CardListComponent,
+    CardListModel, CardListPageModel, CardSize, ImageShape, PlayingCard, SortOrder,
 };
 use crate::app::models::*;
 use crate::app::state::HomeState;
@@ -50,7 +50,7 @@ impl CardListModel for SavedAlbumsModel {
             let card_px = crate::app::components::utils::decode_px(
                 crate::app::models::CardSize::Large.pixel_size(),
             );
-            dispatch_api_read(&self.dispatcher, move |tag| async move {
+            dispatch_page_read(&self.dispatcher, self.load_key(), move |tag| async move {
                 let page = api.get_saved_albums(0, batch_size, tag).await?;
                 let warm: Vec<(String, i32, i32)> = page
                     .items

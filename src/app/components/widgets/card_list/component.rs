@@ -38,6 +38,27 @@ fn update_status<M: CardListPageModel>(
     status_page.set_visible(!loading && (filter_empty || !model.has_items()));
 }
 
+/// The status page as the model's empty state (its usual texts).
+fn set_empty_state<M: CardListPageModel>(
+    status_page: &libadwaita::StatusPage,
+    retry_button: &gtk::Button,
+    model: &M,
+) {
+    status_page.set_title(&model.empty_title());
+    status_page.set_description(Some(&model.empty_description()));
+    status_page.set_icon_name(Some(model.empty_icon()));
+    retry_button.set_visible(false);
+}
+
+/// The status page as "Couldn't Load This Page", with its "Try Again".
+fn set_failed_state(status_page: &libadwaita::StatusPage, retry_button: &gtk::Button) {
+    status_page.set_title(&labels::PAGE_LOAD_FAILED);
+    status_page.set_description(Some(&labels::PAGE_LOAD_FAILED_HINT));
+    status_page.set_icon_name(Some("dialog-warning-symbolic"));
+    retry_button.set_visible(true);
+    status_page.set_visible(true);
+}
+
 /// A filter or the "Random" sort needs every page: a filter to find what it
 /// keeps, a shuffle to mix the whole library, not only what has loaded.
 fn load_more_for_filter<M: CardListPageModel>(model: &M, card_list: &CardList) {
@@ -60,6 +81,9 @@ pub struct CardListComponent<M: CardListPageModel + 'static> {
     layout: Rc<Cell<CardLayout>>,
     size: Rc<Cell<CardSize>>,
     current_sort: Rc<Cell<SortOrder>>,
+    /// The first load failed: the status page offers "Try Again".
+    load_failed: Rc<Cell<bool>>,
+    retry_button: gtk::Button,
 }
 
 impl<M: CardListPageModel + 'static> CardListComponent<M> {
@@ -80,12 +104,18 @@ impl<M: CardListPageModel + 'static> CardListComponent<M> {
         // Wire card list into template overlay
         page_widget.overlay().set_child(Some(card_list.widget()));
 
-        // Configure status page from model
+        // Configure status page from model. Its button shows only after a
+        // failed first load (set_failed_state).
         let status_page = page_widget.status_page();
-        status_page.set_title(&model.empty_title());
-        status_page.set_description(Some(&model.empty_description()));
-        status_page.set_icon_name(Some(model.empty_icon()));
+        let retry_button = gtk::Button::builder()
+            .label(labels::TRY_AGAIN.as_str())
+            .halign(gtk::Align::Center)
+            .css_classes(["pill", "suggested-action"])
+            .build();
+        status_page.set_child(Some(&retry_button));
+        set_empty_state(status_page, &retry_button, &*model);
         status_page.set_visible(false);
+        let load_failed = Rc::new(Cell::new(false));
 
         // Infinite scroll
         let card_list_weak = Rc::downgrade(&card_list);
@@ -106,6 +136,23 @@ impl<M: CardListPageModel + 'static> CardListComponent<M> {
         card_list.set_playing(model.playing_card());
         card_list.show_placeholders();
 
+        // "Try Again": back to the placeholders, and the first read again
+        retry_button.connect_clicked({
+            let status_page = status_page.clone();
+            let model = Rc::downgrade(&model);
+            let card_list = Rc::downgrade(&card_list);
+            let load_failed = Rc::clone(&load_failed);
+            move |retry_button| {
+                if let (Some(model), Some(card_list)) = (model.upgrade(), card_list.upgrade()) {
+                    load_failed.set(false);
+                    set_empty_state(&status_page, retry_button, &*model);
+                    status_page.set_visible(false);
+                    card_list.show_placeholders();
+                    model.refresh();
+                }
+            }
+        });
+
         let page_id = model.page_id().to_string();
         let tracker = StateTracker::new_from_gsettings();
         let preferred_sort = tracker.load_sort_order(&page_id);
@@ -120,13 +167,16 @@ impl<M: CardListPageModel + 'static> CardListComponent<M> {
             let status_page = page_widget.status_page().clone();
             let model = Rc::downgrade(&model);
             let card_list = Rc::downgrade(&card_list);
+            let load_failed = Rc::clone(&load_failed);
             move |category: &str, _: usize| {
                 if let (Some(model), Some(card_list)) = (model.upgrade(), card_list.upgrade()) {
                     if let Some(filter) = model.resolve_filter(category) {
                         card_list.set_card_filter(filter);
                     }
                     load_more_for_filter(&*model, &card_list);
-                    update_status(&status_page, &*model, &card_list);
+                    if !load_failed.get() {
+                        update_status(&status_page, &*model, &card_list);
+                    }
                 }
             }
         };
@@ -151,7 +201,34 @@ impl<M: CardListPageModel + 'static> CardListComponent<M> {
             layout,
             size,
             current_sort,
+            load_failed,
+            retry_button,
         }
+    }
+
+    /// The page is loading again, or has loaded: drop "Couldn't Load".
+    fn clear_load_failed(&self) {
+        if self.load_failed.replace(false) {
+            set_empty_state(
+                self.page_widget.status_page(),
+                &self.retry_button,
+                &*self.model,
+            );
+            self.page_widget.status_page().set_visible(false);
+        }
+    }
+
+    /// Whether the status page shows, its title, its "Try Again" button and
+    /// whether the list shows placeholders.
+    #[cfg(test)]
+    pub(crate) fn status_for_tests(&self) -> (bool, String, gtk::Button, bool) {
+        let status_page = self.page_widget.status_page();
+        (
+            status_page.is_visible(),
+            status_page.title().to_string(),
+            self.retry_button.clone(),
+            self.card_list.has_placeholders(),
+        )
     }
 
     pub fn view_button(&self) -> &libadwaita::SplitButton {
@@ -181,8 +258,18 @@ impl<M: CardListPageModel + 'static> EventListener for CardListComponent<M> {
                 load_more_for_filter(&*self.model, &self.card_list);
             }
             AppEvent::LoginEvent(LoginEvent::LoginCompleted) => {
+                self.clear_load_failed();
                 self.card_list.show_placeholders();
                 self.model.refresh();
+            }
+            // The first read failed: say so, in place of placeholders that
+            // would never fill. A list that already shows cards keeps them.
+            AppEvent::BrowserEvent(BrowserEvent::PageLoadFailed(page))
+                if *page == self.model.load_key() && !self.model.has_items() =>
+            {
+                self.card_list.remove_placeholders();
+                self.load_failed.set(true);
+                set_failed_state(self.page_widget.status_page(), &self.retry_button);
             }
             AppEvent::BrowserEvent(
                 BrowserEvent::CardLayoutChanged(_) | BrowserEvent::CardSizeChanged(_),
@@ -199,6 +286,7 @@ impl<M: CardListPageModel + 'static> EventListener for CardListComponent<M> {
         }
 
         if self.model.should_refresh(event) {
+            self.clear_load_failed();
             self.card_list.remove_placeholders();
             if self.model.has_items() {
                 let adj = self.page_widget.scrolled_window().vadjustment();

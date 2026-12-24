@@ -106,6 +106,11 @@ lazy_static! {
     // translators: This is the caption shown in the header of an album's detail page when the release is an EP (extended play).
     pub static ref EP_CAPTION: String = gettext("EP");
 
+    // The three texts of a page that could not be loaded (the same as in details_page.blp).
+    pub static ref PAGE_LOAD_FAILED: String = gettext("Couldn't Load This Page");
+    pub static ref PAGE_LOAD_FAILED_HINT: String = gettext("Check your connection and try again.");
+    pub static ref TRY_AGAIN: String = gettext("Try Again");
+
     // translators: Shown in place of a card list when the selected filter (e.g. "EPs") matches nothing.
     pub static ref NO_FILTER_RESULTS: String = gettext("No items found for this filter");
 
