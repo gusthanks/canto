@@ -39,11 +39,13 @@ fn columns_in_rows(positions: &[(f32, f32)]) -> Vec<i32> {
 
 mod imp {
     use super::*;
-    use std::cell::Cell;
+    use std::cell::{Cell, RefCell};
 
     pub struct CardGrid {
         pub flowbox: gtk::FlowBox,
         pub align_to_edges: Cell<bool>,
+        /// Called at the end of every allocation (`set_on_allocated`)
+        pub on_allocated: RefCell<Option<Box<dyn Fn()>>>,
     }
 
     impl Default for CardGrid {
@@ -51,6 +53,7 @@ mod imp {
             Self {
                 flowbox: gtk::FlowBox::new(),
                 align_to_edges: Cell::new(false),
+                on_allocated: RefCell::new(None),
             }
         }
     }
@@ -69,6 +72,7 @@ mod imp {
         }
 
         fn dispose(&self) {
+            self.on_allocated.replace(None);
             // The FlowBox and any right-click menu (`CardList::set_context_menu`)
             while let Some(child) = self.obj().first_child() {
                 child.unparent();
@@ -97,6 +101,9 @@ mod imp {
             }
             if self.align_to_edges.get() {
                 self.align_cells(width);
+            }
+            if let Some(allocated) = self.on_allocated.borrow().as_ref() {
+                allocated();
             }
         }
     }
@@ -167,6 +174,13 @@ impl CardGrid {
 
     pub fn flowbox(&self) -> &gtk::FlowBox {
         &self.imp().flowbox
+    }
+
+    /// Runs `allocated` after every allocation of the grid: the one moment
+    /// the cards' positions can have changed. It must not change the layout
+    /// itself, only schedule work for the next frame.
+    pub fn set_on_allocated(&self, allocated: impl Fn() + 'static) {
+        self.imp().on_allocated.replace(Some(Box::new(allocated)));
     }
 
     fn set_align_to_edges(&self) {
