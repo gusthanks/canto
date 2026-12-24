@@ -186,7 +186,7 @@ Some accounts can't play audio inside Canto itself (Spotify's DRM blocks it). Fo
 1. Follow Spotify's guide at [developer.spotify.com/documentation/soloist](https://developer.spotify.com/documentation/soloist) to create the key (Premium account).
 2. Paste it into **Preferences -> Audio -> Spotify Soloist -> Soloist API Key** and press **Apply**. **Play Through Soloist** is already on by default.
 
-Without a key, Canto shows a setup banner with an in-app guide and falls back to the official Spotify app, which it starts in the background (it must be installed; its window is hidden on Hyprland only).
+Without a key, Canto shows a setup banner with an in-app guide, where the key can be pasted too, and falls back to the official Spotify app, which it starts in the background (it must be installed; its window is hidden on Hyprland only). A Canto installed as a Flatpak cannot start the Spotify app, so there Soloist is the only way for such an account.
 
 
 ### 1. Spotify OAuth & Connect
