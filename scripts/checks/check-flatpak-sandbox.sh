@@ -3,7 +3,8 @@ set -euo pipefail
 
 # Check, from inside the built Flatpak, that the sandbox reaches what Canto
 # shares with the desktop: the Visual Bridge folder, the theme palettes
-# "Follow System" reads, and the tools the Soloist download runs.
+# "Follow System" reads, the tools the Soloist download runs, and a program
+# that opens the login page in the browser.
 #
 # Usage: check-flatpak-sandbox.sh BUNDLE.flatpak
 #
@@ -94,7 +95,7 @@ if touch "$HOME/.local/state/omarchy/current/written-from-sandbox" 2>/dev/null; 
 else
     echo "omarchy_writable=no"
 fi
-for tool in curl tar gzip; do
+for tool in curl tar gzip xdg-open gio; do
     command -v "$tool" >/dev/null 2>&1 && echo "tool $tool=yes" || echo "tool $tool=no"
 done
 if mkdir -p "$XDG_DATA_HOME/canto/soloist" 2>/dev/null && touch "$XDG_DATA_HOME/canto/soloist/probe" 2>/dev/null; then
@@ -182,6 +183,13 @@ expect "binary=yes" "the canto program is in the app"
 for tool in curl tar gzip; do
     expect "tool $tool=yes" "the runtime has $tool (the Soloist download)"
 done
+# The login opens Spotify's page in the browser through the first launcher
+# the `open` crate finds; inside a sandbox both of these go through the portal
+if grep -qxE 'tool (xdg-open|gio)=yes' "$REPORT"; then
+    echo "OK: the runtime has a program that opens links (the login page)"
+else
+    fail "the runtime has neither xdg-open nor gio: the login page would not open"
+fi
 
 if [[ "$FAILED" -ne 0 ]]; then
     echo "Flatpak sandbox check FAILED"

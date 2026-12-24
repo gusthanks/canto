@@ -418,8 +418,16 @@ impl Login {
     }
 
     fn open_login_url(&self, url: Url) {
-        if open::that(url.as_str()).is_err() {
-            warn!("Could not open login page");
+        if let Err(e) = open::that(url.as_str()) {
+            // No launcher program answered (a sandbox may have none): ask
+            // the desktop itself, which goes through the portal in a Flatpak
+            warn!("could not open the login page with a launcher ({e}); asking the desktop");
+            let launcher = gtk::UriLauncher::new(url.as_str());
+            launcher.launch(Some(self.window()), None::<&gio::Cancellable>, |result| {
+                if let Err(e) = result {
+                    warn!("could not open the login page: {e}");
+                }
+            });
         }
     }
 }

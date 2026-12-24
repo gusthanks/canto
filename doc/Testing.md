@@ -237,7 +237,8 @@ as pushed and once merged into its target.
   built into a throwaway home folder and looks from inside the sandbox: the
   Visual Bridge folder is shared both ways, every palette "Follow System"
   reads is visible and read-only, a theme switch that replaces Omarchy's
-  folder still shows, and the runtime has what the Soloist download runs. It
+  folder still shows, and the runtime has what the Soloist download runs and
+  a program that opens the login page in the browser. It
   does not start Canto: what the app does with those folders is still only
   seen on a real machine.
 - canto-quality (the gates of `scripts/checks/check-quality.sh`) runs on the
