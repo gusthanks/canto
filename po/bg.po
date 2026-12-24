@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Riff\n"
+"Project-Id-Version: canto\n"
 "Report-Msgid-Bugs-To: \n"
 "Language: bg\n"
 "MIME-Version: 1.0\n"

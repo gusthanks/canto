@@ -3,7 +3,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Riff\n"
+"Project-Id-Version: canto\n"
 "Report-Msgid-Bugs-To: \n"
 "PO-Revision-Date: 2025-07-09 09:28+0200\n"
 "Last-Translator: Sebastian Scherch\n"
