@@ -94,60 +94,53 @@ msgstr "Mover para baixo"
 #: src/app/components/labels.rs
 #: src/app/components/widgets/track_list/track_row.blp
 #: src/app/components/widgets/selection/selection_toolbar.blp
-#, fuzzy
 msgid "Add to Saved Tracks"
-msgstr "Faixas salvas"
+msgstr "Adicionar às Músicas Curtidas"
 
 #. translators: This is part of a contextual menu attached to a single track; this entry removes the track from the user's saved tracks.
 #: src/app/components/labels.rs
-#, fuzzy
 msgid "Remove from Saved Tracks"
-msgstr "Faixas salvas"
+msgstr "Remover das Músicas Curtidas"
 
 #. translators: This is part of a contextual menu attached to a single track, and the tooltip of the pin button on a detail page; this entry pins the item to the sidebar.
 #: src/app/components/labels.rs
 msgid "Pin to Sidebar"
-msgstr ""
+msgstr "Fixar na barra lateral"
 
 #. translators: This is part of a contextual menu attached to a single track, and the tooltip of the pin button on a detail page; this entry removes the item from the sidebar.
 #: src/app/components/labels.rs
 msgid "Unpin from Sidebar"
-msgstr ""
+msgstr "Desafixar da barra lateral"
 
 #. translators: This is the tooltip for the like/star button on an album's detail page; it saves the album to the user's saved albums.
 #: src/app/components/labels.rs
 msgid "Add to Saved Albums"
-msgstr ""
+msgstr "Adicionar aos álbuns salvos"
 
 #. translators: This is the tooltip for the like/star button on an album's detail page; it removes the album from the user's saved albums.
 #: src/app/components/labels.rs
-#, fuzzy
 msgid "Remove from Saved Albums"
-msgstr "Remover da fila"
+msgstr "Remover dos álbuns salvos"
 
 #. translators: This is the tooltip for the like/star button on an artist's detail page; it follows the artist, adding them to the user's saved artists.
 #: src/app/components/labels.rs
-#, fuzzy
 msgid "Add to Saved Artists"
-msgstr "Adicionar à lista de reprodução..."
+msgstr "Seguir artista"
 
 #. translators: This is the tooltip for the like/star button on an artist's detail page; it unfollows the artist, removing them from the user's saved artists.
 #: src/app/components/labels.rs
-#, fuzzy
 msgid "Remove from Saved Artists"
-msgstr "Você não tem listas de reprodução salvas."
+msgstr "Deixar de seguir artista"
 
 #. translators: This is the tooltip for the like/star button on a playlist's detail page; it saves the playlist to the user's saved playlists.
 #: src/app/components/labels.rs
-#, fuzzy
 msgid "Add to Saved Playlists"
-msgstr "Adicionar à lista de reprodução..."
+msgstr "Adicionar às playlists salvas"
 
 #. translators: This is the tooltip for the like/star button on a playlist's detail page; it removes the playlist from the user's saved playlists.
 #: src/app/components/labels.rs
-#, fuzzy
 msgid "Remove from Saved Playlists"
-msgstr "Você não tem listas de reprodução salvas."
+msgstr "Remover das playlists salvas"
 
 #. translators: This is part of a contextual menu attached to a playlist in the sidebar; this entry starts playing the playlist from the first track.
 #: src/app/components/labels.rs
@@ -169,32 +162,28 @@ msgstr "Ativar a ordem aleatória"
 
 #. translators: This is part of a contextual menu attached to a playlist in the sidebar; this entry deletes a playlist owned by the user.
 #: src/app/components/labels.rs
-#, fuzzy
 msgid "Delete Playlist"
-msgstr "Nova lista de reprodução"
+msgstr "Excluir playlist"
 
 #. translators: This is part of a contextual menu attached to a playlist in the sidebar; this entry unfollows a playlist the user does not own.
 #: src/app/components/labels.rs
-#, fuzzy
 msgid "Unfollow Playlist"
-msgstr "Todas as listas de reprodução"
+msgstr "Deixar de seguir playlist"
 
 #. translators: This is part of the menu of a playlist's page; this entry opens a dialog to edit the name, description, cover and visibility of a playlist owned by the user.
 #: src/app/components/labels.rs
 msgid "Edit Details"
-msgstr ""
+msgstr "Editar detalhes"
 
 #. translators: This is the caption shown in the header of a playlist's detail page when anyone can open the playlist.
 #: src/app/components/labels.rs
-#, fuzzy
 msgid "Public Playlist"
-msgstr "Todas as listas de reprodução"
+msgstr "Playlist pública"
 
 #. translators: This is the caption shown in the header of a playlist's detail page when nobody but its owner can open the playlist.
 #: src/app/components/labels.rs
-#, fuzzy
 msgid "Private Playlist"
-msgstr "Nova lista de reprodução"
+msgstr "Playlist privada"
 
 #. translators: This is the caption shown in the header of an album's detail page when the release is a full album.
 #. translators: An album in the back/forward history menu, while its name is loading.
@@ -210,25 +199,24 @@ msgstr "Álbum"
 #. translators: This is the caption shown in the header of an album's detail page when the release is a single.
 #: src/app/components/labels.rs
 msgid "Single"
-msgstr ""
+msgstr "Single"
 
 #. translators: This is the caption shown in the header of an album's detail page when the release is an EP (extended play).
 #: src/app/components/labels.rs
 msgid "EP"
-msgstr ""
+msgstr "EP"
 
 #. translators: Shown in place of a card list when the selected filter (e.g. "EPs") matches nothing.
 #. Translators: Shown in place of a card list when the selected filter (e.g. "EPs") matches nothing.
 #: src/app/components/labels.rs
 #: src/app/components/widgets/details_page/details_section.blp
 msgid "No items found for this filter"
-msgstr ""
+msgstr "Nada encontrado com este filtro"
 
 #. translators: This is the caption shown in the header of an album's detail page when the release is a compilation.
 #: src/app/components/labels.rs
-#, fuzzy
 msgid "Compilation"
-msgstr "Normal"
+msgstr "Coletânea"
 
 #. translators: Contextual menu entry starting a Track Radio queue of similar tracks based on this song.
 #: src/app/components/labels.rs
@@ -244,37 +232,37 @@ msgstr "Detalhes da música"
 
 #. translators: This notification is shown when a track was added to a playlist; {} is the name of the playlist.
 #: src/app/components/labels.rs
-#, fuzzy, rust-format
+#, rust-format
 msgid "Added to {}"
-msgstr "Adicionar a {}"
+msgstr "Adicionado a {}"
 
 #. translators: This notification is shown when nothing was added to a playlist, as it already lists the tracks; {} is the name of the playlist.
 #: src/app/components/labels.rs
 #, rust-format
 msgid "Already in {}"
-msgstr ""
+msgstr "Já está em {}"
 
 #. translators: This notification is shown when tracks were added to a playlist, except those it already lists; the first {} is the name of the playlist, the second {} is how many tracks were left out.
 #: src/app/components/labels.rs
 #, rust-format
 msgid "Added to {}, skipping {} track already in it"
 msgid_plural "Added to {}, skipping {} tracks already in it"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Adicionado a {}, pulando {} faixa que já estava lá"
+msgstr[1] "Adicionado a {}, pulando {} faixas que já estavam lá"
 
 #. translators: This shows up when in selection mode. This text should be as short as possible.
 #: src/app/components/labels.rs
-#, fuzzy, rust-format
+#, rust-format
 msgid "{} track selected"
 msgid_plural "{} tracks selected"
-msgstr[0] "{} música selecionada"
-msgstr[1] "{} músicas selecionadas"
+msgstr[0] "{} faixa selecionada"
+msgstr[1] "{} faixas selecionadas"
 
 #. translators: Header above the rest of the album, playlist or artist being played, on the queue page. {} is its name.
 #: src/app/components/labels.rs
-#, fuzzy, rust-format
+#, rust-format
 msgid "Next from: {}"
-msgstr "Mais de {}"
+msgstr "A seguir de: {}"
 
 #. translators: Description of the shuffle separation preference. {} is the number of other songs, chosen by the user. "When possible" because an album or playlist can have too few songs.
 #: src/app/components/labels.rs
@@ -286,7 +274,11 @@ msgid_plural ""
 "When possible, shuffle and repeat mode will play at least {} other songs "
 "before repeating a song"
 msgstr[0] ""
+"Quando possível, com aleatório e repetição ligados, toca pelo menos {} outra "
+"música antes de repetir uma"
 msgstr[1] ""
+"Quando possível, com aleatório e repetição ligados, toca pelo menos {} "
+"outras músicas antes de repetir uma"
 
 #. translators: This is part of a contextual menu attached to a single track; the full text is "More from <artist>".
 #: src/app/components/labels.rs
@@ -321,7 +313,7 @@ msgstr "Playlist"
 #. translators: A user's page in the back/forward history menu, while their name is loading.
 #: src/app/components/labels.rs
 msgid "User"
-msgstr ""
+msgstr "Usuário"
 
 #. translators: The search page in the back/forward history menu.
 #: src/app/components/labels.rs
@@ -332,12 +324,12 @@ msgstr "Buscar"
 #. translators: This notification is shown when uploading the cover of a playlist failed.
 #: src/app/components/mod.rs
 msgid "The playlist's cover could not be uploaded."
-msgstr ""
+msgstr "Não deu para enviar a capa da playlist."
 
 #. translators: This notification is shown when Spotify throttles requests.
 #: src/app/components/mod.rs src/connect/player.rs
 msgid "Rate limited by Spotify. Please wait a moment and try again."
-msgstr ""
+msgstr "O Spotify limitou os pedidos. Espere um pouco e tente de novo."
 
 #. translators: This notification is the default message for unhandled errors. Logs refer to console output.
 #: src/app/components/mod.rs
@@ -358,23 +350,23 @@ msgstr "Lançamentos"
 #: src/app/components/pages/details_playlist/model.rs
 msgid "A playlist's description can't be removed, so it was kept."
 msgstr ""
+"A descrição de uma playlist não pode ser removida, então ela foi mantida."
 
 #: src/app/components/pages/details_playlist/model.rs
 #: src/app/components/pages/saved_tracks/model.rs
-#, fuzzy, rust-format
+#, rust-format
 msgid "{} Track"
 msgid_plural "{} Tracks"
-msgstr[0] "Faixas"
-msgstr[1] "Faixas"
+msgstr[0] "{} faixa"
+msgstr[1] "{} faixas"
 
 #: src/app/components/pages/details_user/model.rs
 msgid "Profile"
-msgstr ""
+msgstr "Perfil"
 
 #: src/app/components/pages/details_user/widget.rs
-#, fuzzy
 msgid "Public Playlists"
-msgstr "Todas as listas de reprodução"
+msgstr "Playlists públicas"
 
 #: src/app/components/pages/lyrics/add_lyrics.rs
 msgid "Preparing and sending… This can take a minute on a slower computer."
@@ -652,31 +644,28 @@ msgid "Your library will be shown here."
 msgstr "Sua biblioteca será mostrada aqui."
 
 #: src/app/components/pages/saved_artists/model.rs
-#, fuzzy
 msgid "You have no saved artists."
-msgstr "Você não tem listas de reprodução salvas."
+msgstr "Você não tem artistas salvos."
 
 #: src/app/components/pages/saved_artists/model.rs
-#, fuzzy
 msgid "Your followed artists will be shown here."
-msgstr "Suas listas de reprodução serão mostradas aqui."
+msgstr "Os artistas que você segue serão mostrados aqui."
 
 #. translators: Filter of the saved playlists: shows all of them.
 #: src/app/components/pages/saved_playlists/model.rs
 #: src/app/models/card_enums.rs
 msgid "All"
-msgstr ""
+msgstr "Tudo"
 
 #. translators: Filter of the saved playlists: shows only those the user created.
 #: src/app/components/pages/saved_playlists/model.rs
-#, fuzzy
 msgid "Created"
-msgstr "Criar"
+msgstr "Criadas"
 
 #. translators: Filter of the saved playlists: shows only those made by others, which the user follows.
 #: src/app/components/pages/saved_playlists/model.rs
 msgid "Followed"
-msgstr ""
+msgstr "Seguidas"
 
 #: src/app/components/pages/saved_playlists/model.rs
 msgid "You have no saved playlists."
@@ -1009,31 +998,40 @@ msgstr "Configurar Spotify Soloist"
 
 #: src/app/components/shell/clipboard_import/mod.rs
 msgid "Open Spotify link?"
-msgstr ""
+msgstr "Abrir link do Spotify?"
 
 #: src/app/components/shell/clipboard_import/mod.rs
 msgid "There’s a Spotify album link in your clipboard. Open it in Canto?"
 msgstr ""
+"Tem um link de álbum do Spotify na sua área de transferência. Abrir no Canto?"
 
 #: src/app/components/shell/clipboard_import/mod.rs
 msgid "There’s a Spotify artist link in your clipboard. Open it in Canto?"
 msgstr ""
+"Tem um link de artista do Spotify na sua área de transferência. Abrir no "
+"Canto?"
 
 #: src/app/components/shell/clipboard_import/mod.rs
 msgid "There’s a Spotify playlist link in your clipboard. Open it in Canto?"
 msgstr ""
+"Tem um link de playlist do Spotify na sua área de transferência. Abrir no "
+"Canto?"
 
 #: src/app/components/shell/clipboard_import/mod.rs
 msgid "There’s a Spotify profile link in your clipboard. Open it in Canto?"
 msgstr ""
+"Tem um link de perfil do Spotify na sua área de transferência. Abrir no "
+"Canto?"
 
 #: src/app/components/shell/clipboard_import/mod.rs
 msgid "There’s a Spotify track link in your clipboard. Open it in Canto?"
 msgstr ""
+"Tem um link de música do Spotify na sua área de transferência. Abrir no "
+"Canto?"
 
 #: src/app/components/shell/clipboard_import/mod.rs
 msgid "Open"
-msgstr ""
+msgstr "Abrir"
 
 #: src/app/components/shell/command_palette/command_palette.blp
 #: src/app/components/pages/shortcuts/shortcuts.blp src/window.blp
@@ -1407,21 +1405,21 @@ msgstr "Este computador"
 #. translators: Shown in a toast after closing settings when a changed setting needs an app restart.
 #: src/app/components/shell/notification/mod.rs
 msgid "Please restart the app to apply the changes"
-msgstr ""
+msgstr "Reinicie o app para aplicar as mudanças"
 
 #. translators: Button in the toast that restarts the app to apply changed settings.
 #: src/app/components/shell/notification/mod.rs
 msgid "Restart"
-msgstr ""
+msgstr "Reiniciar"
 
 #: src/app/components/shell/notification/mod.rs
 msgid "Connection lost. Trying to reconnect…"
-msgstr ""
+msgstr "Conexão perdida. Tentando reconectar…"
 
 #. translators: Shown in a toast when the user presses Previous but there is no earlier track to play.
 #: src/app/components/shell/notification/mod.rs
 msgid "No previous track"
-msgstr ""
+msgstr "Não há faixa anterior"
 
 #: src/app/components/shell/playback/playback_controls.rs
 #: src/app/components/shell/mini_player.rs
@@ -1904,31 +1902,27 @@ msgstr "Grade"
 
 #: src/app/components/shell/navigation_panel/model.rs
 msgid "Song"
-msgstr ""
+msgstr "Música"
 
 #: src/app/components/shell/navigation_panel/model.rs
 msgid "Unnamed Playlist"
 msgstr "Lista de reprodução sem título"
 
 #: src/app/components/shell/navigation_panel/model.rs
-#, fuzzy
 msgid "Pinned Playlist"
-msgstr "Lista de reprodução sem título"
+msgstr "Playlist fixada"
 
 #: src/app/components/shell/navigation_panel/model.rs
-#, fuzzy
 msgid "Pinned Album"
-msgstr "Ver álbum"
+msgstr "Álbum fixado"
 
 #: src/app/components/shell/navigation_panel/model.rs
-#, fuzzy
 msgid "Pinned Artist"
-msgstr "Artistas"
+msgstr "Artista fixado"
 
 #: src/app/components/shell/navigation_panel/model.rs
-#, fuzzy
 msgid "Pinned Track"
-msgstr "Faixas salvas"
+msgstr "Faixa fixada"
 
 #: src/app/components/shell/navigation_panel/navigation_panel_item.rs
 msgid "All Playlists"
@@ -1936,7 +1930,7 @@ msgstr "Todas as listas de reprodução"
 
 #: src/app/components/shell/navigation_panel/navigation_panel_item.rs
 msgid "Pinned"
-msgstr ""
+msgstr "Fixados"
 
 #. Translators: title of the dialog that creates a new playlist
 #: src/app/components/shell/navigation_panel/navigation_panel.rs
@@ -1970,9 +1964,8 @@ msgstr "Como o Canto deve fechar enquanto reproduz áudio?"
 
 #: src/app/components/shell/window/close_dialog.rs
 #: src/app/components/pages/settings/settings.blp
-#, fuzzy
 msgid "Run in Background"
-msgstr "Backend de áudio"
+msgstr "Continuar em segundo plano"
 
 #: src/app/components/shell/window/close_dialog.rs
 #: src/app/components/pages/settings/settings.blp
@@ -1982,7 +1975,7 @@ msgstr "Fechar"
 
 #: src/app/components/shell/window/close_dialog.rs
 msgid "Remember my choice"
-msgstr ""
+msgstr "Lembrar minha escolha"
 
 #: src/app/components/widgets/details_page/artwork_viewer.rs
 msgid "Artwork"
@@ -2026,7 +2019,6 @@ msgstr "Ver capa em tela cheia"
 
 #: src/app/components/widgets/details_page/header.rs
 #: src/app/components/widgets/details_page/header.blp
-#, fuzzy
 msgid "Add to Library"
 msgstr "Adicionar à biblioteca"
 
@@ -2124,11 +2116,11 @@ msgstr "Data de lançamento"
 
 #: src/app/components/widgets/track_list/track_row.rs
 msgid "Explicit Content is Disabled"
-msgstr ""
+msgstr "Conteúdo explícito desativado"
 
 #: src/app/components/widgets/track_list/track_row.rs
 msgid "Not Available in Your Region"
-msgstr ""
+msgstr "Indisponível na sua região"
 
 #: src/app/components/widgets/selection/component.rs
 msgid "Tracks saved!"
@@ -2137,32 +2129,31 @@ msgstr "Faixas foram salvas!"
 #. translators: Title of the dialog asking to confirm clearing the play queue, from its trash button.
 #: src/app/components/widgets/queue_list/model.rs
 msgid "Clear the Queue?"
-msgstr ""
+msgstr "Limpar a fila?"
 
 #. translators: Body of the dialog asking to confirm clearing the play queue.
 #: src/app/components/widgets/queue_list/model.rs
 msgid "All tracks added to the queue will be removed."
-msgstr ""
+msgstr "Todas as faixas adicionadas à fila serão removidas."
 
 #. translators: Button of the dialog asking to confirm clearing the play queue: clears it.
 #. Translators: Label for the button that clears the cache
 #: src/app/components/widgets/queue_list/model.rs
 #: src/app/components/pages/settings/settings.blp
 msgid "Clear"
-msgstr ""
+msgstr "Limpar"
 
 #. Translators: Sort option. Orders items alphabetically by their title
 #. (A-Z, case-insensitive).
 #: src/app/models/card_enums.rs
 msgid "Alphabetic"
-msgstr ""
+msgstr "Ordem alfabética"
 
 #. Translators: Sort option. Orders items by their release date, with the
 #. newest releases appearing first.
 #: src/app/models/card_enums.rs
-#, fuzzy
 msgid "Date Released"
-msgstr "Lançamento"
+msgstr "Data de lançamento"
 
 #. Translators: Sort option. Shows items in a shuffled order; a button
 #. next to the menu shuffles them again.
@@ -2172,15 +2163,15 @@ msgstr "Aleatório"
 
 #: src/app/models/card_enums.rs
 msgid "Singles"
-msgstr ""
+msgstr "Singles"
 
 #: src/app/models/card_enums.rs
 msgid "EPs"
-msgstr ""
+msgstr "EPs"
 
 #: src/app/models/card_enums.rs
 msgid "Compilations"
-msgstr ""
+msgstr "Coletâneas"
 
 #: src/app/mod.rs
 msgid "No track is currently playing"
@@ -2314,34 +2305,31 @@ msgstr "Esta versão do Soloist para de funcionar em {days} dias"
 #. the device awake while music plays.
 #: src/inhibitor.rs
 msgid "Playing music"
-msgstr ""
+msgstr "Tocando música"
 
 #: src/player/mod.rs
 msgid "Playback is Temporarily Unavailable"
-msgstr ""
+msgstr "Reprodução temporariamente indisponível"
 
 #: crates/canto-api/src/defaults.rs
-#, fuzzy
 msgid "Untitled Album"
-msgstr "Ver álbum"
+msgstr "Álbum sem título"
 
 #: crates/canto-api/src/defaults.rs
-#, fuzzy
 msgid "Untitled Playlist"
-msgstr "Lista de reprodução sem título"
+msgstr "Playlist sem título"
 
 #: crates/canto-api/src/defaults.rs
 msgid "Untitled"
-msgstr ""
+msgstr "Sem título"
 
 #: crates/canto-api/src/defaults.rs crates/canto-api/src/models.rs
-#, fuzzy
 msgid "Unknown Artist"
-msgstr "Artistas"
+msgstr "Artista desconhecido"
 
 #: crates/canto-api/src/defaults.rs
 msgid "Unknown User"
-msgstr ""
+msgstr "Usuário desconhecido"
 
 #. Translators: This refers to a music label
 #: src/app/components/pages/details_album/release_details.blp
@@ -2363,19 +2351,18 @@ msgstr "Boas-vindas ao Canto"
 
 #. Translators: Login window subtitle
 #: src/app/components/pages/login/login.blp
-#, fuzzy
 msgid "Log in with your Spotify Account"
-msgstr "Entrar no Spotify Premium"
+msgstr "Entre com sua conta do Spotify"
 
 #. Translators: Premium requirement notice shown on the login page.
 #: src/app/components/pages/login/login.blp
 msgid "A Spotify Premium subscription is required."
-msgstr ""
+msgstr "É preciso ter uma assinatura do Spotify Premium."
 
 #. Translators: This error is shown when a non-premium account is detected.
 #: src/app/components/pages/login/login.blp
 msgid "Your account does not have a Spotify Premium subscription."
-msgstr ""
+msgstr "Sua conta não tem assinatura do Spotify Premium."
 
 #. Translators: This error is shown when login fails. Browser extensions such as ad or privacy blockers can break the login page.
 #: src/app/components/pages/login/login.blp
@@ -2383,11 +2370,13 @@ msgid ""
 "Login failed. Please check your connection and browser extensions before "
 "trying again."
 msgstr ""
+"Não deu para entrar. Confira sua conexão e as extensões do navegador antes "
+"de tentar de novo."
 
 #. Translators: Log in button label
 #: src/app/components/pages/login/login.blp
 msgid "Log in with Spotify…"
-msgstr ""
+msgstr "Entrar com o Spotify…"
 
 #. Translators: Login screen option to browse and play a local music folder without Spotify.
 #: src/app/components/pages/login/login.blp
@@ -2572,31 +2561,27 @@ msgstr "Nada na fila"
 
 #: src/app/components/pages/search/search.blp
 msgid "Filter"
-msgstr ""
+msgstr "Filtrar"
 
 #: src/app/components/pages/search/search.blp
 msgid "Filter by Type"
-msgstr ""
+msgstr "Filtrar por tipo"
 
 #: src/app/components/pages/search/search.blp
-#, fuzzy
 msgid "_Artist"
-msgstr "Artistas"
+msgstr "_Artistas"
 
 #: src/app/components/pages/search/search.blp
-#, fuzzy
 msgid "_Albums"
-msgstr "Álbuns"
+msgstr "Á_lbuns"
 
 #: src/app/components/pages/search/search.blp
-#, fuzzy
 msgid "_Playlists"
-msgstr "Listas de reprodução"
+msgstr "_Playlists"
 
 #: src/app/components/pages/search/search.blp
-#, fuzzy
 msgid "_Tracks"
-msgstr "Faixas"
+msgstr "_Faixas"
 
 #. Translators: Title for the empty search page (initial state).
 #: src/app/components/pages/search/search.blp
@@ -2616,100 +2601,99 @@ msgstr "Equalizador"
 
 #: src/app/components/pages/settings/equalizer.blp
 msgid "Adjust gain per frequency band (−12 to +12 dB)"
-msgstr ""
+msgstr "Ajuste o ganho de cada banda de frequência (−12 a +12 dB)"
 
 #: src/app/components/pages/settings/equalizer.blp
 msgid "Lock the equalizer bands to prevent accidental changes"
-msgstr ""
+msgstr "Travar as bandas do equalizador para evitar mudanças sem querer"
 
 #: src/app/components/pages/settings/equalizer.blp
 msgid "31"
-msgstr ""
+msgstr "31"
 
 #: src/app/components/pages/settings/equalizer.blp
 msgid "62"
-msgstr ""
+msgstr "62"
 
 #: src/app/components/pages/settings/equalizer.blp
 msgid "125"
-msgstr ""
+msgstr "125"
 
 #: src/app/components/pages/settings/equalizer.blp
 msgid "250"
-msgstr ""
+msgstr "250"
 
 #: src/app/components/pages/settings/equalizer.blp
 msgid "500"
-msgstr ""
+msgstr "500"
 
 #: src/app/components/pages/settings/equalizer.blp
 msgid "1k"
-msgstr ""
+msgstr "1k"
 
 #: src/app/components/pages/settings/equalizer.blp
 msgid "2k"
-msgstr ""
+msgstr "2k"
 
 #: src/app/components/pages/settings/equalizer.blp
 msgid "4k"
-msgstr ""
+msgstr "4k"
 
 #: src/app/components/pages/settings/equalizer.blp
 msgid "8k"
-msgstr ""
+msgstr "8k"
 
 #: src/app/components/pages/settings/equalizer.blp
 msgid "16k"
-msgstr ""
+msgstr "16k"
 
 #: src/app/components/pages/settings/pan.blp
 msgid "Stereo Pan"
-msgstr ""
+msgstr "Balanço estéreo"
 
 #: src/app/components/pages/settings/pan.blp
 msgid "Adjust the balance between the left and right channels"
-msgstr ""
+msgstr "Ajuste o equilíbrio entre os canais esquerdo e direito"
 
 #: src/app/components/pages/settings/pan.blp
 msgid "Lock the balance to prevent accidental changes"
-msgstr ""
+msgstr "Travar o balanço para evitar mudanças sem querer"
 
 #: src/app/components/pages/settings/pan.blp
 msgid "Left"
-msgstr ""
+msgstr "Esquerda"
 
 #: src/app/components/pages/settings/pan.blp
 msgid "Center"
-msgstr ""
+msgstr "Centro"
 
 #: src/app/components/pages/settings/pan.blp
-#, fuzzy
 msgid "Right"
-msgstr "Claro"
+msgstr "Direita"
 
 #: src/app/components/pages/settings/pitch.blp
 msgid "Pitch Shift"
-msgstr ""
+msgstr "Mudança de tom"
 
 #: src/app/components/pages/settings/pitch.blp
 msgid "Shift the pitch up or down in cents (1 cent = 1/100 of a semitone)"
-msgstr ""
+msgstr "Suba ou desça o tom em cents (1 cent = 1/100 de semitom)"
 
 #: src/app/components/pages/settings/pitch.blp
 msgid "Lock the pitch to prevent accidental changes"
-msgstr ""
+msgstr "Travar o tom para evitar mudanças sem querer"
 
 #: src/app/components/pages/settings/pitch.blp
 msgid "-100"
-msgstr ""
+msgstr "-100"
 
 #: src/app/components/pages/settings/pitch.blp
 msgid "0"
-msgstr ""
+msgstr "0"
 
 #: src/app/components/pages/settings/pitch.blp
 msgid "+100"
-msgstr ""
+msgstr "+100"
 
 #: src/app/components/pages/settings/settings.blp
 #: src/app/components/pages/shortcuts/shortcuts.blp
@@ -2807,36 +2791,36 @@ msgstr "Reprodução"
 #. Translators: Title for an item in preferences
 #: src/app/components/pages/settings/settings.blp
 msgid "Close Window Behavior"
-msgstr ""
+msgstr "Ao fechar a janela"
 
 #. Translators: Description for the close window behavior preference
 #: src/app/components/pages/settings/settings.blp
 msgid "Canto's behavior when closing the main window"
-msgstr ""
+msgstr "O que o Canto faz quando você fecha a janela principal"
 
 #: src/app/components/pages/settings/settings.blp
 msgid "Ask"
-msgstr ""
+msgstr "Perguntar"
 
 #. Translators: Title for the keep device awake toggle in preferences
 #: src/app/components/pages/settings/settings.blp
 msgid "Keep Device Awake While Playing"
-msgstr ""
+msgstr "Manter o computador acordado enquanto toca"
 
 #. Translators: Description for the keep device awake toggle
 #: src/app/components/pages/settings/settings.blp
 msgid "Prevent the system from automatically suspending while audio is playing"
-msgstr ""
+msgstr "Impede o sistema de suspender sozinho enquanto há áudio tocando"
 
 #. Translators: Title for the skip explicit tracks toggle in preferences
 #: src/app/components/pages/settings/settings.blp
 msgid "Skip Explicit Tracks"
-msgstr ""
+msgstr "Pular faixas explícitas"
 
 #. Translators: Description for the skip explicit tracks toggle
 #: src/app/components/pages/settings/settings.blp
 msgid "Automatically skip tracks marked as explicit"
-msgstr ""
+msgstr "Pular automaticamente as faixas marcadas como explícitas"
 
 #. Translators: Title for automatic track radio continuation toggle
 #: src/app/components/pages/settings/settings.blp
@@ -2851,7 +2835,7 @@ msgstr "Continuar tocando faixas semelhantes automaticamente ao fim da fila"
 #. Translators: Title for the shuffle separation preference
 #: src/app/components/pages/settings/settings.blp
 msgid "Shuffle Separation"
-msgstr ""
+msgstr "Separação no aleatório"
 
 #. Translators: Title for the manual synced lyrics offset preference
 #: src/app/components/pages/settings/settings.blp
@@ -2866,52 +2850,55 @@ msgstr "Valor positivo adianta a letra; negativo atrasa"
 #. Translators: Header for a group of preference items regarding data caching
 #: src/app/components/pages/settings/settings.blp
 msgid "Caching"
-msgstr ""
+msgstr "Cache"
 
 #. Translators: Description under the Caching preferences header
 #: src/app/components/pages/settings/settings.blp
 msgid "Control how Canto caches data locally."
-msgstr ""
+msgstr "Controle como o Canto guarda dados em cache neste computador."
 
 #. Translators: Title for the in-memory cache size preference
 #: src/app/components/pages/settings/settings.blp
 msgid "Memory Cache Size (MB)"
-msgstr ""
+msgstr "Tamanho do cache em memória (MB)"
 
 #. Translators: Description for the in-memory cache size preference
 #: src/app/components/pages/settings/settings.blp
 msgid "Maximum memory allocated for caching data while Canto is running."
 msgstr ""
+"Máximo de memória para guardar dados em cache enquanto o Canto está aberto."
 
 #. Translators: Title for the on-disk image cache size preference
 #: src/app/components/pages/settings/settings.blp
 msgid "Disk Cache Size (MB)"
-msgstr ""
+msgstr "Tamanho do cache em disco (MB)"
 
 #. Translators: Description for the on-disk image cache size preference
 #: src/app/components/pages/settings/settings.blp
 msgid "Maximum disk space allocated for caching data between sessions."
 msgstr ""
+"Máximo de espaço em disco para guardar dados em cache entre uma sessão e "
+"outra."
 
 #. Translators: Title for the disk audio cache size preference
 #: src/app/components/pages/settings/settings.blp
 msgid "Audio Cache Size (MB)"
-msgstr ""
+msgstr "Tamanho do cache de áudio (MB)"
 
 #. Translators: Description for the disk audio cache size preference
 #: src/app/components/pages/settings/settings.blp
 msgid "Maximum disk space allocated for caching downloaded audio."
-msgstr ""
+msgstr "Máximo de espaço em disco para guardar o áudio baixado."
 
 #. Translators: Title for the clear cache action row
 #: src/app/components/pages/settings/settings.blp
 msgid "Clear Cache"
-msgstr ""
+msgstr "Limpar cache"
 
 #. Translators: Description for the clear cache action row
 #: src/app/components/pages/settings/settings.blp
 msgid "Remove all cached data and images stored on disk"
-msgstr ""
+msgstr "Remover todos os dados e imagens em cache guardados no disco"
 
 #. Translators: Title of the Audio page in Preferences.
 #. Translators: Header for a group of preference items regarding audio
@@ -2942,6 +2929,7 @@ msgstr "Qualidade do áudio"
 #: src/app/components/pages/settings/settings.blp
 msgid "Streaming bitrate from Spotify (higher uses more bandwidth)"
 msgstr ""
+"Taxa de bits do streaming do Spotify (quanto mais alta, mais banda usa)"
 
 #: src/app/components/pages/settings/settings.blp
 msgid "Normal"
@@ -2957,16 +2945,15 @@ msgstr "Muito alta"
 
 #: src/app/components/pages/settings/settings.blp
 msgid "Lossless"
-msgstr ""
+msgstr "Sem perdas"
 
 #: src/app/components/pages/settings/settings.blp
-#, fuzzy
 msgid "Audio Format"
-msgstr "Qualidade do Áudio"
+msgstr "Formato do áudio"
 
 #: src/app/components/pages/settings/settings.blp
 msgid "Sample bit depth for audio output"
-msgstr ""
+msgstr "Profundidade de bits das amostras na saída de áudio"
 
 #. Translators: Title for an item in preferences
 #: src/app/components/pages/settings/settings.blp
@@ -2975,7 +2962,7 @@ msgstr "Reprodução sem intervalos"
 
 #: src/app/components/pages/settings/settings.blp
 msgid "Eliminates silence between consecutive tracks"
-msgstr ""
+msgstr "Elimina o silêncio entre uma faixa e a próxima"
 
 #. Translators: Title for the crossfade duration preference
 #: src/app/components/pages/settings/settings.blp
@@ -2989,119 +2976,118 @@ msgstr "Mistura suavemente o fim e o começo entre faixas (0 desativa)"
 
 #: src/app/components/pages/settings/settings.blp
 msgid "Volume Curve"
-msgstr ""
+msgstr "Curva de volume"
 
 #: src/app/components/pages/settings/settings.blp
 msgid "Controls how the volume slider responds"
-msgstr ""
+msgstr "Define como o controle de volume responde"
 
 #: src/app/components/pages/settings/settings.blp
 msgid "Logarithmic"
-msgstr ""
+msgstr "Logarítmica"
 
 #: src/app/components/pages/settings/settings.blp
 msgid "Linear"
-msgstr ""
+msgstr "Linear"
 
 #: src/app/components/pages/settings/settings.blp
 msgid "Cubic"
-msgstr ""
+msgstr "Cúbica"
 
 #: src/app/components/pages/settings/settings.blp
-#, fuzzy
 msgid "Mono Audio"
-msgstr "Áudio"
+msgstr "Áudio mono"
 
 #: src/app/components/pages/settings/settings.blp
 msgid ""
 "Mix left and right channels together so both speakers play the same audio"
 msgstr ""
+"Mistura os canais esquerdo e direito para as duas caixas tocarem o mesmo "
+"áudio"
 
 #: src/app/components/pages/settings/settings.blp
-#, fuzzy
 msgid "Normalisation"
-msgstr "Normal"
+msgstr "Normalização"
 
 #: src/app/components/pages/settings/settings.blp
 msgid "Adjust volume levels between tracks for consistent loudness"
-msgstr ""
+msgstr "Ajusta o volume entre as faixas para todas soarem no mesmo nível"
 
 #: src/app/components/pages/settings/settings.blp
 msgid "Enable Normalisation"
-msgstr ""
+msgstr "Ativar normalização"
 
 #: src/app/components/pages/settings/settings.blp
 msgid "Automatically adjust volume between tracks"
-msgstr ""
+msgstr "Ajustar automaticamente o volume entre as faixas"
 
 #: src/app/components/pages/settings/settings.blp
 msgid "Normalisation Type"
-msgstr ""
+msgstr "Tipo de normalização"
 
 #: src/app/components/pages/settings/settings.blp
 msgid "How gain values are selected"
-msgstr ""
+msgstr "Como os valores de ganho são escolhidos"
 
 #: src/app/components/pages/settings/settings.blp
 msgid "Auto"
-msgstr ""
+msgstr "Automático"
 
 #: src/app/components/pages/settings/settings.blp
 msgid "Normalisation Method"
-msgstr ""
+msgstr "Método de normalização"
 
 #: src/app/components/pages/settings/settings.blp
 msgid "Basic clips peaks, Dynamic uses a limiter"
-msgstr ""
+msgstr "O básico corta os picos; o dinâmico usa um limitador"
 
 #: src/app/components/pages/settings/settings.blp
 msgid "Dynamic"
-msgstr ""
+msgstr "Dinâmico"
 
 #: src/app/components/pages/settings/settings.blp
 msgid "Basic"
-msgstr ""
+msgstr "Básico"
 
 #: src/app/components/pages/settings/settings.blp
 msgid "Pre-gain (dB)"
-msgstr ""
+msgstr "Pré-ganho (dB)"
 
 #: src/app/components/pages/settings/settings.blp
 msgid "Additional gain applied before normalisation"
-msgstr ""
+msgstr "Ganho extra aplicado antes da normalização"
 
 #: src/app/components/pages/settings/settings.blp
 msgid "Threshold (dBFS)"
-msgstr ""
+msgstr "Limiar (dBFS)"
 
 #: src/app/components/pages/settings/settings.blp
 msgid "Ceiling for dynamic normalisation"
-msgstr ""
+msgstr "Teto da normalização dinâmica"
 
 #: src/app/components/pages/settings/settings.blp
 msgid "Attack (ms)"
-msgstr ""
+msgstr "Ataque (ms)"
 
 #: src/app/components/pages/settings/settings.blp
 msgid "How quickly the limiter reacts to peaks"
-msgstr ""
+msgstr "A rapidez com que o limitador reage aos picos"
 
 #: src/app/components/pages/settings/settings.blp
-#, fuzzy
 msgid "Release (ms)"
-msgstr "Lançamentos"
+msgstr "Liberação (ms)"
 
 #: src/app/components/pages/settings/settings.blp
 msgid "How quickly the limiter recovers after peaks"
-msgstr ""
+msgstr "A rapidez com que o limitador se recupera depois dos picos"
 
 #: src/app/components/pages/settings/settings.blp
 msgid "Knee (dB)"
-msgstr ""
+msgstr "Joelho (dB)"
 
 #: src/app/components/pages/settings/settings.blp
 msgid "Width of the soft knee for the limiter"
-msgstr ""
+msgstr "Largura do joelho suave do limitador"
 
 #. Translators: Header for a group of preference items regarding network
 #: src/app/components/pages/settings/settings.blp
@@ -3529,7 +3515,7 @@ msgstr "Painel lateral"
 #: src/app/components/widgets/playlist_dialog/playlist_dialog.blp
 #: src/app/components/widgets/playlist_dialog/widget.rs
 msgid "Choose Cover"
-msgstr ""
+msgstr "Escolher capa"
 
 #. Translators: label for the entry containing the name of a new playlist
 #: src/app/components/widgets/playlist_dialog/playlist_dialog.blp
@@ -3539,19 +3525,18 @@ msgstr "Nome"
 #. Translators: placeholder of the description of a new playlist
 #: src/app/components/widgets/playlist_dialog/playlist_dialog.blp
 msgid "Add an optional description"
-msgstr ""
+msgstr "Adicione uma descrição (opcional)"
 
 #. Translators: shown in the dialog creating a new playlist when creating it failed
 #: src/app/components/widgets/playlist_dialog/playlist_dialog.blp
 #: src/app/components/widgets/playlist_dialog/widget.rs
-#, fuzzy
 msgid "The playlist could not be created."
-msgstr "Nova lista de reprodução criada."
+msgstr "Não deu para criar a playlist."
 
 #. Translators: label of the switch making a new playlist public
 #: src/app/components/widgets/playlist_dialog/playlist_dialog.blp
 msgid "Make public"
-msgstr ""
+msgstr "Tornar pública"
 
 #. Translators: Button that creates a new playlist
 #: src/app/components/widgets/playlist_dialog/playlist_dialog.blp
@@ -3561,31 +3546,29 @@ msgstr "Criar"
 
 #. Translators: placeholder of the search entry of the list of playlists a track can be added to
 #: src/app/components/widgets/playlist_picker/playlist_picker.blp
-#, fuzzy
 msgid "Find a playlist"
-msgstr "Adicionar à lista de reprodução..."
+msgstr "Buscar uma playlist"
 
 #. Translators: shown in the list of playlists a track can be added to when the search matches none
 #: src/app/components/widgets/playlist_picker/playlist_picker.blp
-#, fuzzy
 msgid "No playlists found"
-msgstr "Nova lista de reprodução criada."
+msgstr "Nenhuma playlist encontrada"
 
 #: src/app/components/widgets/card_list/card_view_menu.blp
 msgid "Icon Size"
-msgstr ""
+msgstr "Tamanho dos ícones"
 
 #: src/app/components/widgets/card_list/card_view_menu.blp
 msgid "Decrease Icon Size"
-msgstr ""
+msgstr "Diminuir tamanho dos ícones"
 
 #: src/app/components/widgets/card_list/card_view_menu.blp
 msgid "Increase Icon Size"
-msgstr ""
+msgstr "Aumentar tamanho dos ícones"
 
 #: src/app/components/widgets/card_list/card_view_menu.blp
 msgid "Filters"
-msgstr ""
+msgstr "Filtros"
 
 #. Translators: Tooltip of the button next to the view menu, shown
 #. when the "Random" sort is on. Each click shuffles the items again.
@@ -3650,7 +3633,7 @@ msgstr ""
 
 #: src/window.blp
 msgid "Report Issue"
-msgstr ""
+msgstr "Relatar problema"
 
 #: src/window.blp
 msgid "About Canto"
@@ -3662,7 +3645,7 @@ msgstr "Sair"
 
 #: src/app/components/pages/details_album/widget.rs
 msgid "Details"
-msgstr ""
+msgstr "Detalhes"
 
 #. translators: Button label. Deselects all songs, once they are all selected.
 #: src/app/components/pages/queue/widget.rs
@@ -3706,7 +3689,7 @@ msgstr "Biblioteca local reescaneada"
 #. Translators: Toast shown after the user clears the cache in settings.
 #: src/app/components/pages/settings/settings_model.rs
 msgid "Cache cleared"
-msgstr ""
+msgstr "Cache limpo"
 
 #. Translators: Tab label for what Genius knows about the current song (credits, bio, artist) in utility panel.
 #: src/app/components/shell/utility_panel/utility_panel.blp
@@ -3725,41 +3708,38 @@ msgstr "Ocultar painel lateral"
 
 #. translators: Title of the dialog asking to confirm deleting a playlist.
 #: src/app/components/utils.rs
-#, fuzzy
 msgid "Delete Playlist?"
-msgstr "Nova lista de reprodução"
+msgstr "Excluir playlist?"
 
 #. translators: Body of the dialog asking to confirm deleting a playlist.
 #: src/app/components/utils.rs
 msgid "The playlist will be removed from your library."
-msgstr ""
+msgstr "A playlist será removida da sua biblioteca."
 
 #. translators: Button of the dialog asking to confirm deleting a playlist: deletes it.
 #: src/app/components/utils.rs
 msgid "Delete"
-msgstr ""
+msgstr "Excluir"
 
 #. translators: Title of the dialog editing the details of a playlist.
 #: src/app/components/widgets/playlist_dialog/widget.rs
-#, fuzzy
 msgid "Edit Playlist Details"
-msgstr "Adicionar à lista de reprodução..."
+msgstr "Editar detalhes da playlist"
 
 #. translators: Button of the dialog editing the details of a playlist: saves them.
 #: src/app/components/widgets/playlist_dialog/widget.rs
 msgid "Save"
-msgstr ""
+msgstr "Salvar"
 
 #. translators: Shown in the dialog editing the details of a playlist when saving them failed.
 #: src/app/components/widgets/playlist_dialog/widget.rs
-#, fuzzy
 msgid "The playlist could not be saved."
-msgstr "Nova lista de reprodução criada."
+msgstr "Não deu para salvar a playlist."
 
 #. translators: Name of the file filter of the dialog picking a playlist's cover.
 #: src/app/components/widgets/playlist_dialog/widget.rs
 msgid "Images"
-msgstr ""
+msgstr "Imagens"
 
 #: src/app/state/app_state.rs
 msgid "Failed to open link!"
