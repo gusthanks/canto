@@ -162,29 +162,47 @@ impl CardList {
         let current_layout = Rc::new(Cell::new(CardLayout::Vertical));
         let current_filter = Rc::new(RefCell::new(CardFilter::All));
 
-        // Re-apply the row limit every frame using the FlowBox's actual
-        // laid-out geometry. GTK4 FlowBox doesn't emit a resize signal, and the
-        // real column count (after theme padding, spacing rounding, and
-        // hexpand distribution) can differ from a pixel-math estimate. Reading
-        // the children's allocated positions each frame keeps the row limit
-        // correct across resizes, card size/layout changes, and content loads.
-        // `set_visible` is a no-op when the value is unchanged, so a steady
-        // state does not trigger relayouts.
+        // Re-apply the row limit from the FlowBox's actual laid-out geometry.
+        // GTK4 FlowBox doesn't emit a resize signal, and the real column
+        // count (after theme padding, spacing rounding, and hexpand
+        // distribution) can differ from a pixel-math estimate. Every resize,
+        // card size/layout change, and content load ends in an allocation of
+        // the grid, so that is when the limit is checked again: one frame
+        // later, because cards cannot be shown or hidden while allocating.
+        // This used to be a tick callback that never ended, which kept every
+        // list on screen asking for a new frame with the window at rest (24/12)
+        let pending = Rc::new(Cell::new(false));
         let max_rows_for_tick = Rc::clone(&max_rows);
         let current_size_for_tick = Rc::clone(&current_size);
         let current_layout_for_tick = Rc::clone(&current_layout);
         let current_filter_for_tick = Rc::clone(&current_filter);
-        flowbox.add_tick_callback(move |fb, _| {
-            if let Some(rows) = max_rows_for_tick.get() {
-                apply_grid_constraint(
-                    fb,
-                    rows,
-                    current_size_for_tick.get(),
-                    current_layout_for_tick.get(),
-                    &current_filter_for_tick.borrow(),
-                );
+        let flowbox_weak = flowbox.downgrade();
+        grid.set_on_allocated(move || {
+            if max_rows_for_tick.get().is_none() || pending.get() {
+                return;
             }
-            glib::ControlFlow::Continue
+            let Some(flowbox) = flowbox_weak.upgrade() else {
+                return;
+            };
+            pending.set(true);
+            let pending = Rc::clone(&pending);
+            let max_rows = Rc::clone(&max_rows_for_tick);
+            let current_size = Rc::clone(&current_size_for_tick);
+            let current_layout = Rc::clone(&current_layout_for_tick);
+            let current_filter = Rc::clone(&current_filter_for_tick);
+            flowbox.add_tick_callback(move |fb, _| {
+                pending.set(false);
+                if let Some(rows) = max_rows.get() {
+                    apply_grid_constraint(
+                        fb,
+                        rows,
+                        current_size.get(),
+                        current_layout.get(),
+                        &current_filter.borrow(),
+                    );
+                }
+                glib::ControlFlow::Break
+            });
         });
 
         Self {
@@ -625,7 +643,7 @@ impl CardList {
     ///
     /// Inserts slightly more placeholders than strictly needed (one extra row's
     /// worth) so the constrained area is never left under-filled if the column
-    /// estimate is low. The per-frame reconcile in the tick callback hides any
+    /// estimate is low. The reconcile that follows each allocation hides any
     /// overflow once the real geometry is known.
     pub fn show_placeholders(&self) {
         if self.flowbox.first_child().is_none() {
