@@ -195,6 +195,7 @@ as pushed and once merged into its target.
 | App tests, GNOME 50 and GNOME 51 | `scripts/dev/check.sh`, the gresource, `scripts/dev/gtk-tests.sh` with renders, `scripts/dev/tests.sh` | 11 min each |
 | Crate tests | `cargo test` for every crate but the app, with an empty keyring | 4 min |
 | Flatpak | the release manifest, x86_64 (also aarch64 on a pull request to `main`), and the sizes | 8 min |
+| App opens, numbers at rest | `scripts/perf/open-idle.sh` on a release build: the app itself with local music, a minute at rest, seven screenshots | 11 min |
 
 - GNOME 50 (Fedora 44: GTK 4.22, libadwaita 1.9) is the oldest Canto supports
   and what the Flatpak runtime ships. GNOME 51 (Fedora 45) is what a rolling
@@ -207,6 +208,19 @@ as pushed and once merged into its target.
 - Artifacts of a run: the GTK renders (the PNGs) and the test logs of each
   GNOME version, the Flatpak bundle, and the sizes (bundle, binary, resources
   and installed bytes, also in the run's summary).
+- "App opens" is the only job that runs the app itself. The source is a
+  generated folder of local music, the one mode whose window opens with no
+  login. Its numbers (an artifact, and in the run's summary) are the seconds
+  to the window; at rest the processor share, the wakeups a second, memory
+  and threads; and the bytes of the session log and written to disk after a
+  walk through the screens. The main thread's wakeups stand for the frames:
+  about 180 a second was a frame clock that never stopped, and near 0 is one
+  that does. On 24/12 a run measured 0.0 of them, 0.01 % of a processor and
+  154 MB. Compare a branch with the last run on `main` before merging
+  anything done for lightness. The screen is virtual and drawn by cairo, so
+  the numbers compare runs and are not what a notebook shows. The seven
+  screenshots are an artifact, and one sheet of them is in the job log in
+  base64.
 - After a failure the job prints the scripts' full logs, so the cause can be
   read from the job log alone: `gh api repos/OWNER/REPO/actions/jobs/ID/logs`.
 - The Flatpak build has one definition, `.github/workflows/canto-flatpak.yml`,

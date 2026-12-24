@@ -126,6 +126,17 @@ and passed on a machine with 1.10. Match both, as the drawer rules in
 `src/app.css` do. The canto-tests workflow runs the GTK tests on 1.9; check
 `assert_drawer_layout` in `src/app/components/gtk_tests/shell_layout.rs`.
 
+**A tick callback that never ends keeps the window drawing.** GTK runs the
+frame clock for as long as a widget has a tick callback, so one that always
+returns `ControlFlow::Continue` wakes the app on every frame with nothing on
+screen moving: two of them made the main thread wake 180 times a second at
+rest (24/12). End the callback when its work is done and start it again from
+what can change the answer: the end of an allocation (`set_on_allocated` in
+`src/app/components/widgets/card_list/card_grid.rs`), or the clock's
+after-paint signal, which only runs on frames the window draws anyway
+(`align_top_center_with_sidebar` in `src/app/components/shell/layout/mod.rs`).
+The "App opens" job of canto-tests shows the main thread's wakeups at rest.
+
 **The `.blp` default shows in tests.** Code that fills a widget may not run in a
 test, so the default from the `.blp` renders. When removing a text or icon,
 clear the `.blp` default too, not only the Rust setter.
