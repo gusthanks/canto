@@ -824,6 +824,21 @@ fn assert_library_rails_beside_panel() {
         .parent()
         .is_some_and(|pane| pane.is_child_visible());
     let rail_while_sliding = library_widget.has_css_class("navigation-panel--rail");
+    // The refit comes with the frame after the one that laid the panel out
+    // of sight, and a frame of the headless display takes a second: frames
+    // are waited for, not a reading that holds still. Closed about 250 ms
+    // before a frame, the panel was drawn out of sight while its animation
+    // still ran, nothing read changed for the next two frames, and the shot
+    // was taken with the rail still there (24/12)
+    let deadline = std::time::Instant::now() + std::time::Duration::from_secs(10);
+    while panel_widget
+        .parent()
+        .is_some_and(|pane| pane.is_child_visible())
+        && std::time::Instant::now() < deadline
+    {
+        pump(50);
+    }
+    wait_frames(&shell.window, 2);
     let after_close = shoot_shell(&shell, 1200, false);
     tick.remove();
     gtk_settings.set_gtk_enable_animations(animations);
