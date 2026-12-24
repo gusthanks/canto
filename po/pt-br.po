@@ -24,13 +24,13 @@ msgstr "Copiar link"
 #: src/app/components/labels.rs
 #: src/app/components/widgets/selection/selection_toolbar.blp
 msgid "Add to Queue"
-msgstr "Adicionar a fila"
+msgstr "Adicionar à fila"
 
 #. translators: This is part of a contextual menu attached to a single track; this entry opens a list of playlists to add the track to.
 #: src/app/components/labels.rs
 #: src/app/components/widgets/selection/selection_toolbar.blp
 msgid "Add to Playlist"
-msgstr "Adicionar à lista de reprodução..."
+msgstr "Adicionar à playlist"
 
 #. translators: This is part of a contextual menu attached to a single track; this entry starts selecting tracks, with this one.
 #: src/app/components/labels.rs
@@ -669,11 +669,11 @@ msgstr "Seguidas"
 
 #: src/app/components/pages/saved_playlists/model.rs
 msgid "You have no saved playlists."
-msgstr "Você não tem listas de reprodução salvas."
+msgstr "Você não tem playlists salvas."
 
 #: src/app/components/pages/saved_playlists/model.rs
 msgid "Your playlists will be shown here."
-msgstr "Suas listas de reprodução serão mostradas aqui."
+msgstr "Suas playlists serão mostradas aqui."
 
 #. translators: This is a navigation panel entry to browse to the songs the user liked (the heart).
 #: src/app/components/pages/saved_tracks/model.rs
@@ -1906,7 +1906,7 @@ msgstr "Música"
 
 #: src/app/components/shell/navigation_panel/model.rs
 msgid "Unnamed Playlist"
-msgstr "Lista de reprodução sem título"
+msgstr "Playlist sem título"
 
 #: src/app/components/shell/navigation_panel/model.rs
 msgid "Pinned Playlist"
@@ -1926,7 +1926,7 @@ msgstr "Faixa fixada"
 
 #: src/app/components/shell/navigation_panel/navigation_panel_item.rs
 msgid "All Playlists"
-msgstr "Todas as listas de reprodução"
+msgstr "Todas as playlists"
 
 #: src/app/components/shell/navigation_panel/navigation_panel_item.rs
 msgid "Pinned"
@@ -2334,7 +2334,7 @@ msgstr "Usuário desconhecido"
 #. Translators: This refers to a music label
 #: src/app/components/pages/details_album/release_details.blp
 msgid "Label"
-msgstr "Editora"
+msgstr "Gravadora"
 
 #. Translators: This refers to a release date
 #: src/app/components/pages/details_album/release_details.blp
@@ -2586,12 +2586,12 @@ msgstr "_Faixas"
 #. Translators: Title for the empty search page (initial state).
 #: src/app/components/pages/search/search.blp
 msgid "Search Spotify"
-msgstr "Buscar no Spotify."
+msgstr "Buscar no Spotify"
 
 #. Translators: Subtitle for the empty search page (initial state).
 #: src/app/components/pages/search/search.blp
 msgid "Type to search"
-msgstr "Digite para pesquisar."
+msgstr "Digite para pesquisar"
 
 #. Translators: Item in the player bar's More Options menu that opens the equalizer presets.
 #: src/app/components/pages/settings/equalizer.blp
