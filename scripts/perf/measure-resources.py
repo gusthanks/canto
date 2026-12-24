@@ -6,10 +6,12 @@ state first (e.g. both idle, or both playing a track).
 
     scripts/perf/measure-resources.py                      # 60s, report on stdout
     scripts/perf/measure-resources.py -d 300 -o report.md  # 5 minutes, write to file
+    scripts/perf/measure-resources.py --compare none --json numbers.json  # Canto alone
 
 """
 
 import argparse
+import json
 import os
 import statistics
 import sys
@@ -302,6 +304,7 @@ def main():
     parser.add_argument("-d", "--duration", type=float, default=60, help="seconds to measure (default: 60)")
     parser.add_argument("-i", "--interval", type=float, default=1, help="seconds between samples (default: 1)")
     parser.add_argument("-o", "--output", help="write the markdown report to this file instead of stdout")
+    parser.add_argument("--json", help="also write the averages of --app to this file, as JSON")
     parser.add_argument("--app", default="canto", help="process name to measure (default: canto)")
     parser.add_argument(
         "--compare", default="spotify", help="process name to compare against, or 'none' (default: spotify)"
@@ -316,6 +319,20 @@ def main():
     stats = {app: summarize(d) for app, d in data.items()}
     if not any(stats.values()):
         sys.exit("No samples were collected.")
+
+    if args.json and stats[args.app]:
+        s = stats[args.app]
+        averages = {
+            "seconds": round(elapsed, 1),
+            "cpu_avg": round(statistics.fmean(s["cpu"]), 2),
+            "wakeups_avg": round(statistics.fmean(s["wakeups"]), 1),
+            "mem_avg": round(statistics.fmean(s["mem"]), 1),
+            "threads": s["threads"],
+            "written_mb": round(s["write"], 2),
+        }
+        with open(args.json, "w") as f:
+            json.dump(averages, f, indent=2)
+            f.write("\n")
 
     text = report(apps, stats, elapsed, args.interval)
     if args.output:
