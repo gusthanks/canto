@@ -7,7 +7,7 @@ This guide walks you from a clean checkout to a running debug build of Canto, th
 Get a development build running in three steps. Run these from the repository root.
 
 ```sh
-# 1. Install dependencies (detects dnf, apt-get, pacman, or zypper)
+# 1. Install dependencies (detects dnf, yum, apt-get or pacman)
 ./scripts/setup-dev.sh
 
 # 2. Build a debug build in build/ and install to ~/.local (close Canto first)
@@ -58,8 +58,8 @@ See [`Design.md`](Design.md) for the full data flow explanation.
 | `src/dbus/` | MPRIS / D-Bus integration. |
 | `data/` | Application data installed on the system (icons, desktop file, appstream, GSchema). |
 | `po/` | Translations (gettext). |
-| `scripts/` | Dependency setup and build helpers (`setup-dev.sh`, `build.sh`), plus the subfolders below. |
-| `scripts/checks/` | Quality checks run in CI (formatting, blueprints, ShellCheck, icons, translations). |
+| `scripts/` | Dependency setup, build and release helpers (`setup-dev.sh`, `build.sh`, `release.py`), plus the subfolders below. |
+| `scripts/checks/` | The quality gates: the six CI jobs (formatting, blueprints, ShellCheck, icons, translations, doc references) and the Visual Bridge contract check. |
 | `scripts/dev/` | The development loop: compile, GTK tests, suite and a full round. |
 | `scripts/hooks/` | A pre-commit hook that checks rustfmt on staged files. |
 | `scripts/api/` | Web API spec fetching, crate generation and the terminal API client. |
@@ -156,19 +156,19 @@ scripts/dev/tests.sh                    # the rest of the canto suite
 cargo test -p canto-api                 # another crate's tests
 ```
 
-The GTK tests are `#[ignore]` in a plain `cargo test`: they need a headless Broadway display, which `gtk-tests.sh` starts in an isolated session. `./scripts/build.sh test` runs `meson test`: `cargo test --workspace`, Clippy and the metainfo check, without the GTK tests. Machine settings (niceness, jobs, the cargo to use, a lock file) come from env; see `scripts/dev/lib.sh`.
+The GTK tests are `#[ignore]` in a plain `cargo test`: they need a headless Broadway display, which `gtk-tests.sh` starts in an isolated session. `./scripts/build.sh test` runs `meson test`: `cargo test --workspace`, Clippy, the GSettings schema check and, when `appstreamcli` is installed, the metainfo check, without the GTK tests. Machine settings (niceness, jobs, the cargo to use, a lock file) come from env; see `scripts/dev/lib.sh`.
 
 How the GTK tests work, how to write a check that proves something and what tests cannot see: [`Testing.md`](Testing.md). Traps that cost real time, with their fixes: [`Pitfalls.md`](Pitfalls.md).
 
-`cargo test` needs `src/config.rs`, which meson writes when it configures the build. Without a meson build, create a placeholder first:
+The app crate needs `src/config.rs`, which meson writes when it configures the build: it holds the app id, the version and the install paths. So `cargo test` on the app crate needs a configured meson build (`./scripts/build.sh dev` once). The other crates' tests, such as `cargo test -p canto-api`, do not need the file. An empty placeholder is enough only for a format check:
 
 ```sh
-echo > src/config.rs
+echo > src/config.rs   # for cargo fmt only; the app does not compile with it
 ```
 
 ### Lint and Quality Checks
 
-Run the six CI gates (rustfmt, blueprints, shellcheck, icons, translations, docrefs) before committing, or name some of them:
+Run the quality gates before committing, or name some of them. Six are also CI jobs (rustfmt, blueprints, shellcheck, icons, translations, docrefs); `version` (the six files that carry the version agree) and `bridge` (`VisualBridge.md` matches the code) run only here for now:
 
 ```sh
 ./scripts/checks/check-quality.sh
@@ -235,15 +235,14 @@ Canto caches images and HTTP responses in `~/.cache/canto/`. Clear this director
 
 ## Installing Dependencies
 
-`./scripts/setup-dev.sh` detects your package manager (dnf, apt-get, pacman, zypper), lists packages, and asks before installing. On Debian/Ubuntu it also installs Rust via rustup since the packaged toolchain is too old.
+`./scripts/setup-dev.sh` detects your package manager (dnf, yum, apt-get or pacman), lists packages, and asks before installing. It has no package list for other systems, openSUSE included: install the list below by hand there. On Debian/Ubuntu the packaged Rust toolchain is too old, so the script updates Rust through rustup, which must already be installed ([rustup.rs](https://rustup.rs)).
 
 To install manually, you need:
 
 - Rust (stable toolchain)
-- Meson (>= 0.59) and Ninja
-- GTK4 and libadwaita development libraries
+- Meson (>= 0.61) and Ninja
+- GTK4 and libadwaita development libraries from GNOME 50 or newer (libadwaita 1.9). Meson does not check the versions: an older GTK fails later, in the cargo build.
 - GLib and OpenSSL development libraries
-- GStreamer and GStreamer base plugins development libraries
 - ALSA and PulseAudio development libraries
 - libcurl development libraries
 - `blueprint-compiler` (UI files)
@@ -258,7 +257,7 @@ To install manually, you need:
 
 ## Building
 
-`./scripts/build.sh` handles the common workflows (debug/release builds, install, test, clean) and takes flags like `--install`, `--no-check`, and `--features`. Run `./scripts/build.sh --help` for the full list of modes and options.
+`./scripts/build.sh` handles the common workflows (debug/release builds, install, test, clean) and takes flags like `--install`, `--features` and `--offline`. Run `./scripts/build.sh --help` for the full list of modes and options.
 
 Alternatives to the build script:
 
@@ -268,14 +267,14 @@ meson setup build -Dbuildtype=debug -Doffline=false --prefix="$HOME/.local"
 ninja install -C build
 
 # Justfile
-just init-debug  # meson setup, debug build, in build/
-just init        # meson setup, release build, in build/
+just init-debug  # meson setup, debug build, in build/ (offline: cargo downloads nothing)
+just init        # meson setup, release build, in build/ (offline too)
 just compile
 just install
 just run       # install + run with debug logging
 ```
 
-GNOME Builder: open the project, make `flatpak/io.github.gusthanks.Canto.snapshots.json` active, and build. Requires `org.freedesktop.Sdk.Extension.rust-stable` matching the Freedesktop SDK GNOME uses.
+GNOME Builder: open the project, make `flatpak/io.github.gusthanks.Canto.snapshots.json` active, and build. Requires the SDK extensions that manifest lists under `sdk-extensions`, matching the Freedesktop SDK GNOME uses.
 
 ## UI Development (Blueprint)
 
@@ -325,15 +324,17 @@ After adding, changing or removing translatable strings, regenerate the template
 
 ## Spotify CLI
 
-`scripts/api/spotify-cli.py` is an authenticated Spotify Web API client for the terminal. It shares credentials with Canto through the system keyring, so once you have logged in to the app you can hit the API directly to inspect responses while developing.
+`scripts/api/spotify-cli.py` is an authenticated Spotify Web API client for the terminal. It logs in on its own the first time (the same browser login as the app) and keeps its token in the system keyring under its own entry. It does not read Canto's login: the script still looks for the keyring entry of the app Canto descends from.
+
+Run it with `uv` from the `scripts/` directory (`uv sync` first). Nothing installs a `spotify-cli` command, so call the file:
 
 ```sh
-spotify-cli v1/me                     # GET the current user
-spotify-cli v1/me/playlists           # list playlists (interactive pagination)
-spotify-cli -X PUT v1/me/player/play -d '{"uris":["spotify:track:..."]}'
-spotify-cli --check-auth              # verify stored credentials
-spotify-cli --logout                  # clear stored credentials
-spotify-cli --setup-completions       # enable bash/zsh tab completion
+uv run api/spotify-cli.py v1/me                     # GET the current user
+uv run api/spotify-cli.py v1/me/playlists           # list playlists (interactive pagination)
+uv run api/spotify-cli.py -X PUT v1/me/player/play -d '{"uris":["spotify:track:..."]}'
+uv run api/spotify-cli.py --check-auth              # verify stored credentials
+uv run api/spotify-cli.py --logout                  # clear its own stored credentials
+uv run api/spotify-cli.py --setup-completions       # bash/zsh tab completion (for a `spotify-cli` command on your PATH)
 ```
 
-Run it with `uv` from the `scripts/` directory (`uv sync` first), or install it with `pip install .`. Output is colorized JSON.
+Output is colorized JSON.

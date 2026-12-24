@@ -1,6 +1,6 @@
 # AUR Packaging Templates (Not Published Yet)
 
-These PKGBUILD templates prepare Canto for publishing to the Arch User Repository after a tagged GitHub release (`pkgver=0.1.0` or the chosen release version).
+These PKGBUILD templates prepare Canto for publishing to the Arch User Repository after a tagged GitHub release. `pkgver` in both follows the app version: `scripts/release.py bump` writes it with the other version files, and `scripts/release.py check` fails when it lags behind.
 
 ## Package naming
 
@@ -13,7 +13,7 @@ The AUR already has an unrelated EPUB reader (`canto-git`) providing `/usr/bin/c
 ## Before publishing a release to the AUR
 
 1. Merge work into `main`, tag the release commit cleanly (`git tag <ver> && git push origin <ver>` — never push legacy tags).
-2. Update `pkgver` (and maintainer email) in `PKGBUILD`, then update checksums:
+2. Set the maintainer email in `PKGBUILD` (it is a placeholder; `pkgver` is already set by the release script), then update checksums:
    ```sh
    updpkgsums
    ```

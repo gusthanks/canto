@@ -82,6 +82,21 @@ Bridge is turned off or Canto exits.
 
 Implementation: `src/app/components/visual_bridge.rs`.
 
+### Compatibility
+
+This document is a contract: bar widgets are written from it, and they keep
+running on the user's machine after Canto updates.
+
+- Fields are only ever added. A reader ignores fields it does not know and
+  copes with a newer one being absent, since an older Canto leaves it out.
+- `lyric_previous`, `lyric_next` and `lyric_ends_in_ms` exist since Canto
+  0.1.3. `liked` and the `ToggleLiked` call below exist since Canto 0.1.4.
+- Renaming or removing a field, or changing what one means, raises `version`
+  and is said here.
+- `scripts/checks/check-bridge-doc.py` (the `bridge` gate) fails when the
+  example above, the table or the D-Bus block below differ from the code.
+  Change the code and this document in the same commit.
+
 ## Liking the playing track
 
 MPRIS has no "like", so Canto adds its own D-Bus interface on the same bus

@@ -29,7 +29,7 @@ listeners update widgets from the events (see `doc/Design.md`).
 | `data/` | GSettings schema, desktop file, metainfo, icons |
 | `po/` | Translations (gettext) |
 | `scripts/dev/` | The development loop (below) |
-| `scripts/checks/` | The six CI quality gates |
+| `scripts/checks/` | The quality gates |
 | `flatpak/` | Flatpak manifests and `flatpak/cargo-sources.json` |
 
 ## 2. Commands
@@ -47,7 +47,8 @@ in the meson dir `build/`). Run everything from the repo root.
 | The rest of the app suite | `scripts/dev/tests.sh [filter]` |
 | Another crate's tests | `cargo test -p canto-api` (a separate build: slow the first time) |
 | UI resources after a `.blp`, `.css` or icon change | `ninja -C build src/canto.gresource` |
-| The six CI gates, or some | `scripts/checks/check-quality.sh [rustfmt blueprints shellcheck icons translations docrefs]` |
+| The quality gates, or some (six are CI jobs; `version` and `bridge` run only here) | `scripts/checks/check-quality.sh [rustfmt blueprints shellcheck icons translations docrefs version bridge]` |
+| The version in its six files: check, or bump for a release | `scripts/release.py check`, `scripts/release.py bump X.Y.Z --notes "..."` |
 | Translations | `./scripts/build.sh pot`, then `./scripts/build.sh update-po`, then review every fuzzy entry |
 | Set translations from a JSON map | `scripts/dev/po-set.py LANG PAIRS.json` |
 | Full build, before any install or merge | `meson compile -C build` |
@@ -166,6 +167,7 @@ Proof:
   changing an area of the UI.
 - `doc/Development.md`: setup, layout, feature flags, translations, debugging.
 - `doc/Design.md`: data flow, the player, the audio engine, components.
-- `doc/Release.md`: cutting a release.
+- `doc/Release.md`: cutting a release with `scripts/release.py`.
+- `doc/VisualBridge.md`: the state file and the D-Bus call bar widgets use. It is a contract: `scripts/checks/check-bridge-doc.py` fails when it and the code differ.
 - `doc/Providers.md`: the provider layer.
 - `README.md`: what Canto does, for users.

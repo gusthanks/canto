@@ -3,19 +3,49 @@
 A release is a version tag on `main`. Pushing the tag starts the
 `canto-releases` workflow (`.github/workflows/canto-releases.yml`), which builds
 the Flatpak bundles for x86_64 and aarch64 and publishes a GitHub release with
-them. Pushes to `main` without a tag only build and check; they publish nothing.
+them. The tag is the bare version (`0.2.0`, never `v0.2.0`): the workflow only
+starts on tags that begin with digits.
+
+Nothing else publishes a release:
+
+- A push to `main` without a tag publishes nothing. It runs the
+  `canto-quality` checks.
+- A pull request to `main` builds the Flatpak bundles and publishes nothing.
+- Running `canto-snapshots` by hand publishes a pre-release named
+  `snapshot-N`, never a release.
 
 ## 1. Bump the version
 
-The version lives in four places. Change all of them in one commit:
+The version lives in six files. One command writes all of them and adds the
+release notes to the metainfo:
+
+```sh
+scripts/release.py bump 0.2.0 --notes "What changed, in one sentence."
+```
+
+Repeat `--notes` for a list of changes, or pass `--notes-file FILE` with one
+note per line. `--date YYYY-MM-DD` sets a date other than today, and
+`--dry-run` prints the diff without writing. The script edits files only: it
+never commits, tags or pushes.
+
+The six files, if you ever need to fix one by hand:
 
 - `meson.build`: `version:` in `project()`.
 - `Cargo.toml`: `version` of the `canto` package.
-- `Cargo.lock`: the `canto` entry. Let cargo update it (for example with
-  `cargo update -p canto --offline`) rather than editing it by hand.
+- `Cargo.lock`: the `canto` entry.
 - `data/io.github.gusthanks.Canto.metainfo.xml`: a new `<release>` at the top
   of `<releases>`, with the version, the date and a short description of
   what changed.
+- `packaging/aur/canto-player/PKGBUILD` and
+  `packaging/aur/canto-player-bin/PKGBUILD`: `pkgver`, with `pkgrel` back
+  at 1.
+
+`scripts/release.py check` fails when they disagree. It is the `version` gate
+of `scripts/checks/check-quality.sh`, so every `scripts/dev/round.sh` runs it.
+
+Some screenshot URLs in the metainfo are pinned to a release tag instead of
+`main`. They keep working while that tag exists and need no bump; change them
+only when those pictures are replaced.
 
 ## 2. Validate the metainfo
 
@@ -34,9 +64,21 @@ sources and commit them, or the offline Flatpak build fails:
 ./scripts/build.sh cargo-src   # writes flatpak/cargo-sources.json
 ```
 
-## 4. Check, then tag
+It needs a configured build folder (`./scripts/build.sh dev` once) and the
+Python modules `aiohttp` and `toml`.
+
+## 4. Check, commit, then tag
 
 - Run the full check loop (`scripts/dev/round.sh`) and a full build
   (`meson compile -C build`) on the release commit.
-- Tag that commit with the version (for example `0.2.0`) and push the tag.
-  Releases come only from version tags.
+- Commit the six files (and `flatpak/cargo-sources.json` if it changed) as
+  `chore(release): 0.2.0`.
+- With that commit on `main`, tag it with the version and push the tag:
+  `git tag 0.2.0 && git push origin 0.2.0`. Releases come only from version
+  tags. `scripts/release.py check --tag 0.2.0` confirms that the tag and the
+  files agree.
+
+## 5. The AUR packages
+
+They are not published yet. When they are, `pkgver` is already set by step 1;
+the checksums and `.SRCINFO` are updated as `packaging/aur/README.md` says.

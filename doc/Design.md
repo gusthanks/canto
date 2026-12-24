@@ -90,8 +90,8 @@ flowchart TD
 
 The `SpotifyPlayer` drives librespot, which decodes compressed audio into
 interleaved `f64` PCM and hands each block to a librespot `Sink`. Rather than
-writing those samples straight to the audio backend (PulseAudio / ALSA /
-GStreamer), Canto inserts a processing layer, the **audio engine**
+writing those samples straight to the audio backend (PulseAudio or ALSA),
+Canto inserts a processing layer, the **audio engine**
 (`crates/canto-audio-engine/`), between librespot and the backend.
 
 The audio engine is built around three pieces:
@@ -118,7 +118,7 @@ flowchart LR
     mix["MixProcessor"]
     limiter["LimiterProcessor"]
     meter["LevelMeterProcessor"]
-    backend["backend Sink\n(PulseAudio / ALSA / GStreamer)"]
+    backend["backend Sink\n(PulseAudio / ALSA)"]
 
     decoder -- AudioPacket --> capture
     capture -- AudioBuffer --> eq
@@ -131,9 +131,9 @@ flowchart LR
 *The audio engine pipeline. Stages run in a fixed order.*
 
 The chain (built in `src/player/player.rs`) currently contains a 10-band
-parametric equalizer, a mono downmix, stereo pan, fine pitch shifting, a stub
-for mixing in other sources, a limiter that keeps EQ boosts from clipping, and
-a level meter for visualizers. New DSP features are added by
+parametric equalizer, a mono downmix, stereo pan, fine pitch shifting, the
+mix stage (the crossfade between tracks), a limiter that keeps EQ boosts from
+clipping, and a level meter for visualizers. New DSP features are added by
 implementing `Processor` and inserting a stage into the chain.
 
 **Live updates without interrupting playback.** Each processor is paired with a

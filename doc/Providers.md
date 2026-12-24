@@ -22,7 +22,7 @@ Canto separates UI, queueing, metadata caching, authentication, and audio stream
 
 4. **Audio Backend & DSP Pipeline (`crates/canto-audio-engine` + `src/player/`)**
    - Audio playback runs through `ProcessorChain` inside `CaptureSink` before writing PCM frames to PulseAudio or ALSA.
-   - Built-in DSP stages (`EqProcessor`, `MonoProcessor`, `PanProcessor`, `PitchProcessor`, `MixProcessor`, `LevelMeterProcessor`) operate strictly on `AudioBuffer` (`Vec<f64>` samples, `channels`, `sample_rate`) and know nothing about Spotify or librespot.
+   - Built-in DSP stages (`EqProcessor`, `MonoProcessor`, `PanProcessor`, `PitchProcessor`, `MixProcessor`, `LimiterProcessor`, `LevelMeterProcessor`) operate strictly on `AudioBuffer` (`Vec<f64>` samples, `channels`, `sample_rate`) and know nothing about Spotify or librespot.
    - `StreamPlayer` (`src/player/stream_player.rs`) decodes local files and HTTP streams (`symphonia` for FLAC/MP3/OGG/Vorbis plus RIFF/WAVE reader), resamples to stereo 44.1 kHz (`resample_interleaved_to_stereo_44100`), and feeds the same `ProcessorChain` and `CaptureSink`.
 
 ## Adding a YouTube Music Provider
