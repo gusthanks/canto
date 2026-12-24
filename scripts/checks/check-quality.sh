@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Runs the quality gates. The first six are also the jobs of the
-# canto-quality CI workflow:
+# Runs the quality gates, the same eight as the jobs of the canto-quality CI
+# workflow:
 #   - rustfmt       cargo fmt --all -- --check
 #   - blueprints    ./scripts/checks/lint-blueprints.sh
 #   - shellcheck    every .sh file and scripts/hooks/* (a comment line that
@@ -10,7 +10,6 @@ set -euo pipefail
 #   - icons         ./scripts/checks/check-icons.sh
 #   - translations  ./scripts/checks/check-translations.sh
 #   - docrefs       ./scripts/checks/check-doc-refs.py (names in the docs exist)
-# The last two need only Python 3 and have no CI job yet:
 #   - version       ./scripts/release.py check (the six files that carry the
 #                   version agree)
 #   - bridge        ./scripts/checks/check-bridge-doc.py (doc/VisualBridge.md,

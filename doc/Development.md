@@ -59,7 +59,7 @@ See [`Design.md`](Design.md) for the full data flow explanation.
 | `data/` | Application data installed on the system (icons, desktop file, appstream, GSchema). |
 | `po/` | Translations (gettext). |
 | `scripts/` | Dependency setup, build and release helpers (`setup-dev.sh`, `build.sh`, `release.py`), plus the subfolders below. |
-| `scripts/checks/` | The quality gates: the six CI jobs (formatting, blueprints, ShellCheck, icons, translations, doc references) and the Visual Bridge contract check. |
+| `scripts/checks/` | The quality gates, also run in CI: formatting, blueprints, ShellCheck, icons, translations, doc references and the Visual Bridge contract. |
 | `scripts/dev/` | The development loop: compile, GTK tests, suite and a full round. |
 | `scripts/hooks/` | A pre-commit hook that checks rustfmt on staged files. |
 | `scripts/api/` | Web API spec fetching, crate generation and the terminal API client. |
@@ -168,7 +168,7 @@ echo > src/config.rs   # for cargo fmt only; the app does not compile with it
 
 ### Lint and Quality Checks
 
-Run the quality gates before committing, or name some of them. Six are also CI jobs (rustfmt, blueprints, shellcheck, icons, translations, docrefs); `version` (the six files that carry the version agree) and `bridge` (`VisualBridge.md` matches the code) run only here for now:
+Run the quality gates before committing, or name some of them. They are the eight jobs of the canto-quality workflow: rustfmt, blueprints, shellcheck, icons, translations, docrefs, `version` (the six files that carry the version agree) and `bridge` (`VisualBridge.md` matches the code):
 
 ```sh
 ./scripts/checks/check-quality.sh

@@ -47,7 +47,7 @@ in the meson dir `build/`). Run everything from the repo root.
 | The rest of the app suite | `scripts/dev/tests.sh [filter]` |
 | Another crate's tests | `cargo test -p canto-api` (a separate build: slow the first time) |
 | UI resources after a `.blp`, `.css` or icon change | `ninja -C build src/canto.gresource` |
-| The quality gates, or some (six are CI jobs; `version` and `bridge` run only here) | `scripts/checks/check-quality.sh [rustfmt blueprints shellcheck icons translations docrefs version bridge]` |
+| The eight quality gates (the jobs of canto-quality in CI), or some | `scripts/checks/check-quality.sh [rustfmt blueprints shellcheck icons translations docrefs version bridge]` |
 | The version in its six files: check, or bump for a release | `scripts/release.py check`, `scripts/release.py bump X.Y.Z --notes "..."` |
 | Translations | `./scripts/build.sh pot`, then `./scripts/build.sh update-po`, then review every fuzzy entry |
 | Set translations from a JSON map | `scripts/dev/po-set.py LANG PAIRS.json` |

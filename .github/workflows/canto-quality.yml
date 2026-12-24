@@ -96,3 +96,21 @@ jobs:
 
       - name: Check every name the docs give in backticks exists
         run: python3 -I ./scripts/checks/check-doc-refs.py
+
+  version:
+    name: "Version Files"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Check the six files that carry the version agree
+        run: python3 -I ./scripts/release.py check
+
+  bridge:
+    name: "Visual Bridge Contract"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Check doc/VisualBridge.md matches what the code writes
+        run: python3 -I ./scripts/checks/check-bridge-doc.py

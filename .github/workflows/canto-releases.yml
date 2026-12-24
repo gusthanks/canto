@@ -9,7 +9,27 @@ on:
   workflow_dispatch:
 
 jobs:
+  # Nothing is built from a tag that is not the version the files carry
+  # (scripts/release.py bump writes it into all six).
+  version:
+    name: "Version Files"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Check the version files agree, and with the tag when there is one
+        env:
+          REF_TYPE: ${{ github.ref_type }}
+          REF_NAME: ${{ github.ref_name }}
+        run: |
+          if [ "$REF_TYPE" = tag ]; then
+            python3 -I ./scripts/release.py check --tag "$REF_NAME"
+          else
+            python3 -I ./scripts/release.py check
+          fi
+
   flatpak:
+    needs: [version]
     uses: ./.github/workflows/canto-flatpak.yml
     with:
       manifest: flatpak/io.github.gusthanks.Canto.json

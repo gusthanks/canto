@@ -6,11 +6,15 @@ the Flatpak bundles for x86_64 and aarch64 and publishes a GitHub release with
 them. The tag is the bare version (`0.2.0`, never `v0.2.0`): the workflow only
 starts on tags that begin with digits.
 
+The workflow first checks that the tag is the version the files carry, and
+builds nothing when it is not.
+
 Nothing else publishes a release:
 
-- A push to `main` without a tag publishes nothing. It runs the
-  `canto-quality` checks.
-- A pull request to `main` builds the Flatpak bundles and publishes nothing.
+- A push to `main` or to a working branch, and a pull request, run
+  `canto-quality` and `canto-tests` (which also builds a Flatpak) and publish
+  nothing. See "On GitHub" in [`Testing.md`](Testing.md).
+- Running `canto-releases` by hand builds both Flatpaks and publishes nothing.
 - Running `canto-snapshots` by hand publishes a pre-release named
   `snapshot-N`, never a release.
 
@@ -41,7 +45,8 @@ The six files, if you ever need to fix one by hand:
   at 1.
 
 `scripts/release.py check` fails when they disagree. It is the `version` gate
-of `scripts/checks/check-quality.sh`, so every `scripts/dev/round.sh` runs it.
+of `scripts/checks/check-quality.sh`, so every `scripts/dev/round.sh` and
+every push (the canto-quality workflow) runs it.
 
 Some screenshot URLs in the metainfo are pinned to a release tag instead of
 `main`. They keep working while that tag exists and need no bump; change them
@@ -76,7 +81,7 @@ Python modules `aiohttp` and `toml`.
 - With that commit on `main`, tag it with the version and push the tag:
   `git tag 0.2.0 && git push origin 0.2.0`. Releases come only from version
   tags. `scripts/release.py check --tag 0.2.0` confirms that the tag and the
-  files agree.
+  files agree; the release workflow runs the same check before it builds.
 
 ## 5. The AUR packages
 
