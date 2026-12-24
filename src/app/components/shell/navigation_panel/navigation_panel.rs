@@ -681,18 +681,34 @@ impl NavigationPanel {
 
     /// The grid and the items it shows: the list's items without the
     /// section titles (a FlowBox with a model ignores filter functions, so
-    /// the model itself is filtered).
+    /// the model itself is filtered). Its tiles are built the first time
+    /// the grid is on screen.
     fn make_grid(
         list_store: &gio::ListStore,
         model: &Rc<NavigationPanelModel>,
     ) -> (gtk::FlowBox, gtk::FilterListModel) {
         let grid = Self::new_grid();
         let grid_items = Self::covers_only(list_store);
+        // Empty until the grid first shows on screen: most people keep the
+        // list, and tiles built behind it loaded every cover a second time,
+        // at the grid's size (24/12)
+        grid_items.set_model(None::<&gio::ListStore>);
         let weak_model = Rc::downgrade(model);
         grid.bind_model(Some(&grid_items), move |obj| {
             let item = obj.downcast_ref::<NavigationPanelItem>().unwrap();
             Self::make_tile(item, weak_model.upgrade().as_deref())
         });
+        grid.connect_map(clone!(
+            #[weak]
+            grid_items,
+            #[weak]
+            list_store,
+            move |_| {
+                if grid_items.model().is_none() {
+                    grid_items.set_model(Some(&list_store));
+                }
+            }
+        ));
         (grid, grid_items)
     }
 
