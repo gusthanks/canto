@@ -181,3 +181,37 @@ at it for one run.
 - Real pointer and touchpad input (natural scrolling, a click on a control that
   answers only to a real pointer) is simulated at best.
 - Always say what was not seen on a real screen.
+
+## 9. On GitHub
+
+The canto-tests workflow (`.github/workflows/canto-tests.yml`) runs on every
+push to `main`, `development` and any branch whose name starts with canto/ or
+claude/, and on every pull request, so a branch needs no machine with GTK to
+be compiled and tested: push it and read the run. A branch with an open pull request runs twice, once
+as pushed and once merged into its target.
+
+| Job | What it runs | About |
+| --- | --- | --- |
+| App tests, GNOME 50 and GNOME 51 | `scripts/dev/check.sh`, the gresource, `scripts/dev/gtk-tests.sh` with renders, `scripts/dev/tests.sh` | 11 min each |
+| Crate tests | `cargo test` for every crate but the app, with an empty keyring | 4 min |
+| Flatpak | the release manifest, x86_64 (also aarch64 on a pull request to `main`), and the sizes | 8 min |
+
+- GNOME 50 (Fedora 44: GTK 4.22, libadwaita 1.9) is the oldest Canto supports
+  and what the Flatpak runtime ships. GNOME 51 (Fedora 45) is what a rolling
+  distribution has. A check can pass on one and fail on the other: see "The
+  floating pane's class" in [`Pitfalls.md`](Pitfalls.md).
+- The text is rendered with Noto Sans, the default font there. Widths that
+  depend on the text (the library's least width, for one) differ from a
+  machine with another font, and so can the side of a threshold a layout
+  check lands on.
+- Artifacts of a run: the GTK renders (the PNGs) and the test logs of each
+  GNOME version, the Flatpak bundle, and the sizes (bundle, binary, resources
+  and installed bytes, also in the run's summary).
+- After a failure the job prints the scripts' full logs, so the cause can be
+  read from the job log alone: `gh api repos/OWNER/REPO/actions/jobs/ID/logs`.
+- The Flatpak build has one definition, `.github/workflows/canto-flatpak.yml`,
+  which canto-tests, canto-releases and canto-snapshots call. canto-releases
+  runs on a version tag or by hand (by hand it publishes nothing);
+  canto-snapshots only by hand, and it publishes a pre-release.
+- canto-quality (the gates of `scripts/checks/check-quality.sh`) runs on the
+  same branches.
