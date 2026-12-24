@@ -90,7 +90,7 @@ canto_gresource() {
         echo "$gres is missing or empty: build it with ninja -C $CANTO_BUILDDIR src/canto.gresource"
         return 1
     fi
-    newer=$(cd "$CANTO_REPO" && find src \( -name '*.blp' -o -name '*.css' -o -name '*.svg' \
+    newer=$(cd "$CANTO_REPO" && find src data/hicolor/symbolic/actions \( -name '*.blp' -o -name '*.css' -o -name '*.svg' \
         -o -name '*.png' -o -name '*.ui' -o -name '*.gresource.xml' \) -newer "$gres" -print | head -5)
     if [[ -n "$newer" ]]; then
         echo "$gres is older than: $(echo "$newer" | tr '\n' ' ')- rebuild it with ninja -C $CANTO_BUILDDIR src/canto.gresource"
