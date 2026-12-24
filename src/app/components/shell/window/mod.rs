@@ -175,18 +175,41 @@ impl MainWindow {
         if self.initial_window_geometry.is_maximized {
             self.window.maximize();
         }
+        // A session is on disk and its login is on the way: the window
+        // opens now and fills when the login completes, not a second or two
+        // later. Without one nothing changes: the login window comes first
+        if Self::restores_a_spotify_session() {
+            self.window.present();
+        }
+    }
+
+    fn restores_a_spotify_session() -> bool {
+        gio::Settings::new(SETTINGS).string(canto_config::settings::MUSIC_SOURCE) == "spotify"
+            && crate::player::has_saved_session()
     }
 
     fn raise(&self) {
-        if self.logged_in.get() {
+        if self.logged_in.get() || self.window.is_visible() {
             self.window.present();
         }
     }
 
     fn show(&self) {
         self.logged_in.set(true);
-        self.window.present();
+        // Already open since the start: left where it is, not raised again
+        // over whatever was opened in the meantime
+        if !self.window.is_visible() {
+            self.window.present();
+        }
         self.refresh_soloist_banner();
+    }
+
+    /// The saved session did not log in: the login window shows the error
+    /// alone, as it did when the window waited for the login.
+    fn hide_if_never_logged_in(&self) {
+        if !self.logged_in.get() {
+            self.window.set_visible(false);
+        }
     }
 
     fn hide(&self) {
@@ -271,6 +294,9 @@ impl EventListener for MainWindow {
             AppEvent::Raised => self.raise(),
             AppEvent::LoginEvent(LoginEvent::LoginCompleted) => self.show(),
             AppEvent::LoginEvent(LoginEvent::LogoutCompleted) => self.hide(),
+            AppEvent::LoginEvent(LoginEvent::LoginFailed | LoginEvent::NotPremium) => {
+                self.hide_if_never_logged_in()
+            }
             AppEvent::OfficialClientRequested => {
                 self.official_client_detected.set(true);
                 self.refresh_soloist_banner();
