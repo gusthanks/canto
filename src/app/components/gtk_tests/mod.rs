@@ -36,6 +36,7 @@ mod resources_icons;
 mod search;
 mod settings;
 mod shell_layout;
+mod theme;
 
 /// How to run the GTK tests: they need a headless display, the built gresource and the
 /// repo's settings schema, which scripts/dev/gtk-tests.sh sets up.

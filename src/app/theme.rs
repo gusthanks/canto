@@ -21,6 +21,12 @@ const ADWAITA_DARK_CARD_BG: &str = "#36363a";
 const ADWAITA_LIGHT_VIEW_BG: &str = "#ffffff";
 const ADWAITA_LIGHT_CARD_BG: &str = "#ffffff";
 const ADWAITA_LIGHT_HEADER_BG: &str = "#ebebed";
+const ADWAITA_LIGHT_WINDOW_BG: &str = "#fafafb";
+/// libadwaita's light text is black at this opacity.
+const ADWAITA_LIGHT_FG_ALPHA: f64 = 0.8;
+/// libadwaita's opacity for secondary ("dimmed") text, in percent
+/// (`--dim-opacity`; 90 in high contrast).
+const ADWAITA_DIM_OPACITY: u32 = 55;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum ThemeKind {
@@ -1034,6 +1040,62 @@ pub fn build_theme_css(palette: Option<&ThemePalette>, cover_accent: Option<&str
     build_theme_css_with_options(palette, cover_accent, false, is_dark, None)
 }
 
+/// The opacity, in percent, at which dimmed text of color `fg` (itself at
+/// `fg_alpha`) over `bg` reaches WCAG AA for text: libadwaita's own 55 where
+/// that is enough, more where it is not, 100 at most.
+fn dim_opacity_for(fg: (u8, u8, u8), fg_alpha: f64, bg: (u8, u8, u8)) -> u32 {
+    (ADWAITA_DIM_OPACITY..=100)
+        .find(|percent| {
+            let shown = blend_rgb(bg, fg, fg_alpha * f64::from(*percent) / 100.0);
+            wcag_contrast_ratio(shown, bg) >= WCAG_AA_TEXT_CONTRAST
+        })
+        .unwrap_or(100)
+}
+
+/// Secondary text (subtitles, captions, everything libadwaita dims with
+/// `--dim-opacity`) under the same rule as the accents: 4.5:1 against every
+/// surface of the theme. libadwaita's 55% gives about 3.3:1 for dark text on
+/// a light surface, so a light theme gets a higher value; a theme where 55%
+/// is enough gets `None` and keeps libadwaita's. Not for high contrast, which
+/// sets its own 90%.
+pub fn dim_opacity_css(palette: Option<&ThemePalette>, is_dark: bool) -> Option<String> {
+    let needed = match palette {
+        Some(p) => {
+            let fg = parse_rgb_hex(&p.window_fg)?;
+            let view_fg = parse_rgb_hex(&p.view_fg)?;
+            [
+                (fg, &p.window_bg),
+                (view_fg, &p.view_bg),
+                (fg, &p.headerbar_bg),
+                (fg, &p.sidebar_bg),
+                (fg, &p.card_bg),
+                (fg, &p.popover_bg),
+            ]
+            .into_iter()
+            .filter_map(|(fg, bg)| Some(dim_opacity_for(fg, 1.0, parse_rgb_hex(bg)?)))
+            .max()?
+        }
+        // libadwaita's own dark surfaces pass with its 55%
+        None if is_dark => return None,
+        None => [
+            ADWAITA_LIGHT_WINDOW_BG,
+            ADWAITA_LIGHT_VIEW_BG,
+            ADWAITA_LIGHT_CARD_BG,
+            ADWAITA_LIGHT_HEADER_BG,
+        ]
+        .into_iter()
+        .filter_map(|bg| {
+            Some(dim_opacity_for(
+                (0, 0, 6),
+                ADWAITA_LIGHT_FG_ALPHA,
+                parse_rgb_hex(bg)?,
+            ))
+        })
+        .max()?,
+    };
+    (needed > ADWAITA_DIM_OPACITY).then(|| format!(":root {{\n  --dim-opacity: {needed}%;\n}}\n"))
+}
+
 pub fn build_theme_css_with_options(
     palette: Option<&ThemePalette>,
     cover_accent: Option<&str>,
@@ -1299,6 +1361,16 @@ impl ThemeEngine {
 
         let style_manager = adw::StyleManager::default();
         style_manager.connect_dark_notify(glib::clone!(
+            #[weak(rename_to = engine)]
+            self,
+            move |_| {
+                if !engine.applying.get() {
+                    engine.apply();
+                }
+            }
+        ));
+        // High contrast sets its own opacity for dimmed text (dim_opacity_css)
+        style_manager.connect_high_contrast_notify(glib::clone!(
             #[weak(rename_to = engine)]
             self,
             move |_| {
@@ -1595,12 +1667,17 @@ impl ThemeEngine {
             None
         };
 
-        let css = build_theme_css_inner(
+        let mut css = build_theme_css_inner(
             palette.as_ref(),
             cover_accent.as_deref(),
             computed_cover.as_ref(),
             Some(&system_accent),
         );
+        if !style_manager.is_high_contrast() {
+            if let Some(dim) = dim_opacity_css(palette.as_ref(), is_dark) {
+                css.push_str(&dim);
+            }
+        }
         self.provider.load_from_string(&css);
 
         let snapshot = match palette {
@@ -2154,6 +2231,105 @@ foreground = "#0f172a"
                 hex
             );
         }
+    }
+
+    /// The percent a `dim_opacity_css` result sets, or libadwaita's own.
+    fn dim_percent(css: Option<&str>) -> u32 {
+        css.map_or(ADWAITA_DIM_OPACITY, |css| {
+            css.split("--dim-opacity: ")
+                .nth(1)
+                .and_then(|rest| rest.split('%').next())
+                .and_then(|n| n.parse().ok())
+                .expect("a --dim-opacity percent")
+        })
+    }
+
+    fn dimmed_contrast(fg: (u8, u8, u8), fg_alpha: f64, bg: &str, percent: u32) -> f64 {
+        let bg = parse_rgb_hex(bg).unwrap();
+        wcag_contrast_ratio(blend_rgb(bg, fg, fg_alpha * f64::from(percent) / 100.0), bg)
+    }
+
+    const ADWAITA_LIGHT_SURFACES: [&str; 4] = [
+        ADWAITA_LIGHT_WINDOW_BG,
+        ADWAITA_LIGHT_VIEW_BG,
+        ADWAITA_LIGHT_CARD_BG,
+        ADWAITA_LIGHT_HEADER_BG,
+    ];
+
+    #[test]
+    fn dimmed_text_reaches_aa_on_libadwaita_light() {
+        // The defect: libadwaita's 55% leaves secondary text under 4.5:1
+        for bg in ADWAITA_LIGHT_SURFACES {
+            let at_default =
+                dimmed_contrast((0, 0, 6), ADWAITA_LIGHT_FG_ALPHA, bg, ADWAITA_DIM_OPACITY);
+            assert!(at_default < WCAG_AA_TEXT_CONTRAST, "{bg}: {at_default}");
+        }
+
+        let css = dim_opacity_css(None, false);
+        let percent = dim_percent(css.as_deref());
+
+        assert!(css.is_some(), "the light look raises the dim opacity");
+        for bg in ADWAITA_LIGHT_SURFACES {
+            let contrast = dimmed_contrast((0, 0, 6), ADWAITA_LIGHT_FG_ALPHA, bg, percent);
+            assert!(contrast >= WCAG_AA_TEXT_CONTRAST, "{bg}: {contrast}");
+        }
+        // Still plainly secondary next to full-strength text
+        assert!(percent <= 75, "{percent}%");
+    }
+
+    #[test]
+    fn dimmed_text_reaches_aa_on_every_preset() {
+        // libadwaita's dark surfaces pass with its own 55%
+        assert_eq!(dim_opacity_css(None, true), None);
+
+        for kind in [
+            ThemeKind::SpotifyGreen,
+            ThemeKind::OledDark,
+            ThemeKind::WarmVinyl,
+            ThemeKind::PurpleNight,
+        ] {
+            let p = ThemePalette::fixed_preset(kind).unwrap();
+            let percent = dim_percent(dim_opacity_css(Some(&p), p.is_dark).as_deref());
+            let fg = parse_rgb_hex(&p.window_fg).unwrap();
+            for bg in [
+                &p.window_bg,
+                &p.view_bg,
+                &p.headerbar_bg,
+                &p.sidebar_bg,
+                &p.card_bg,
+                &p.popover_bg,
+            ] {
+                let contrast = dimmed_contrast(fg, 1.0, bg, percent);
+                assert!(
+                    contrast >= WCAG_AA_TEXT_CONTRAST,
+                    "{kind:?} on {bg} at {percent}%: {contrast}"
+                );
+            }
+        }
+    }
+
+    #[test]
+    fn a_light_palette_gets_what_its_weakest_surface_needs() {
+        let p = ThemePalette {
+            is_dark: false,
+            window_bg: "#f6f1e7".into(),
+            window_fg: "#2b2620".into(),
+            view_bg: "#fffaf0".into(),
+            view_fg: "#2b2620".into(),
+            headerbar_bg: "#e6dfd2".into(),
+            sidebar_bg: "#e6dfd2".into(),
+            card_bg: "#fffaf0".into(),
+            popover_bg: "#fffaf0".into(),
+            ..ThemePalette::spotify_green()
+        };
+        let fg = parse_rgb_hex(&p.window_fg).unwrap();
+
+        let percent = dim_percent(dim_opacity_css(Some(&p), false).as_deref());
+
+        assert!(percent > ADWAITA_DIM_OPACITY);
+        // Enough on the darkest surface (the bars), and no more than enough
+        assert!(dimmed_contrast(fg, 1.0, &p.headerbar_bg, percent) >= WCAG_AA_TEXT_CONTRAST);
+        assert!(dimmed_contrast(fg, 1.0, &p.headerbar_bg, percent - 1) < WCAG_AA_TEXT_CONTRAST);
     }
 
     #[test]

@@ -483,6 +483,16 @@ Files: `src/app/components/shell/utility_panel/` (tabs and frame) and
   a WCAG contrast-safe cover accent (`compute_accessible_cover_accent`,
   `build_theme_css_with_options`) to UI accent tokens on both dark and light
   themes.
+- Secondary text follows the same 4.5:1 rule (`WCAG_AA_TEXT_CONTRAST`):
+  `dim_opacity_css` in `src/app/theme.rs` works out the opacity libadwaita's
+  dimmed text needs against every surface of the theme and, where its own
+  55% is not enough (dark text on a light surface: about 3.2:1), the engine
+  appends a higher `--dim-opacity` to the theme's CSS (69% for libadwaita's
+  light look). Dark themes keep libadwaita's value, and so does high
+  contrast, which has its own. Text the app dims with its own `opacity` rules
+  in `src/app.css` is not covered. Tests: `dimmed_text_reaches_aa_on_libadwaita_light`
+  and its neighbours, and `assert_dimmed_text_reads_in_the_light_look`
+  (`src/app/components/gtk_tests/theme.rs`), which measures a render.
 - On album, playlist and Liked Songs pages the header's row of buttons
   ends with the track filter (magnifier), the sort (`canto-sort-symbolic`,
   a menu of Original Order, Title, Artist and Duration, the icon in the
