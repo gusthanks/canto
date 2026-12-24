@@ -14,6 +14,10 @@ src/app/components/pages/saved_artists/model.rs
 src/app/components/pages/saved_playlists/model.rs
 src/app/components/pages/saved_tracks/model.rs
 src/app/components/pages/search/search.rs
+src/app/components/pages/settings/audio_layout.rs
+src/app/components/pages/settings/guides.rs
+src/app/components/pages/settings/integrations.rs
+src/app/components/pages/settings/music_source.rs
 src/app/components/pages/settings/settings.rs
 src/app/components/shell/clipboard_import/mod.rs
 src/app/components/shell/command_palette/command_palette.blp

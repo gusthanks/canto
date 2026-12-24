@@ -748,7 +748,7 @@ msgstr "Álbuns"
 msgid "Playlists"
 msgstr "Playlists"
 
-#: src/app/components/pages/settings/settings.rs
+#: src/app/components/pages/settings/audio_layout.rs
 msgid "Unsupported due to legal restrictions."
 msgstr "Indisponível devido a restrições legais."
 
@@ -763,30 +763,30 @@ msgstr ""
 "Estes recursos ainda estão em desenvolvimento e podem ser instáveis ou "
 "incompletos."
 
-#: src/app/components/pages/settings/settings.rs
+#: src/app/components/pages/settings/music_source.rs
 #: src/app/components/pages/settings/settings.blp
 msgid "No folder selected"
 msgstr "Nenhuma pasta selecionada"
 
 #. Translators: Shown in brackets after a music source in Preferences, as in "Local Files (Experimental)".
-#: src/app/components/pages/settings/settings.rs
+#: src/app/components/pages/settings/music_source.rs
 msgid "Experimental"
 msgstr "experimental"
 
-#: src/app/components/pages/settings/settings.rs
+#: src/app/components/pages/settings/music_source.rs
 #: src/app/components/pages/login/login.rs
 msgid "Choose Music Folder"
 msgstr "Escolher pasta de músicas"
 
-#: src/app/components/pages/settings/settings.rs
+#: src/app/components/pages/settings/music_source.rs
 msgid "Enter server URL, username, and password first"
 msgstr "Preencha a URL do servidor, usuário e senha antes"
 
-#: src/app/components/pages/settings/settings.rs
+#: src/app/components/pages/settings/music_source.rs
 msgid "Testing connection…"
 msgstr "Testando conexão…"
 
-#: src/app/components/pages/settings/settings.rs
+#: src/app/components/pages/settings/music_source.rs
 #, rust-format
 msgid "Connected ({})"
 msgstr "Conectado ({})"
@@ -804,11 +804,11 @@ msgstr "Chave do Soloist (guardada; digite outra para trocar)"
 msgid "Soloist API Key"
 msgstr "Chave do Soloist"
 
-#: src/app/components/pages/settings/settings.rs
+#: src/app/components/pages/settings/integrations.rs
 msgid "Step 1 opened in browser. Approve access, then click 2. Complete."
 msgstr "Passo 1 aberto no navegador. Aprove o acesso e clique em 2. Concluir."
 
-#: src/app/components/pages/settings/settings.rs
+#: src/app/components/pages/settings/integrations.rs
 msgid ""
 "Last.fm no longer accepts this connection. Your plays are kept: click 1. "
 "Open Auth to connect again"
@@ -816,43 +816,43 @@ msgstr ""
 "O Last.fm não aceita mais esta conexão. Suas reproduções estão guardadas: "
 "clique em 1. Abrir Auth para conectar de novo"
 
-#: src/app/components/pages/settings/settings.rs
+#: src/app/components/pages/settings/integrations.rs
 msgid "Connected to Last.fm"
 msgstr "Conectado ao Last.fm"
 
-#: src/app/components/pages/settings/settings.rs
+#: src/app/components/pages/settings/integrations.rs
 msgid "Connected as"
 msgstr "Conectado como"
 
-#: src/app/components/pages/settings/settings.rs
+#: src/app/components/pages/settings/integrations.rs
 msgid "Click 1. Open Auth to approve Canto in your browser"
 msgstr "Clique em 1. Abrir Auth para aprovar o Canto no navegador"
 
-#: src/app/components/pages/settings/settings.rs
+#: src/app/components/pages/settings/integrations.rs
 #: src/app/components/pages/settings/settings.blp
 msgid "Enter API Key and Secret above, then connect your account"
 msgstr "Informe a API Key e o Secret acima e conecte sua conta"
 
-#: src/app/components/pages/settings/settings.rs
+#: src/app/components/pages/settings/integrations.rs
 msgid "Enter your Last.fm API Key and Secret first"
 msgstr "Informe primeiro a API Key e o API Secret do Last.fm"
 
-#: src/app/components/pages/settings/settings.rs
+#: src/app/components/pages/settings/integrations.rs
 msgid ""
 "Could not start Last.fm authorization. Check API credentials and network."
 msgstr ""
 "Não foi possível iniciar a autorização do Last.fm. Verifique as credenciais "
 "e a conexão."
 
-#: src/app/components/pages/settings/settings.rs
+#: src/app/components/pages/settings/integrations.rs
 msgid "Run Step 1 first to open browser authorization"
 msgstr "Execute o Passo 1 primeiro para abrir a autorização no navegador"
 
-#: src/app/components/pages/settings/settings.rs
+#: src/app/components/pages/settings/integrations.rs
 msgid "Connected to Last.fm as"
 msgstr "Conectado ao Last.fm como"
 
-#: src/app/components/pages/settings/settings.rs
+#: src/app/components/pages/settings/integrations.rs
 msgid ""
 "Last.fm authorization is not approved yet. Approve in browser, then try Step "
 "2 again."
@@ -867,24 +867,24 @@ msgstr ""
 "aqui."
 
 #. translators: Genius form field that should be left untouched.
-#: src/app/components/pages/settings/settings.rs
+#: src/app/components/pages/settings/guides.rs
 msgid "Keep the default"
 msgstr "Deixe o padrão"
 
 #. translators: Tooltip of the button copying a value for a form field.
 #. Translators: Tooltip of the button copying the OAuth Redirect URI.
-#: src/app/components/pages/settings/settings.rs
+#: src/app/components/pages/settings/guides.rs
 #: src/app/components/pages/login/login.blp
 msgid "Copy"
 msgstr "Copiar"
 
 #. translators: Toast after copying a value; {} is the value.
-#: src/app/components/pages/settings/settings.rs
+#: src/app/components/pages/settings/guides.rs
 #, rust-format
 msgid "Copied {}"
 msgstr "Copiado: {}"
 
-#: src/app/components/pages/settings/settings.rs
+#: src/app/components/pages/settings/guides.rs
 msgid ""
 "1. Click the button below to open the New API Client form on Genius (sign in "
 "if asked)."
@@ -892,11 +892,11 @@ msgstr ""
 "1. Clique no botão abaixo para abrir o formulário New API Client no Genius "
 "(entre na sua conta se ele pedir)."
 
-#: src/app/components/pages/settings/settings.rs
+#: src/app/components/pages/settings/guides.rs
 msgid "2. Fill in the form like this, then click 'Save':"
 msgstr "2. Preencha o formulário assim e clique em 'Save':"
 
-#: src/app/components/pages/settings/settings.rs
+#: src/app/components/pages/settings/guides.rs
 msgid ""
 "3. On the next page, click 'Generate Access Token' and copy the Client "
 "Access Token. Canto doesn't need the Client ID or Client Secret."
@@ -904,33 +904,34 @@ msgstr ""
 "3. Na página seguinte, clique em 'Generate Access Token' e copie o Client "
 "Access Token. O Canto não usa o Client ID nem o Client Secret."
 
-#: src/app/components/pages/settings/settings.rs
+#: src/app/components/pages/settings/guides.rs
 msgid "4. Back in Canto, paste it into Client Access Token, under Genius."
 msgstr "4. De volta ao Canto, cole em Client Access Token, na parte do Genius."
 
-#: src/app/components/pages/settings/settings.rs
+#: src/app/components/pages/settings/guides.rs
 msgid "Open Genius"
 msgstr "Abrir o Genius"
 
+#: src/app/components/pages/settings/guides.rs
 #: src/app/components/pages/settings/settings.rs
 #: src/app/components/shell/window/close_dialog.rs
 #: src/app/components/widgets/details_page/artwork_viewer.rs
 msgid "Close"
 msgstr "Fechar"
 
-#: src/app/components/pages/settings/settings.rs
+#: src/app/components/pages/settings/guides.rs
 msgid "How to Get a Genius Token"
 msgstr "Como obter um token do Genius"
 
-#: src/app/components/pages/settings/settings.rs
+#: src/app/components/pages/settings/guides.rs
 msgid "How to Set Up Scrobbling"
 msgstr "Como configurar o scrobbling"
 
-#: src/app/components/pages/settings/settings.rs
+#: src/app/components/pages/settings/guides.rs
 msgid "Last.fm (API Key + Browser Auth)"
 msgstr "Last.fm (API Key + autorização no navegador)"
 
-#: src/app/components/pages/settings/settings.rs
+#: src/app/components/pages/settings/guides.rs
 msgid ""
 "1. Open last.fm/api/account/create, create an API application, and copy the "
 "API Key and Shared Secret into Canto."
@@ -938,7 +939,7 @@ msgstr ""
 "1. Acesse last.fm/api/account/create, crie uma aplicação de API e copie a "
 "API Key e o Shared Secret para o Canto."
 
-#: src/app/components/pages/settings/settings.rs
+#: src/app/components/pages/settings/guides.rs
 msgid ""
 "2. Click '1. Open Auth' to open Last.fm in your browser and approve access "
 "for Canto."
@@ -946,18 +947,18 @@ msgstr ""
 "2. Clique em '1. Abrir Auth' para abrir o Last.fm no navegador e aprovar o "
 "acesso para o Canto."
 
-#: src/app/components/pages/settings/settings.rs
+#: src/app/components/pages/settings/guides.rs
 msgid ""
 "3. Return to Canto and click '2. Complete' to store your persistent session "
 "key."
 msgstr ""
 "3. Volte ao Canto e clique em '2. Concluir' para salvar sua chave de sessão."
 
-#: src/app/components/pages/settings/settings.rs
+#: src/app/components/pages/settings/guides.rs
 msgid "ListenBrainz (User Token)"
 msgstr "ListenBrainz (User Token)"
 
-#: src/app/components/pages/settings/settings.rs
+#: src/app/components/pages/settings/guides.rs
 msgid ""
 "Open listenbrainz.org/settings, copy your User Token, and paste it into "
 "ListenBrainz User Token."
@@ -965,11 +966,11 @@ msgstr ""
 "Acesse listenbrainz.org/settings, copie seu User Token e cole no campo Token "
 "de Usuário do ListenBrainz."
 
-#: src/app/components/pages/settings/settings.rs
+#: src/app/components/pages/settings/guides.rs
 msgid "Open Last.fm API"
 msgstr "Abrir API do Last.fm"
 
-#: src/app/components/pages/settings/settings.rs
+#: src/app/components/pages/settings/guides.rs
 msgid "Open ListenBrainz"
 msgstr "Abrir ListenBrainz"
 

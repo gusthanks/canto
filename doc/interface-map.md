@@ -437,6 +437,12 @@ Files: `src/app/components/shell/utility_panel/` (tabs and frame) and
   normalisation, equalizer, pan and pitch controls; Spotify-only sections
   hide on Local/Subsonic), `integrations_page`
   (`win.preferences-integrations`) and `advanced_page`.
+- The dialog's code is split by area, in files beside `settings.rs` that are
+  its child modules: `audio_layout.rs` (the groups that come and go with
+  Canto's own player, the audio quality row), `music_source.rs`,
+  `integrations.rs` (Genius, lyrics, scrobbling) and `guides.rs` (the Genius
+  and scrobbling guides). `settings.rs` keeps the template, `bind_settings`,
+  the Soloist group and its guide, and the `Settings` component.
 - `advanced_page` holds what most people never touch, in this order:
   `audio_output_group` (backend, ALSA device, sample format, volume curve),
   `network_group`, `caching_group` and `visual_bridge_group`. The first two
