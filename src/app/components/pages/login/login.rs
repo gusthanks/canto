@@ -5,7 +5,7 @@ use gio::prelude::*;
 use gtk::prelude::*;
 use gtk::subclass::prelude::*;
 use gtk::CompositeTemplate;
-use std::cell::Cell;
+use std::cell::{Cell, RefCell};
 use std::path::PathBuf;
 use std::rc::Rc;
 use std::time::Duration;
@@ -70,7 +70,16 @@ mod imp {
         #[template_child]
         pub custom_client_id_hint: TemplateChild<gtk::Label>,
 
+        #[template_child]
+        pub browser_label: TemplateChild<gtk::Label>,
+
+        #[template_child]
+        pub copy_login_link_button: TemplateChild<gtk::Button>,
+
         pub syncing_client_id: Cell<bool>,
+
+        /// The login page's address, once the login moved to the browser
+        pub login_url: RefCell<Option<String>>,
     }
 
     #[glib::object_subclass]
@@ -92,6 +101,7 @@ mod imp {
         fn constructed(&self) {
             self.parent_constructed();
             self.obj().setup_custom_client_id();
+            self.obj().setup_copy_login_link();
         }
     }
     impl WidgetImpl for LoginWindow {}
@@ -140,6 +150,61 @@ impl LoginWindow {
         });
 
         self.sync_custom_client_id();
+    }
+
+    fn setup_copy_login_link(&self) {
+        let weak_self = self.downgrade();
+        self.imp()
+            .copy_login_link_button
+            .connect_clicked(move |button| {
+                let url = weak_self
+                    .upgrade()
+                    .and_then(|window| window.imp().login_url.borrow().clone());
+                if let Some(url) = url {
+                    button.clipboard().set_text(&url);
+                    // translators: The "Copy Link" button of the login window, right after it copied the link.
+                    button.set_label(&gettext("Link Copied"));
+                }
+            });
+    }
+
+    /// Says that the login goes on in the browser, or that no browser could
+    /// be opened, and offers the login page's link to copy either way: a
+    /// launcher that started is no proof that a browser opened.
+    fn show_browser_status(&self, url: &str, opened: bool) {
+        let imp = self.imp();
+        imp.login_url.replace(Some(url.to_string()));
+        let text = if opened {
+            // translators: Shown on the login window after "Log in with Spotify…" opened the browser.
+            gettext("Finish logging in in your browser. If it did not open, copy the link and open it yourself.")
+        } else {
+            // translators: Shown on the login window when "Log in with Spotify…" could not open a browser.
+            gettext("Your browser could not be opened. Copy the link and open it yourself.")
+        };
+        imp.browser_label.set_label(&text);
+        imp.copy_login_link_button.set_label(&gettext("Copy Link"));
+        imp.status_stack.set_visible_child_name("browser");
+    }
+
+    #[cfg(test)]
+    pub fn show_browser_status_for_tests(&self, url: &str, opened: bool) {
+        self.show_browser_status(url, opened);
+    }
+
+    /// The status page shown, its text, and the copy button
+    #[cfg(test)]
+    pub fn browser_status_for_tests(&self) -> (String, String, gtk::Button) {
+        let imp = self.imp();
+        let page = imp
+            .status_stack
+            .visible_child_name()
+            .map(|name| name.to_string())
+            .unwrap_or_default();
+        (
+            page,
+            imp.browser_label.label().to_string(),
+            imp.copy_login_link_button.get(),
+        )
     }
 
     /// Loads the persisted Client ID (or `CANTO_SPOTIFY_CLIENT_ID` override)
@@ -417,17 +482,27 @@ impl Login {
         self.login_window.show_login_error();
     }
 
+    /// Opens the login page and says so on the window, which until now gave
+    /// no sign of it: with no browser to open, nothing happened on screen.
     fn open_login_url(&self, url: Url) {
+        // Either way the window says where the login went, and offers the link
+        self.login_window.show_browser_status(url.as_str(), true);
         if let Err(e) = open::that(url.as_str()) {
             // No launcher program answered (a sandbox may have none): ask
             // the desktop itself, which goes through the portal in a Flatpak
             warn!("could not open the login page with a launcher ({e}); asking the desktop");
+            let window = self.login_window.clone();
             let launcher = gtk::UriLauncher::new(url.as_str());
-            launcher.launch(Some(self.window()), None::<&gio::Cancellable>, |result| {
-                if let Err(e) = result {
-                    warn!("could not open the login page: {e}");
-                }
-            });
+            launcher.launch(
+                Some(self.window()),
+                None::<&gio::Cancellable>,
+                move |result| {
+                    if let Err(e) = result {
+                        warn!("could not open the login page: {e}");
+                        window.show_browser_status(url.as_str(), false);
+                    }
+                },
+            );
         }
     }
 }

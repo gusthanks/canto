@@ -9,6 +9,7 @@ gtk_tests! {
     preferences_pages_and_search => assert_preferences_pages_and_search,
     soloist_guide_and_banner => assert_soloist_guide_and_banner,
     login_custom_client_id => assert_login_custom_client_id,
+    login_says_the_browser_has_it => assert_login_says_the_browser_has_it,
     theme_and_cover_accent => assert_theme_and_cover_accent,
     visual_bridge_runtime => assert_visual_bridge_runtime,
 }
@@ -672,6 +673,86 @@ fn assert_login_custom_client_id() {
 
     login.destroy();
     gsettings.reset(SPOTIFY_CLIENT_ID);
+}
+
+/// After "Log in with Spotify…" the window says that the login goes on in
+/// the browser, or that no browser could be opened, and its button copies
+/// the login page's link either way. Renders "login-browser-opened" and
+/// "login-browser-failed".
+fn assert_login_says_the_browser_has_it() {
+    force_dark();
+    no_animations();
+    let url = "https://accounts.example.invalid/authorize?client_id=sample";
+
+    let login = crate::app::components::LoginWindow::new();
+    login.present();
+    let (page, _, copy) = login.browser_status_for_tests();
+    check(
+        "before the login starts, the status is the Premium notice",
+        page == "notice",
+        &page,
+    );
+
+    login.show_browser_status_for_tests(url, true);
+    wait_mapped(&copy, 300);
+    wait_frames(&login, 2);
+    let (page, text, _) = login.browser_status_for_tests();
+    check(
+        "once the browser has the login, the window says so",
+        page == "browser" && text.contains("browser") && !text.contains("could not"),
+        format!("page {page}: {text}"),
+    );
+    let inside = |widget: &gtk::Widget| {
+        widget
+            .compute_bounds(&login)
+            .map(|b| {
+                b.x() >= 0.0
+                    && b.y() >= 0.0
+                    && b.x() + b.width() <= login.width() as f32
+                    && b.y() + b.height() <= login.height() as f32
+            })
+            .unwrap_or(false)
+    };
+    let label = copy.prev_sibling().expect("the text above the copy button");
+    check(
+        "the text and its copy button are whole inside the window",
+        inside(&label) && inside(copy.upcast_ref()),
+        format!(
+            "window {}x{}, text {:?}, button {:?}",
+            login.width(),
+            login.height(),
+            label.compute_bounds(&login),
+            copy.compute_bounds(&login)
+        ),
+    );
+    distinct_colors(login.upcast_ref(), "login-browser-opened");
+
+    copy.emit_clicked();
+    pump(100);
+    let copied = copy
+        .clipboard()
+        .content()
+        .and_then(|content| content.value(glib::Type::STRING).ok())
+        .and_then(|value| value.get::<String>().ok());
+    check(
+        "the button copies the login page's link and says so",
+        copied.as_deref() == Some(url) && copy.label().as_deref() == Some("Link Copied"),
+        format!("clipboard {copied:?}, label {:?}", copy.label()),
+    );
+
+    login.show_browser_status_for_tests(url, false);
+    wait_frames(&login, 2);
+    let (page, text, _) = login.browser_status_for_tests();
+    check(
+        "with no browser to open, the window says that instead",
+        page == "browser"
+            && text.contains("could not be opened")
+            && copy.label().as_deref() == Some("Copy Link"),
+        format!("page {page}: {text}; button {:?}", copy.label()),
+    );
+    distinct_colors(login.upcast_ref(), "login-browser-failed");
+
+    login.destroy();
 }
 
 /// Color Theme describes the full system cascade, "Cover Accent on Controls"

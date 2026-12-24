@@ -428,7 +428,13 @@ Files: `src/app/components/shell/utility_panel/` (tabs and frame) and
   (`resolve_client_id` in `crates/canto-auth/src/oauth2.rs`), as well as
   login-free entry buttons for local music folders (`use_local_folder_button`)
   and OpenSubsonic / Navidrome (`connect_subsonic_toggle`,
-  `subsonic_connect_button`).
+  `subsonic_connect_button`). `status_stack` shows one status at a time and
+  takes the height of the page it shows: the Premium notice, the two errors,
+  and `browser` once "Log in with Spotify…" handed the login to the browser
+  (`show_browser_status`: the text says so, or that no browser could be
+  opened, and `copy_login_link_button` copies the login page's link either
+  way). The window has no toast overlay: what it has to say goes in that stack.
+  Test: `assert_login_says_the_browser_has_it` (`settings.rs`).
 - "Follow System" (the first option of `app_theme` in
   `src/app/components/pages/settings/settings.blp`) is `ThemeKind::Omarchy` in
   `src/app/theme.rs`: `resolve_system_palette` checks `SystemThemePaths` in

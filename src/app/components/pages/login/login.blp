@@ -62,10 +62,12 @@ template $LoginWindow : Adw.Window {
             }
           }
 
-          /* Status area: shows either the premium notice or an auth error, never both */
+          /* Status area: one page at a time. The pages differ in height (two have a button), so the stack follows the page it shows. */
           Stack status_stack {
             transition-type: crossfade;
             transition-duration: 200;
+            vhomogeneous: false;
+            interpolate-size: true;
 
             StackPage {
               name: "notice";
@@ -131,6 +133,28 @@ template $LoginWindow : Adw.Window {
                   wrap: true;
                   wrap-mode: word_char;
                   styles ["caption", "error"]
+                }
+              };
+            }
+
+            /* After "Log in with Spotify…": the login goes on in the browser, and the link can be copied when no browser opened */
+            StackPage {
+              name: "browser";
+              child: Box {
+                orientation: vertical;
+                spacing: 8;
+
+                Label browser_label {
+                  wrap: true;
+                  wrap-mode: word_char;
+                  justify: center;
+                  styles ["caption"]
+                }
+
+                Button copy_login_link_button {
+                  /* Translators: Button on the login window: copies the login page's link, to open it by hand in a browser. */
+                  label: _("Copy Link");
+                  halign: center;
                 }
               };
             }

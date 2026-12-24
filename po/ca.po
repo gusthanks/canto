@@ -15,8 +15,9 @@ msgid "View Album"
 msgstr "Mostra l'àlbum"
 
 #. translators: This is part of a contextual menu attached to a single track; the intent is to copy the link (public URL) to a specific track.
-#: src/app/components/labels.rs
+#: src/app/components/labels.rs src/app/components/pages/login/login.blp
 #: src/app/components/widgets/details_page/header.blp
+#: src/app/components/pages/login/login.rs
 msgid "Copy Link"
 msgstr "Copia l'enllaç"
 
@@ -3811,6 +3812,23 @@ msgstr ""
 #. translators: Heading in the About window's credits: the artists who drew for Riff and Spot.
 #: src/app/components/pages/about/about.rs
 msgid "Riff and Spot Artists"
+msgstr ""
+
+#. translators: The "Copy Link" button of the login window, right after it copied the link.
+#: src/app/components/pages/login/login.rs
+msgid "Link Copied"
+msgstr ""
+
+#. translators: Shown on the login window after "Log in with Spotify…" opened the browser.
+#: src/app/components/pages/login/login.rs
+msgid ""
+"Finish logging in in your browser. If it did not open, copy the link and "
+"open it yourself."
+msgstr ""
+
+#. translators: Shown on the login window when "Log in with Spotify…" could not open a browser.
+#: src/app/components/pages/login/login.rs
+msgid "Your browser could not be opened. Copy the link and open it yourself."
 msgstr ""
 
 #: src/app/components/pages/login/login.rs
