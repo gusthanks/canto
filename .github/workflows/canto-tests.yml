@@ -59,22 +59,40 @@ jobs:
           mkdir -p -m 700 "$RUNNER_TEMP/runtime"
           rustc --version
           pkg-config --modversion gtk4 libadwaita-1
+          fc-match sans-serif
 
       # Writes src/config.rs and prepares the UI resources' build
       - name: Configure
         run: meson setup build -Dbuildtype=debug -Doffline=false
 
       - name: Compile the app and its tests, no warnings allowed
+        id: compile
         run: scripts/dev/check.sh
 
       - name: Build the UI resources
+        id: resources
         run: ninja -C build src/canto.gresource
 
       - name: Run the GTK tests, with renders
         run: scripts/dev/gtk-tests.sh --dump "$CANTO_RENDERS"
 
+      # Also after a failed GTK test: the two runs are independent, and one
+      # push should show everything that is broken
       - name: Run the app test suite
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' && steps.resources.outcome == 'success' }}
         run: scripts/dev/tests.sh
+
+      # The steps above show one line per test. Whoever reads a failure through
+      # the API (an agent in the cloud cannot download artifacts) needs the rest.
+      - name: Show the full logs after a failure
+        if: failure()
+        run: |
+          for log in "$CANTO_OUT"/*.log; do
+            [ -f "$log" ] || continue
+            echo "::group::$(basename "$log")"
+            cat "$log"
+            echo "::endgroup::"
+          done
 
       - name: Summarize
         if: always()
@@ -89,6 +107,9 @@ jobs:
             echo
             echo "$(find "$CANTO_RENDERS" -name '*.png' 2>/dev/null | wc -l) PNG renders in the gtk-renders artifact."
           } >> "$GITHUB_STEP_SUMMARY"
+          if [ -d "$CANTO_RENDERS" ]; then
+            ls -l "$CANTO_RENDERS"
+          fi
 
       - name: Upload the GTK renders
         if: always()
@@ -112,6 +133,8 @@ jobs:
     timeout-minutes: 60
     container:
       image: fedora:44
+      # gnome-keyring-daemon aborts when it cannot lock memory
+      options: --cap-add=IPC_LOCK
     env:
       LANG: C.UTF-8
     steps:
