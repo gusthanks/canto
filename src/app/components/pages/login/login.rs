@@ -531,25 +531,161 @@ impl Login {
     /// Opens the login page and says so on the window, which until now gave
     /// no sign of it: with no browser to open, nothing happened on screen.
     fn open_login_url(&self, url: Url) {
-        // Either way the window says where the login went, and offers the link
+        // Either way the window says where the login went, and offers the
+        // link. It says so now: the browser is opened off the main loop, so
+        // a launcher that never answers leaves this text and the link on
+        // screen instead of a frozen window
         self.login_window.show_browser_status(url.as_str(), true);
-        if let Err(e) = open::that(url.as_str()) {
-            // No launcher program answered (a sandbox may have none): ask
-            // the desktop itself, which goes through the portal in a Flatpak
-            warn!("could not open the login page with a launcher ({e}); asking the desktop");
-            let window = self.login_window.clone();
-            let launcher = gtk::UriLauncher::new(url.as_str());
-            launcher.launch(
-                Some(self.window()),
-                None::<&gio::Cancellable>,
-                move |result| {
-                    if let Err(e) = result {
-                        warn!("could not open the login page: {e}");
-                        window.show_browser_status(url.as_str(), false);
-                    }
+        let window = self.login_window.clone();
+        let parent = self.window().clone();
+        glib::spawn_future_local(async move {
+            let opened = open_in_browser(
+                url.as_str(),
+                |target| open::that(&target).map_err(|e| e.to_string()),
+                |target| async move {
+                    gtk::UriLauncher::new(&target)
+                        .launch_future(Some(&parent))
+                        .await
+                        .map_err(|e| e.to_string())
                 },
-            );
+                BROWSER_PATIENCE,
+            )
+            .await;
+            if !opened {
+                window.show_browser_status(url.as_str(), false);
+            }
+        });
+    }
+}
+
+/// How long a launcher program, and then the desktop, get to take the login
+/// page before the window stops counting on them.
+const BROWSER_PATIENCE: Duration = Duration::from_secs(6);
+
+/// Opens `url` in the browser and tells whether anything took it. `launcher`
+/// is a program such as xdg-open: it runs on a worker thread, because it
+/// blocks until that program exits, and inside a Flatpak that program waits
+/// for the desktop's portal with no time limit. When it fails, or says
+/// nothing for `patience`, `desktop` (GTK's own way, through the portal) gets
+/// the same time. The main loop is never held.
+async fn open_in_browser<L, D, F>(url: &str, launcher: L, desktop: D, patience: Duration) -> bool
+where
+    L: FnOnce(String) -> Result<(), String> + Send + 'static,
+    D: FnOnce(String) -> F,
+    F: std::future::Future<Output = Result<(), String>>,
+{
+    let target = url.to_string();
+    match within(patience, gio::spawn_blocking(move || launcher(target))).await {
+        Some(Ok(Ok(()))) => return true,
+        Some(Ok(Err(e))) => warn!("no launcher program took the login page ({e})"),
+        Some(Err(_)) => warn!("the launcher program for the login page panicked"),
+        None => warn!("the launcher program did not answer in {patience:?}"),
+    }
+    match within(patience, desktop(url.to_string())).await {
+        Some(Ok(())) => true,
+        Some(Err(e)) => {
+            warn!("the desktop could not open the login page: {e}");
+            false
         }
+        None => {
+            warn!("the desktop did not answer in {patience:?} either");
+            false
+        }
+    }
+}
+
+/// The result of `work`, or `None` when it takes longer than `patience`.
+async fn within<T>(patience: Duration, work: impl std::future::Future<Output = T>) -> Option<T> {
+    futures::pin_mut!(work);
+    match futures::future::select(work, glib::timeout_future(patience)).await {
+        futures::future::Either::Left((done, _)) => Some(done),
+        futures::future::Either::Right(_) => None,
+    }
+}
+
+#[cfg(test)]
+mod browser_tests {
+    use super::*;
+    use std::time::Instant;
+
+    fn run<T>(work: impl std::future::Future<Output = T>) -> T {
+        glib::MainContext::new().block_on(work)
+    }
+
+    #[test]
+    fn a_launcher_that_never_answers_does_not_hold_the_login() {
+        let started = Instant::now();
+        let asked_desktop = Rc::new(Cell::new(false));
+        let asked = Rc::clone(&asked_desktop);
+        let opened = run(open_in_browser(
+            "https://example.org/login",
+            |_| {
+                // xdg-open waiting for a portal that does not reply
+                std::thread::sleep(Duration::from_secs(4));
+                Ok(())
+            },
+            move |_| {
+                asked.set(true);
+                async { Err("no portal".to_string()) }
+            },
+            Duration::from_millis(150),
+        ));
+        assert!(
+            !opened,
+            "nothing opened the page, so the window must say so"
+        );
+        assert!(
+            asked_desktop.get(),
+            "the desktop is asked when the launcher is silent"
+        );
+        assert!(
+            started.elapsed() < Duration::from_secs(2),
+            "gave up on the silent launcher only after {:?}",
+            started.elapsed()
+        );
+    }
+
+    #[test]
+    fn the_desktop_is_asked_only_when_no_launcher_took_the_page() {
+        let patience = Duration::from_secs(5);
+        let asked = Rc::new(Cell::new(0));
+        let count = Rc::clone(&asked);
+        let opened = run(open_in_browser(
+            "https://example.org/login",
+            |_| Ok(()),
+            move |_| {
+                count.set(count.get() + 1);
+                async { Ok(()) }
+            },
+            patience,
+        ));
+        assert!(opened);
+        assert_eq!(asked.get(), 0, "a launcher that worked is enough");
+
+        let count = Rc::clone(&asked);
+        let opened = run(open_in_browser(
+            "https://example.org/login",
+            |_| Err("xdg-open: not found".to_string()),
+            move |target| {
+                count.set(count.get() + 1);
+                async move {
+                    assert_eq!(target, "https://example.org/login");
+                    Ok(())
+                }
+            },
+            patience,
+        ));
+        assert!(opened, "the desktop took it");
+        assert_eq!(asked.get(), 1);
+
+        // A desktop that never answers either: the window says it could not open
+        let opened = run(open_in_browser(
+            "https://example.org/login",
+            |_| Err("xdg-open: not found".to_string()),
+            |_| futures::future::pending::<Result<(), String>>(),
+            Duration::from_millis(150),
+        ));
+        assert!(!opened);
     }
 }
 

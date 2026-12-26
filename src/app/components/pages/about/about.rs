@@ -60,7 +60,9 @@ pub fn report_issue() {
         percent_encoding::utf8_percent_encode(&body, percent_encoding::NON_ALPHANUMERIC)
     );
 
-    let _ = open::that(&url);
+    // Detached: a launcher that waits (as the portal one in a Flatpak can)
+    // must not hold the window
+    let _ = open::that_detached(&url);
 }
 
 /// Where this session's log is, as the report says it: the real file (in a

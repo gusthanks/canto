@@ -375,3 +375,16 @@ that log and the code, not confirmed on the machine). Every keyring call of
 is hit, and a keyring that stayed silent is left alone for a minute. The
 login then works for the session and is asked for again next time. Do not
 await a keyring call from the player without it.
+
+**A program that opens a link can wait forever.** `open::that` runs
+xdg-open and returns when it exits. Inside a Flatpak that program asks the
+desktop's portal and waits for the answer: with a portal that does not reply,
+the call does not return. Called from a click handler it holds the login
+window before the text that says where the login went is even drawn, so "Log
+in with Spotify" seems to do nothing (reported from a Hyprland notebook; that
+the portal was the silent part there was not confirmed). Never
+call it on the main loop: `open_in_browser` in
+`src/app/components/pages/login/login.rs` runs the launcher on a worker
+thread, gives it and then the desktop a few seconds each, and the window
+keeps its "Copy Link" either way. The other links use `open::that_detached`,
+which does not wait.

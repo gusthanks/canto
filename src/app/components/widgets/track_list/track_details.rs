@@ -511,7 +511,8 @@ pub fn present_track_details(
                     .build();
                 let url = info.url;
                 btn.connect_clicked(move |_| {
-                    let _ = open::that(&url);
+                    // Detached, so a launcher that waits does not hold the window
+                    let _ = open::that_detached(&url);
                 });
                 let btn_row = libadwaita::PreferencesRow::builder()
                     .activatable(false)
