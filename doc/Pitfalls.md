@@ -362,3 +362,16 @@ says what Soloist is missing (`no_player_reason`). Soloist is the path meant
 for the sandbox: Canto downloads it into its own data folder, and the tools
 for that are checked from inside the installer. Its sound from inside a
 Flatpak was not heard yet.
+
+**A keyring call can wait forever, and the player waits with it.** The
+player handles its commands one at a time. A first start finds no saved
+login, logs out and clears the keyring; inside a Flatpak that call goes to
+the desktop's Secret portal. On a Hyprland notebook every "Log in with
+Spotify" click after it sat in the queue: twelve "login started" lines in the
+log, no browser, no error (that the portal was the silent part is read from
+that log and the code, not confirmed on the machine). Every keyring call of
+`crates/canto-auth` now runs under `Patience::run` in
+`crates/canto-auth/src/patience.rs`: a time limit, a line in the log when it
+is hit, and a keyring that stayed silent is left alone for a minute. The
+login then works for the session and is asked for again next time. Do not
+await a keyring call from the player without it.

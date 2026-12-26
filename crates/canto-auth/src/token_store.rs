@@ -206,7 +206,10 @@ impl TokenStore {
             return local;
         }
 
-        match self.retrieve().await {
+        match crate::patience::keyring()
+            .run("reading the saved login", self.retrieve())
+            .await
+        {
             Ok(token) => {
                 self.0.storage.write().unwrap().replace(token.clone());
                 Some(token)
@@ -220,17 +223,25 @@ impl TokenStore {
 
     pub async fn set(&self, creds: Credentials) {
         debug!("Saving token to store...");
-        if let Err(e) = self.save(&creds).await {
-            warn!("Couldnt save token to secrets service: {e}");
+        // In memory first: the login works for this session even when the
+        // keyring cannot keep it
+        self.0.storage.write().unwrap().replace(creds.clone());
+        if let Err(e) = crate::patience::keyring()
+            .run("saving the login", self.save(&creds))
+            .await
+        {
+            warn!("Couldnt save token to secrets service: {e}. Canto will ask for the login again next time");
         }
-        self.0.storage.write().unwrap().replace(creds);
     }
 
     pub async fn clear(&self) {
-        if let Err(e) = self.logout().await {
-            warn!("Couldnt save token to secrets service: {e}");
-        }
         self.0.storage.write().unwrap().take();
+        if let Err(e) = crate::patience::keyring()
+            .run("clearing the saved login", self.logout())
+            .await
+        {
+            warn!("Couldnt clear token from secrets service: {e}");
+        }
     }
 
     #[cfg(test)]

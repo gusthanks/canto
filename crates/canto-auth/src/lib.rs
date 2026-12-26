@@ -9,6 +9,7 @@ extern crate log;
 
 mod credentials;
 mod oauth2;
+mod patience;
 mod session_tokens;
 pub mod soloist_key;
 mod token_store;
