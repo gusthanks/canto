@@ -1,4 +1,5 @@
 # grep gettext src/**/*.rs | cut -d: -f1 | uniq
+src/app/components/app_update.rs
 src/app/components/labels.rs
 src/app/components/mod.rs
 src/app/components/pages/details_artist/widget.rs

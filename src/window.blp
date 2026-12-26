@@ -243,6 +243,92 @@ Adw.ApplicationWindow window {
 
       }
 
+      Revealer update_banner_revealer {
+        reveal-child: false;
+        transition-type: slide_down;
+
+        styles [
+          "notice-banner-bar",
+        ]
+
+        child: Box update_banner {
+          orientation: horizontal;
+          spacing: 10;
+          valign: center;
+
+          styles [
+            "notice-banner",
+          ]
+
+          Adw.WrapBox {
+            child-spacing: 10;
+            line-spacing: 8;
+            hexpand: true;
+            valign: center;
+
+            Box {
+              orientation: horizontal;
+              spacing: 10;
+              hexpand: true;
+              valign: center;
+
+              Image update_banner_icon {
+                icon-name: "view-refresh-symbolic";
+                pixel-size: 16;
+                valign: center;
+
+                styles [
+                  "accent",
+                ]
+              }
+
+              Adw.Spinner update_banner_spinner {
+                visible: false;
+                width-request: 16;
+                height-request: 16;
+                valign: center;
+              }
+
+              Label update_banner_label {
+                wrap: true;
+                wrap-mode: word_char;
+                hexpand: true;
+                halign: fill;
+                xalign: 0;
+
+                styles [
+                  "caption",
+                ]
+              }
+            }
+
+            Button update_banner_action {
+              action-name: "app.update";
+              halign: start;
+              valign: center;
+              focus-on-click: false;
+
+              styles [
+                "suggested-action",
+                "notice-banner__action",
+              ]
+            }
+          }
+
+          Button update_banner_dismiss {
+            icon-name: "window-close-symbolic";
+            tooltip-text: _("Dismiss");
+            valign: start;
+            focus-on-click: false;
+
+            styles [
+              "flat",
+              "circular",
+            ]
+          }
+        };
+      }
+
       Revealer soloist_banner_revealer {
         reveal-child: false;
         transition-type: slide_down;

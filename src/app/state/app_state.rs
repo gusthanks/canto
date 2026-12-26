@@ -24,6 +24,24 @@ pub enum Undo {
     AddTracksToPlaylist(String, Vec<Track>),
 }
 
+/// Where a newer Canto stands, as the Flatpak portal reports it
+/// (`src/app/components/app_update.rs`). Outside a Flatpak it never leaves
+/// `UpToDate`.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum UpdateStatus {
+    #[default]
+    UpToDate,
+    /// A newer version can be downloaded and installed.
+    Available,
+    /// The update is being installed, on the user's request.
+    Installing,
+    /// A newer version is installed (by Canto or by the system's own tools)
+    /// while this one still runs: a restart away.
+    Installed,
+    /// The update could not be installed from inside the app.
+    Failed,
+}
+
 // It's a big one...
 // All possible actions!
 // It's probably a VERY poor way to layout such a big enum, just look at the size, I'm so sorry I am not a sytems programmer
@@ -54,6 +72,11 @@ pub enum AppAction {
     UseOfficialClient,
     OfficialClientFailed,
     SetConnectionLost(bool),
+    // A newer Canto was found, is being installed, was installed or failed
+    SetUpdateStatus(UpdateStatus),
+    // The update banner's button, or the `app.update` action: install the
+    // update and restart, or only restart when it is already installed
+    InstallUpdate,
     NotifyLyricsUpdated(String),
     // Cross-state actions
     QueueSelection,
@@ -115,6 +138,8 @@ pub enum AppEvent {
     OfficialClientRequested,
     OfficialClientFailed,
     ConnectionLostChanged(bool),
+    UpdateStatusChanged(UpdateStatus),
+    UpdateInstallRequested(UpdateStatus),
     LyricsUpdated(String),
     SettingsEvent(SettingsEvent),
 }
@@ -126,6 +151,7 @@ pub struct AppState {
     // player's session-health path; kept here as a single source of truth so
     // the transient banner event is only emitted on an actual change.
     connection_lost: bool,
+    update: UpdateStatus,
     pub playback: PlaybackState,
     pub browser: BrowserState,
     pub selection: SelectionState,
@@ -138,6 +164,7 @@ impl AppState {
         Self {
             started: false,
             connection_lost: false,
+            update: UpdateStatus::UpToDate,
             playback: Default::default(),
             browser: BrowserState::new(),
             selection: Default::default(),
@@ -175,6 +202,22 @@ impl AppState {
                     vec![AppEvent::ConnectionLostChanged(lost)]
                 }
             }
+            AppAction::SetUpdateStatus(status) => {
+                if self.update == status {
+                    vec![]
+                } else {
+                    self.update = status;
+                    vec![AppEvent::UpdateStatusChanged(status)]
+                }
+            }
+            // Only when there is something to install or to restart into: the
+            // action can also arrive from outside (D-Bus) at any time
+            AppAction::InstallUpdate => match self.update {
+                UpdateStatus::Available | UpdateStatus::Installed => {
+                    vec![AppEvent::UpdateInstallRequested(self.update)]
+                }
+                _ => vec![],
+            },
             AppAction::Raise => vec![AppEvent::Raised],
             AppAction::NotifyLyricsUpdated(track_id) => vec![AppEvent::LyricsUpdated(track_id)],
             // Cross-state actions: multiple "substates" are affected by these actions, that's why they're handled here
@@ -388,6 +431,40 @@ mod tests {
     use super::*;
     use crate::app::models::make_track;
     use crate::app::state::{load_context, start_actions};
+
+    #[test]
+    fn an_update_is_announced_once_and_installed_only_when_there_is_one() {
+        let mut state = AppState::new();
+        // The action can come from outside at any time (D-Bus)
+        assert!(state.update_state(AppAction::InstallUpdate).is_empty());
+
+        let events = state.update_state(AppAction::SetUpdateStatus(UpdateStatus::Available));
+        assert!(matches!(
+            events[..],
+            [AppEvent::UpdateStatusChanged(UpdateStatus::Available)]
+        ));
+        assert!(state
+            .update_state(AppAction::SetUpdateStatus(UpdateStatus::Available))
+            .is_empty());
+        let events = state.update_state(AppAction::InstallUpdate);
+        assert!(matches!(
+            events[..],
+            [AppEvent::UpdateInstallRequested(UpdateStatus::Available)]
+        ));
+
+        // Twice while it installs, or after it failed: nothing
+        for status in [UpdateStatus::Installing, UpdateStatus::Failed] {
+            state.update_state(AppAction::SetUpdateStatus(status));
+            assert!(state.update_state(AppAction::InstallUpdate).is_empty());
+        }
+
+        state.update_state(AppAction::SetUpdateStatus(UpdateStatus::Installed));
+        let events = state.update_state(AppAction::InstallUpdate);
+        assert!(matches!(
+            events[..],
+            [AppEvent::UpdateInstallRequested(UpdateStatus::Installed)]
+        ));
+    }
 
     #[test]
     fn test_queue_and_dequeue_selection() {

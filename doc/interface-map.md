@@ -28,6 +28,18 @@ decided about it. Read the section of an area before changing it.
   playlist again, at its end. One undo notice at a time: a newer one
   replaces the one on screen (`show_undo`). Test:
   `assert_removal_notice_offers_undo` (`notification.rs`).
+- A new version of Canto (Flatpak only): `update_banner_revealer` under
+  `top_bar` in `src/window.blp`, above the Soloist banner and with its look,
+  follows `AppEvent::UpdateStatusChanged` through `AppUpdate`
+  (`src/app/components/app_update.rs`, which also talks to Flatpak's portal).
+  "A new version of Canto is available." comes with "Update and Restart";
+  while it installs there is a spinner and no button; a version the system
+  installed meanwhile offers "Restart"; a failed update says where to update
+  instead. The button runs `app.update`, which is enabled only while there is
+  something to install or to restart into. A banner and not a toast: toasts
+  show one at a time, and a notice that stays would hold the others back.
+  Dismissed, it comes back when the status changes. Test:
+  `assert_update_banner_follows_the_status` (`gtk_tests/app_update.rs`).
 - The library, the page and the side panel are rounded cards over the bars'
   color (`@headerbar_bg_color`), with an 8 px gap between them. Both split views
   carry `canto-cards`; the rules are at the end of `src/app.css` (margins,

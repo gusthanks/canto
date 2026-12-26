@@ -31,7 +31,10 @@ mod player_notifier;
 pub use player_notifier::PlayerNotifier;
 
 mod queue_loader;
-pub use queue_loader::{fetch_queue_page, last_played_line, queue_source_tracks, QueueLoader};
+pub use queue_loader::{fetch_queue_page, keep_last_played, queue_source_tracks, QueueLoader};
+
+mod app_update;
+pub use app_update::{AppUpdate, UpdateBanner, TAKEOVER_ENV};
 
 mod constants;
 pub use constants::*;

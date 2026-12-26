@@ -11,6 +11,26 @@ msgstr ""
 "(n%100<12 || n%100>14) ? 1 : n!=1 && (n%10>=0 && n%10<=1) || (n%10>=5 && "
 "n%10<=9) || (n%100>=12 && n%100<=14) ? 2 : 3);\n"
 
+#. translators: Banner shown when a newer version of the app can be installed from inside the app (Flatpak only).
+#: src/app/components/app_update.rs
+msgid "A new version of Canto is available."
+msgstr ""
+
+#. translators: Button of the banner about a new version: it installs the update, then closes the app and opens the new version.
+#: src/app/components/app_update.rs
+msgid "Update and Restart"
+msgstr ""
+
+#. translators: Banner shown while the app installs its own update; the app restarts when it is done.
+#: src/app/components/app_update.rs
+msgid "Updating Canto…"
+msgstr ""
+
+#. translators: Banner shown when a newer version of the app was installed (by the system) while this one is still running.
+#: src/app/components/app_update.rs
+msgid "A new version of Canto is installed. Restart to use it."
+msgstr ""
+
 #. translators: This is part of a contextual menu attached to a single track; this entry allows viewing the album containing a specific track.
 #: src/app/components/labels.rs
 msgid "View Album"
@@ -1450,8 +1470,21 @@ msgid "Please restart the app to apply the changes"
 msgstr ""
 
 #. translators: Button in the toast that restarts the app to apply changed settings.
+#: src/app/components/app_update.rs
 #: src/app/components/shell/notification/mod.rs
 msgid "Restart"
+msgstr ""
+
+#. translators: Banner shown when the app could not install its own update. "flatpak update" is a command and stays as it is.
+#: src/app/components/app_update.rs
+msgid ""
+"Canto could not update itself. Update it with your app store, or run "
+"“flatpak update” in a terminal."
+msgstr ""
+
+#. translators: Shown when the app was updated but could not restart by itself.
+#: src/app/components/app_update.rs
+msgid "Canto was updated. Close it and open it again to use the new version."
 msgstr ""
 
 #: src/app/components/shell/notification/mod.rs

@@ -270,6 +270,7 @@ impl App {
                 Arc::clone(&self.session_token_provider),
             ),
             App::make_notification(builder, Rc::clone(model), dispatcher.clone()),
+            App::make_app_update(builder, Rc::clone(model), dispatcher.clone()),
             Box::new(theme::ThemeController::new(
                 Rc::clone(model),
                 Rc::clone(&self.theme_engine),
@@ -495,6 +496,21 @@ impl App {
             Notification::new(toast_overlay)
                 .with_undo(move |undo| run_undo(&app_model, &dispatcher, undo)),
         )
+    }
+
+    // The banner about a new version, and the update itself (Flatpak only)
+    fn make_app_update(
+        builder: &gtk::Builder,
+        app_model: Rc<AppModel>,
+        dispatcher: Dispatcher,
+    ) -> Box<AppUpdate> {
+        let window: libadwaita::ApplicationWindow = builder.object("window").unwrap();
+        Box::new(AppUpdate::new(
+            UpdateBanner::from_builder(builder),
+            window,
+            app_model,
+            dispatcher,
+        ))
     }
 
     fn make_clipboard_import(

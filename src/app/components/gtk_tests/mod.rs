@@ -25,6 +25,7 @@ macro_rules! gtk_tests {
     };
 }
 
+mod app_update;
 mod dumps;
 mod library;
 mod lyrics;

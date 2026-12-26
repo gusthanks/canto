@@ -9,6 +9,11 @@ use crate::app::{AppAction, AppModel};
 mod mpris;
 pub use mpris::*;
 
+/// The MPRIS name no other player takes. It stays owned until the process
+/// ends: a Canto that replaces this one waits for it to be free
+/// (`wait_for_previous_canto` in `src/main.rs`).
+pub const MPRIS_NAME: &str = "org.mpris.MediaPlayer2.io.github.gusthanks.Canto";
+
 mod types;
 
 mod listener;
@@ -37,9 +42,7 @@ async fn dbus_server(
     let _ = connection
         .request_name("org.mpris.MediaPlayer2.canto")
         .await;
-    connection
-        .request_name("org.mpris.MediaPlayer2.io.github.gusthanks.Canto")
-        .await?;
+    connection.request_name(MPRIS_NAME).await?;
 
     receiver
         .for_each(|update| async {

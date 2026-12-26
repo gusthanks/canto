@@ -156,6 +156,21 @@ compositor (Hyprland) does not slide or shrink the popup as GTK asks. Place it
 yourself before `popup()`: `popup_at` or `fit_popover` in
 `src/app/components/popup_fit.rs`, never a bare `set_pointing_to`.
 
+**The tests' display server can crash on GTK 4.24.** `gtk4-broadwayd` 4.24.2
+(the GNOME 51 job) dies with a segmentation fault in its decode_nodes function
+(`gdk/broadway/broadway-server.c:1891`): the test process asks it to reuse a
+drawing node it no longer holds for that window, the check that would catch
+that is compiled out of Fedora's build, and the missing node is read. Every
+later test then fails with "The default GDK display must exist". Seen three
+times out of three when a test that presents the real `window.ui` ran right
+after the lyrics tests, and never on GTK 4.22 or when that test ran alone. Why
+the node is missing is not known, and Broadway is no longer maintained (it is
+retired in GTK 5), so the cure is the order: the update banner's check lives in
+`gtk_tests/app_update.rs`, whose name runs it first. A new check that presents
+`window.ui` goes in a module that runs after `now_panel`, as `settings` and
+`shell_layout` do, or in that one. It is a fault of the test display, not of
+Canto on a desktop, which never uses Broadway.
+
 ## 2. Events and signals
 
 **`gdk::Event` is not a GObject.** `and_downcast()` does not compile on it. Use
@@ -409,3 +424,43 @@ call it on the main loop: `open_in_browser` in
 thread, gives it and then the desktop a few seconds each, and the window
 keeps its "Copy Link" either way. The other links use `open::that_detached`,
 which does not wait.
+
+**An update notice is the portal's, and it can take half an hour.** Inside a
+Flatpak, `AppUpdate` (`src/app/components/app_update.rs`) asks Flatpak's
+portal for an update monitor and waits for its signals. The portal looks every
+30 minutes, counted from the first app that asked, never at once and never on
+a metered connection, and it offers no "look now". Do not add a timer or a
+request of Canto's own to make the notice faster: at rest Canto wakes for
+nothing, and the portal is the only one that can install what it finds.
+Outside a Flatpak nothing is checked: the package manager owns the update.
+
+**The update dialog and its answer belong to the system.** The first
+`Update` makes the portal ask "Update Canto?" in a dialog of the desktop
+(any installed portal backend with the Access interface, such as
+xdg-desktop-portal-gtk). With no such backend, or after a "Deny" (the portal
+remembers it; `flatpak permission-reset io.github.gusthanks.Canto` brings the
+question back), the update fails and the banner says where to update instead.
+The portal also refuses an update whose manifest asks for more than the
+installed one has (a new `--filesystem` entry, for one): a release that adds a
+permission cannot be installed from inside Canto, only with the system's
+tools.
+
+**The portal's `Spawn` needs the three standard streams.** Called with no
+descriptors, the portal numbers its own descriptor for the environment 0 and
+`flatpak run` refuses it ("--env-fd: Cannot use reserved file descriptor 0, 1
+or 2", in the portal's log only): the update was installed and no Canto came
+back. `standard_streams` in `src/app/components/app_update.rs` sends them, as
+libportal does.
+
+**A Canto started by the one it replaces must not find it.** A second launch
+hands its arguments to the running Canto and ends (`canto_already_running` in
+`src/main.rs`), and an MPRIS name still taken leaves the new one without
+MPRIS for good. The restart sets `TAKEOVER_ENV` on the new process, which then
+waits for the old one's names to be free (`wait_for_previous_canto`). In
+`scripts/checks/check-flatpak-update.sh` the old Canto was always gone first,
+with or without the wait: it is there for a shutdown that takes longer.
+
+**A sandbox does not start in a chroot.** The kernel refuses a user namespace
+to a process inside a chroot, so `flatpak run` fails there with "No
+permissions to create a new namespace" whatever the privileges. A container,
+or a root entered with pivot_root, works.

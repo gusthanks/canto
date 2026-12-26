@@ -46,6 +46,13 @@ fn main() {
     // its D-Bus names and rotate the session log before GApplication finds
     // the running instance: the MPRIS names left with this process and the
     // running Canto's log was wiped (Q33).
+    // Started by the Canto it replaces (an update from inside the app): that
+    // one is on its way out, and handing it the launch would end both.
+    if std::env::var_os(app::components::TAKEOVER_ENV).is_some() {
+        std::env::remove_var(app::components::TAKEOVER_ENV);
+        wait_for_previous_canto();
+    }
+
     if canto_already_running() {
         let remote = gtk::Application::new(Some(config::APPID), ApplicationFlags::HANDLES_OPEN);
         remote.run();
@@ -330,6 +337,46 @@ fn move_old_cache_in(cache: &std::path::Path) {
 
 /// Whether a Canto already owns its app id on the session bus.
 fn canto_already_running() -> bool {
+    name_has_owner(config::APPID)
+}
+
+// How long a Canto started by the one it replaces waits for it to leave
+const TAKEOVER_WAIT: std::time::Duration = std::time::Duration::from_secs(15);
+const TAKEOVER_POLL: std::time::Duration = std::time::Duration::from_millis(100);
+
+/// Waits until the Canto that started this one has left the session bus: its
+/// app id, and the MPRIS name that only goes when its process ends (found
+/// taken, this Canto would run without MPRIS). Gives up after
+/// `TAKEOVER_WAIT`; the launch is then handed to the old one as any second
+/// launch is.
+fn wait_for_previous_canto() {
+    let left = wait_while(
+        || name_has_owner(config::APPID) || name_has_owner(dbus::MPRIS_NAME),
+        TAKEOVER_WAIT,
+        TAKEOVER_POLL,
+    );
+    if !left {
+        eprintln!("canto: the Canto this one replaces is still running");
+    }
+}
+
+/// Polls `busy` until it is false. False when `limit` passed first.
+fn wait_while(
+    mut busy: impl FnMut() -> bool,
+    limit: std::time::Duration,
+    poll: std::time::Duration,
+) -> bool {
+    let started = std::time::Instant::now();
+    while busy() {
+        if started.elapsed() >= limit {
+            return false;
+        }
+        std::thread::sleep(poll);
+    }
+    true
+}
+
+fn name_has_owner(name: &str) -> bool {
     let Ok(bus) = gio::bus_get_sync(gio::BusType::Session, gio::Cancellable::NONE) else {
         return false;
     };
@@ -338,7 +385,7 @@ fn canto_already_running() -> bool {
         "/org/freedesktop/DBus",
         "org.freedesktop.DBus",
         "NameHasOwner",
-        Some(&(config::APPID,).to_variant()),
+        Some(&(name,).to_variant()),
         Some(glib::VariantTy::new("(b)").unwrap()),
         gio::DBusCallFlags::NONE,
         1000,
@@ -427,6 +474,14 @@ fn register_actions(app: &gtk::Application, sender: UnboundedSender<AppAction>) 
         }
     ));
     app.add_action(&restart);
+
+    // The button of the banner about a new version (Flatpak only): installs
+    // it and restarts, or only restarts when it is already installed.
+    // Enabled only while there is something to install or to restart into
+    // (`AppUpdate` in src/app/components/app_update.rs).
+    let update = make_action("update", AppAction::InstallUpdate, sender.clone());
+    update.set_enabled(false);
+    app.add_action(&update);
 
     let resize_window =
         SimpleAction::new("resize_window", Some(glib::VariantTy::new("(ii)").unwrap()));
@@ -657,6 +712,44 @@ mod language_tests {
         assert_eq!(std::env::var("LANGUAGE").as_deref(), Ok("es:pt_BR"));
 
         clear_test_env();
+    }
+}
+
+#[cfg(test)]
+mod takeover_tests {
+    use super::wait_while;
+    use std::time::Duration;
+
+    #[test]
+    fn the_new_canto_waits_for_the_old_one_and_not_forever() {
+        // Free at once: no wait
+        assert!(wait_while(
+            || false,
+            Duration::from_secs(5),
+            Duration::from_millis(1)
+        ));
+
+        // Busy three times, then free: it waited for it
+        let mut asked = 0;
+        let left = wait_while(
+            || {
+                asked += 1;
+                asked <= 3
+            },
+            Duration::from_secs(5),
+            Duration::from_millis(1),
+        );
+        assert!(left);
+        assert_eq!(asked, 4);
+
+        // Never free: gives up at the limit and says so
+        let started = std::time::Instant::now();
+        assert!(!wait_while(
+            || true,
+            Duration::from_millis(30),
+            Duration::from_millis(1)
+        ));
+        assert!(started.elapsed() < Duration::from_secs(2));
     }
 }
 

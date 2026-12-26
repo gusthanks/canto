@@ -9,6 +9,26 @@ msgstr ""
 "X-Generator: POEditor.com\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+#. translators: Banner shown when a newer version of the app can be installed from inside the app (Flatpak only).
+#: src/app/components/app_update.rs
+msgid "A new version of Canto is available."
+msgstr "Uma nova versão do Canto está disponível."
+
+#. translators: Button of the banner about a new version: it installs the update, then closes the app and opens the new version.
+#: src/app/components/app_update.rs
+msgid "Update and Restart"
+msgstr "Atualizar e reiniciar"
+
+#. translators: Banner shown while the app installs its own update; the app restarts when it is done.
+#: src/app/components/app_update.rs
+msgid "Updating Canto…"
+msgstr "Atualizando o Canto…"
+
+#. translators: Banner shown when a newer version of the app was installed (by the system) while this one is still running.
+#: src/app/components/app_update.rs
+msgid "A new version of Canto is installed. Restart to use it."
+msgstr "Uma nova versão do Canto está instalada. Reinicie para usá-la."
+
 #. translators: This is part of a contextual menu attached to a single track; this entry allows viewing the album containing a specific track.
 #: src/app/components/labels.rs
 msgid "View Album"
@@ -1442,9 +1462,22 @@ msgid "Please restart the app to apply the changes"
 msgstr "Reinicie o app para aplicar as mudanças"
 
 #. translators: Button in the toast that restarts the app to apply changed settings.
+#: src/app/components/app_update.rs
 #: src/app/components/shell/notification/mod.rs
 msgid "Restart"
 msgstr "Reiniciar"
+
+#. translators: Banner shown when the app could not install its own update. "flatpak update" is a command and stays as it is.
+#: src/app/components/app_update.rs
+msgid ""
+"Canto could not update itself. Update it with your app store, or run "
+"“flatpak update” in a terminal."
+msgstr "O Canto não conseguiu se atualizar. Atualize pela loja de aplicativos ou rode “flatpak update” em um terminal."
+
+#. translators: Shown when the app was updated but could not restart by itself.
+#: src/app/components/app_update.rs
+msgid "Canto was updated. Close it and open it again to use the new version."
+msgstr "O Canto foi atualizado. Feche e abra de novo para usar a nova versão."
 
 #: src/app/components/shell/notification/mod.rs
 msgid "Connection lost. Trying to reconnect…"

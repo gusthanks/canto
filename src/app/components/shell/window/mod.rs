@@ -90,7 +90,7 @@ impl MainWindow {
             move |_| {
                 debug!("saving geometry");
                 WINDOW_GEOMETRY.with(|g| g.borrow().save());
-                Self::keep_last_played(&app_model);
+                crate::app::components::keep_last_played(&app_model);
             }
         ));
 
@@ -146,25 +146,6 @@ impl MainWindow {
             &self.soloist_dismissed,
             &self.soloist_sync_gen,
         );
-    }
-
-    /// Keeps the open track and its spot for the next start: Spotify forgets
-    /// them once Canto's player stops.
-    fn keep_last_played(app_model: &AppModel) {
-        let now = std::time::SystemTime::now()
-            .duration_since(std::time::UNIX_EPOCH)
-            .map(|d| d.as_secs() as i64)
-            .unwrap_or(0);
-        let line = {
-            let state = app_model.get_state();
-            crate::app::components::last_played_line(&state.playback, now)
-        };
-        if let Some(line) = line {
-            debug!("keeping the last track: {}", line.replace('\t', " "));
-            let settings = gio::Settings::new(SETTINGS);
-            let _ = settings.set_string(canto_config::settings::LAST_PLAYED, &line);
-            gio::Settings::sync();
-        }
     }
 
     fn start(&self) {

@@ -125,6 +125,26 @@ pub fn last_played_line(playback: &PlaybackState, now: i64) -> Option<String> {
     ))
 }
 
+/// Keeps the open track and its spot for the next start: Spotify forgets
+/// them once Canto's player stops.
+pub fn keep_last_played(app_model: &AppModel) {
+    use gio::prelude::SettingsExt;
+    let now = std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .map(|d| d.as_secs() as i64)
+        .unwrap_or(0);
+    let line = {
+        let state = app_model.get_state();
+        last_played_line(&state.playback, now)
+    };
+    if let Some(line) = line {
+        debug!("keeping the last track: {}", line.replace('\t', " "));
+        let settings = gio::Settings::new(canto_config::settings::SETTINGS);
+        let _ = settings.set_string(canto_config::settings::LAST_PLAYED, &line);
+        gio::Settings::sync();
+    }
+}
+
 /// The track kept at closing, and when.
 fn parse_last_played_line(line: &str) -> Option<(LastPlayed, i64)> {
     let mut parts = line.split('\t');
