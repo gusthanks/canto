@@ -202,6 +202,7 @@ as pushed and once merged into its target.
 | Crate tests | `cargo test` for every crate but the app, with an empty keyring | 4 min |
 | Flatpak | the release manifest, x86_64 (also aarch64 on a pull request to `main`), the sizes, and `scripts/checks/check-flatpak-sandbox.sh` | 8 min |
 | App opens, numbers at rest | `scripts/perf/open-idle.sh` on a release build: the app itself with local music, a minute at rest, seven screenshots | 11 min |
+| Update from inside the app | `scripts/checks/check-flatpak-update.sh` on the bundle the Flatpak job built, with the runtime from Flathub: Canto notices a newer version, installs it and comes back running it | 4 min, after the Flatpak job |
 
 - GNOME 50 (Fedora 44: GTK 4.22, libadwaita 1.9) is the oldest Canto supports
   and what the Flatpak runtime ships. GNOME 51 (Fedora 45) is what a rolling
@@ -241,5 +242,18 @@ as pushed and once merged into its target.
   a program that opens the login page in the browser. It
   does not start Canto: what the app does with those folders is still only
   seen on a real machine.
+- `scripts/checks/check-flatpak-update.sh` proves the update from inside the
+  app with nothing published. It turns the bundle into a repository in a
+  temporary folder, installs Canto from it and opens it on an empty local
+  music folder, starts Flatpak's own portal with a 5 second poll, and then
+  publishes a second commit of the same app there. Canto must enable
+  `app.update` by itself (the banner's button); activated over D-Bus, it must
+  leave one Canto running the second commit. A third commit installed from
+  outside must bring the offer to restart, and the restart the third commit.
+  Three screenshots (before, with the banner, after) are an artifact, and one
+  sheet of them is in the job log in base64. What it does not cover: the
+  system's "Update Canto?" dialog (the check stores its "yes" directly; the
+  dialog needs a desktop), the 30 minute wait of a real portal, a published
+  repository over HTTPS, and a Canto that is logged in and playing.
 - canto-quality (the gates of `scripts/checks/check-quality.sh`) runs on the
   same branches.

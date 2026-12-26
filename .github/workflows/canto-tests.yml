@@ -273,3 +273,77 @@ jobs:
     with:
       manifest: flatpak/io.github.gusthanks.Canto.json
       arches: ${{ github.event_name == 'pull_request' && github.base_ref == 'main' && '["x86_64", "aarch64"]' || '["x86_64"]' }}
+
+  # The Flatpak just built updates itself: installed from a repository made
+  # here, it must notice a second commit, install it when asked and come back
+  # running it, all through Flatpak's own portal. Nothing is published: the
+  # repository is a folder of this job. The image that builds the Flatpak has
+  # no package manager, so this job brings its own Flatpak and gets the
+  # runtime from Flathub.
+  update:
+    name: "Update from inside the app"
+    needs: [flatpak]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    container:
+      image: fedora:44
+      # Flatpak's sandbox needs to make namespaces
+      options: --privileged
+    env:
+      LANG: C.UTF-8
+    steps:
+      # Flatpak with its portal, a display, a session bus, the store of the
+      # "may this app update itself" answer, and a screenshot tool
+      - name: Install what the check runs
+        run: |
+          dnf install -y \
+            git-core flatpak flatpak-session-helper ostree xdg-desktop-portal \
+            xorg-x11-server-Xvfb dbus-daemon glib2 ImageMagick
+
+      - uses: actions/checkout@v7
+
+      - name: Install the runtime the manifest names
+        run: |
+          version="$(sed -n 's/.*"runtime-version": *"\([^"]*\)".*/\1/p' flatpak/io.github.gusthanks.Canto.json)"
+          [ -n "$version" ] || { echo "no runtime-version in the manifest" >&2; exit 1; }
+          flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+          flatpak install --noninteractive --assumeyes flathub "org.gnome.Platform//$version"
+
+      - name: Download the bundle
+        uses: actions/download-artifact@v8
+        with:
+          name: canto-x86_64-x86_64.flatpak
+          path: bundle
+
+      - name: Update Canto from inside Canto
+        run: |
+          bundle="$(find bundle -type f -name '*.flatpak' | head -1)"
+          [ -n "$bundle" ] || { echo "no bundle in the artifact" >&2; exit 1; }
+          scripts/checks/check-flatpak-update.sh "$bundle" "$RUNNER_TEMP/update-check"
+
+      - name: Summarize
+        if: always()
+        run: |
+          out="$RUNNER_TEMP/update-check"
+          {
+            echo "### Update from inside the app"
+            echo
+            echo "Screenshots (before, with the banner, after the restart) and logs in the update-check artifact."
+          } >> "$GITHUB_STEP_SUMMARY"
+          # The screenshots on one sheet, as text, for whoever reads the run
+          # through the API and cannot download artifacts
+          if ls "$out"/[0-9]-*.png > /dev/null 2>&1; then
+            magick montage "$out"/[0-9]-*.png -tile 3x -geometry 640x+6+6 \
+              -background "#222222" -quality 70 "$out/sheet.jpg"
+            echo "::group::sheet.jpg in base64"
+            base64 -w 160 "$out/sheet.jpg"
+            echo "::endgroup::"
+          fi
+
+      - name: Upload the screenshots and the logs
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: update-check
+          path: ${{ runner.temp }}/update-check
+          if-no-files-found: warn
