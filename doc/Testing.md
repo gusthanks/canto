@@ -255,5 +255,10 @@ as pushed and once merged into its target.
   system's "Update Canto?" dialog (the check stores its "yes" directly; the
   dialog needs a desktop), the 30 minute wait of a real portal, a published
   repository over HTTPS, and a Canto that is logged in and playing.
+- To look at that update on a real desktop, dialog included:
+  `scripts/dev/try-update.sh BUNDLE.flatpak` does the same with this user's
+  own Canto and session (a repository under the cache folder, the portal
+  restarted with a 10 second poll while the script runs), opens Canto and
+  leaves the banner's button to be clicked. `--undo` removes the repository.
 - canto-quality (the gates of `scripts/checks/check-quality.sh`) runs on the
   same branches.
