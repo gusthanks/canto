@@ -376,6 +376,17 @@ is hit, and a keyring that stayed silent is left alone for a minute. The
 login then works for the session and is asked for again next time. Do not
 await a keyring call from the player without it.
 
+**Inside a Flatpak, open the keyring once.** There the keyring is a file in
+the app's own data folder, and every `Keyring::new()` asks the desktop's
+Secret portal for its key. The log of that notebook had one "keyring is
+empty" line where a whole logout writes two (the login, then the session
+token): the first question was answered and the second never was. Inside a
+sandbox `crates/canto-auth/src/vault.rs` now keeps the first keyring that
+opened and hands it to the login, the session token and the Soloist key, so a
+run asks the portal once. Outside a sandbox nothing is kept: that keyring
+holds a connection that belongs to the runtime that made it, and the Soloist
+key is read on a runtime of its own.
+
 **A program that opens a link can wait forever.** `open::that` runs
 xdg-open and returns when it exits. Inside a Flatpak that program asks the
 desktop's portal and waits for the answer: with a portal that does not reply,

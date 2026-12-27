@@ -4,14 +4,16 @@
 //! makes in Spotify's dashboard. It is a password: it never goes to a
 //! settings file or a log.
 
+use std::sync::Arc;
+
 use anyhow::Result;
 use oo7::Keyring;
 
 const ATTRS: [(&str, &str); 2] = [("service", "canto-soloist"), ("kind", "api-key")];
 const LABEL: &str = "Spotify Soloist API key (Canto)";
 
-async fn keyring() -> Result<Keyring> {
-    let keyring = Keyring::new().await?;
+async fn keyring() -> Result<Arc<Keyring>> {
+    let keyring = crate::vault::open().await?;
     if let Err(e) = keyring.unlock().await {
         warn!("Failed to unlock keyring: {e}");
     }

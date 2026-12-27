@@ -60,11 +60,11 @@ impl TokenStore {
         }))
     }
 
-    async fn keyring() -> Result<Keyring> {
+    async fn keyring() -> Result<Arc<Keyring>> {
         let mut total_delay = Duration::ZERO;
         let mut last_err = None;
         for attempt in 0..MAX_KEYRING_RETRIES {
-            match Keyring::new().await {
+            match crate::vault::open().await {
                 Ok(keyring) => return Ok(keyring),
                 Err(e) => {
                     warn!(
@@ -107,7 +107,7 @@ impl TokenStore {
 
     async fn retrieve(&self) -> Result<Credentials> {
         let keyring = Self::keyring().await?;
-        if matches!(keyring, Keyring::File(_)) {
+        if matches!(*keyring, Keyring::File(_)) {
             // migrate keys if inside flatpak
             if let Err(e) = oo7::migrate(vec![self.0.attrs], true).await {
                 debug!("Failed to migrate system keyring: {e}");

@@ -13,6 +13,7 @@ mod patience;
 mod session_tokens;
 pub mod soloist_key;
 mod token_store;
+mod vault;
 
 pub use credentials::Credentials;
 pub use oauth2::{
