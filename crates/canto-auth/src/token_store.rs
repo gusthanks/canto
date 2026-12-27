@@ -106,13 +106,10 @@ impl TokenStore {
     }
 
     async fn retrieve(&self) -> Result<Credentials> {
+        // Inside a Flatpak this is the app's own keyring file. A login that a
+        // Canto installed outside the sandbox filed in the desktop's keyring
+        // stays where it is: taking it would log that Canto out.
         let keyring = Self::keyring().await?;
-        if matches!(*keyring, Keyring::File(_)) {
-            // migrate keys if inside flatpak
-            if let Err(e) = oo7::migrate(vec![self.0.attrs], true).await {
-                debug!("Failed to migrate system keyring: {e}");
-            }
-        }
 
         // Attempt to unlock the keyring in case it's still locked after login
         if let Err(e) = keyring.unlock().await {

@@ -4,7 +4,8 @@ set -euo pipefail
 # Check, from inside the built Flatpak, that the sandbox reaches what Canto
 # shares with the desktop: the Visual Bridge folder, the theme palettes
 # "Follow System" reads, the tools the Soloist download runs, and a program
-# that opens the login page in the browser.
+# that opens the login page in the browser. And that it does not reach the
+# desktop's keyring.
 #
 # Usage: check-flatpak-sandbox.sh BUNDLE.flatpak
 #
@@ -77,7 +78,16 @@ done
 echo "== Installing $(basename "$BUNDLE") into a throwaway home"
 flatpak install --user --noninteractive --assumeyes "$BUNDLE"
 echo "== Permissions of the installed app"
-flatpak info --user --show-permissions "$APP_ID"
+PERMISSIONS="$(flatpak info --user --show-permissions "$APP_ID")"
+echo "$PERMISSIONS"
+# The login is kept in the app's own keyring file, opened with a key from the
+# Secret portal. With the desktop's keyring in reach as well, a Flatpak Canto
+# could take the login a Canto installed outside the sandbox filed there.
+if grep -q '^org\.freedesktop\.secrets=' <<<"$PERMISSIONS"; then
+    fail "the sandbox can talk to the desktop's keyring (org.freedesktop.secrets): the login of a Canto installed outside it is in reach"
+else
+    echo "OK: the sandbox cannot talk to the desktop's keyring"
+fi
 
 # What runs inside the sandbox. It reports one KEY=VALUE per line, tells the
 # host it is up through the shared bridge folder, waits for the host to swap
