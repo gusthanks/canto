@@ -696,6 +696,24 @@ fn assert_login_says_the_browser_has_it() {
         &page,
     );
 
+    let clicks = std::rc::Rc::new(std::cell::Cell::new(0));
+    let button = login.connect_login_for_tests({
+        let clicks = std::rc::Rc::clone(&clicks);
+        move || clicks.set(clicks.get() + 1)
+    });
+    button.emit_clicked();
+    wait_frames(&login, 2);
+    let (page, text, _) = login.browser_status_for_tests();
+    check(
+        "a click on the login button is answered at once, before the link comes",
+        clicks.get() == 1 && page == "browser" && text == "Connecting…" && !copy.is_visible(),
+        format!(
+            "clicks {}, page {page}: {text}; copy button visible {}",
+            clicks.get(),
+            copy.is_visible()
+        ),
+    );
+
     login.show_browser_status_for_tests(url, true);
     wait_mapped(&copy, 300);
     wait_frames(&login, 2);

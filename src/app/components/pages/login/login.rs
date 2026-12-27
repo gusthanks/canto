@@ -8,7 +8,7 @@ use gtk::CompositeTemplate;
 use std::cell::{Cell, RefCell};
 use std::path::PathBuf;
 use std::rc::Rc;
-use std::time::Duration;
+use std::time::{Duration, Instant};
 use url::Url;
 
 use crate::app::components::EventListener;
@@ -186,6 +186,17 @@ impl LoginWindow {
         };
         imp.browser_label.set_label(&text);
         imp.copy_login_link_button.set_label(&gettext("Copy Link"));
+        imp.copy_login_link_button.set_visible(true);
+        imp.status_stack.set_visible_child_name("browser");
+    }
+
+    /// Answers the click at once. The login page's link takes a moment to
+    /// come, and longer when the keyring is slow: until then a click must not
+    /// look like nothing happened.
+    fn show_login_starting(&self) {
+        let imp = self.imp();
+        imp.browser_label.set_label(&gettext("Connecting…"));
+        imp.copy_login_link_button.set_visible(false);
         imp.status_stack.set_visible_child_name("browser");
     }
 
@@ -287,9 +298,21 @@ impl LoginWindow {
     where
         F: Fn() + 'static,
     {
+        let weak_win = self.downgrade();
         self.imp()
             .login_with_spotify_button
-            .connect_clicked(move |_| on_login_with_spotify_button());
+            .connect_clicked(move |_| {
+                if let Some(win) = weak_win.upgrade() {
+                    win.show_login_starting();
+                }
+                on_login_with_spotify_button();
+            });
+    }
+
+    #[cfg(test)]
+    pub fn connect_login_for_tests(&self, on_login: impl Fn() + 'static) -> gtk::Button {
+        self.connect_login_oauth_spotify(on_login);
+        self.imp().login_with_spotify_button.get()
     }
 
     fn connect_local_folder<F>(&self, on_choose: F)
@@ -439,6 +462,7 @@ pub struct Login {
     parent: gtk::Window,
     login_window: LoginWindow,
     model: Rc<LoginModel>,
+    last_opened: RefCell<Option<(String, Instant)>>,
 }
 
 impl Login {
@@ -493,6 +517,7 @@ impl Login {
             parent,
             login_window,
             model,
+            last_opened: RefCell::new(None),
         }
     }
 
@@ -536,6 +561,13 @@ impl Login {
         // a launcher that never answers leaves this text and the link on
         // screen instead of a frozen window
         self.login_window.show_browser_status(url.as_str(), true);
+        // Clicks made while the login was still starting arrive together,
+        // each with the same page: one browser tab is enough for them
+        let now = Instant::now();
+        if opened_a_moment_ago(self.last_opened.borrow().as_ref(), url.as_str(), now) {
+            return;
+        }
+        self.last_opened.replace(Some((url.to_string(), now)));
         let window = self.login_window.clone();
         let parent = self.window().clone();
         glib::spawn_future_local(async move {
@@ -561,6 +593,16 @@ impl Login {
 /// How long a launcher program, and then the desktop, get to take the login
 /// page before the window stops counting on them.
 const BROWSER_PATIENCE: Duration = Duration::from_secs(6);
+
+/// A second click on purpose comes later than this; a burst of queued clicks
+/// does not.
+const SAME_PAGE_AGAIN_AFTER: Duration = Duration::from_secs(3);
+
+fn opened_a_moment_ago(last: Option<&(String, Instant)>, url: &str, now: Instant) -> bool {
+    last.is_some_and(|(last_url, at)| {
+        last_url == url && now.saturating_duration_since(*at) < SAME_PAGE_AGAIN_AFTER
+    })
+}
 
 /// Opens `url` in the browser and tells whether anything took it. `launcher`
 /// is a program such as xdg-open: it runs on a worker thread, because it
@@ -686,6 +728,29 @@ mod browser_tests {
             Duration::from_millis(150),
         ));
         assert!(!opened);
+    }
+
+    #[test]
+    fn a_burst_of_queued_clicks_opens_the_page_once() {
+        let start = Instant::now();
+        let page = "https://accounts.example.invalid/authorize";
+        let last = (page.to_string(), start);
+
+        assert!(!opened_a_moment_ago(None, page, start));
+        assert!(opened_a_moment_ago(
+            Some(&last),
+            page,
+            start + Duration::from_millis(40)
+        ));
+        assert!(
+            !opened_a_moment_ago(Some(&last), page, start + Duration::from_secs(5)),
+            "a click made on purpose later opens the page again"
+        );
+        assert!(!opened_a_moment_ago(
+            Some(&last),
+            "https://accounts.example.invalid/other",
+            start + Duration::from_millis(40)
+        ));
     }
 }
 
