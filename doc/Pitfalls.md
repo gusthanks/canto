@@ -387,6 +387,16 @@ run asks the portal once. Outside a sandbox nothing is kept: that keyring
 holds a connection that belongs to the runtime that made it, and the Soloist
 key is read on a runtime of its own.
 
+**A Flatpak Canto must not reach the desktop's keyring.** Until 0.1.5 the
+Flatpak had `--talk-name=org.freedesktop.secrets`, and reading the login
+there ran the migration of the `oo7` crate, which moves every matching entry of the desktop's
+keyring into the app's file and deletes it from the desktop. A Canto
+installed outside the sandbox files its login under the same name, so the
+second start of a logged-in Flatpak Canto would have logged the other one
+out. The Flatpak no longer migrates and no longer has that permission;
+`scripts/checks/check-flatpak-sandbox.sh` fails if it comes back. Someone
+moving from one install to the other logs in once more.
+
 **A program that opens a link can wait forever.** `open::that` runs
 xdg-open and returns when it exits. Inside a Flatpak that program asks the
 desktop's portal and waits for the answer: with a portal that does not reply,
